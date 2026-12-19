@@ -1,12 +1,6 @@
-﻿# Khởi động QEMU ARM64 virt (4 CPU) với kernel debug, rootfs và đĩa payload tạo bởi
-# build-kernel.sh, make-rootfs.sh, pack.sh trong WSL.
-#
-#   powershell -ExecutionPolicy Bypass -File qemu-arm64\boot.ps1            shell tương tác
-#   powershell -ExecutionPolicy Bypass -File qemu-arm64\boot.ps1 -Auto 0    tự chạy run_tests.sh rồi tắt
-#   ... -Auto 1 -Secs 15 / -Auto 2 -Secs 15                                  chạy với bản lỗi cố ý
-#
-# Thoát QEMU khẩn cấp: Ctrl-A rồi X. Thoát bình thường: gõ "exit" trong guest (lưu logs).
-# Rootfs mở ở chế độ snapshot: mọi thay đổi trong guest (trừ đĩa payload) bị bỏ khi tắt.
+﻿# Không có -Auto: mở shell trong guest. Dùng exit để lưu log vào payload.
+# -Auto 0 chạy bản chuẩn, -Auto 1 và 2 chạy hai bản lỗi trong máy ảo.
+# Rootfs dùng snapshot. Chỉ đĩa payload giữ thay đổi sau khi tắt máy.
 param(
     [ValidateRange(-1,2)][int]$Auto = -1,
     [ValidateRange(1,99999)][int]$Secs = 60,

@@ -6,6 +6,14 @@ Hai thiết bị `/dev/sbpipe0` và `/dev/sbpipe1` hoạt động độc lập. 
 
 Bản chuẩn đạt **21/21** ca trên QEMU ARM64 với 4 CPU và Linux 5.15.163-dbg. Hai bản cố ý gây lỗi lần lượt trượt 2 và 8 ca. Xem [log từng phiên](logs/README.md).
 
+## Đối chiếu mã nguồn với log
+
+Thẻ [qemu-arm64-20261219](https://github.com/DKCTuan/BTL_LTDKTB/tree/qemu-arm64-20261219) giữ đúng mã nguồn của ba lần chạy. Sau đó chỉ có chú thích và README được chỉnh lại. Khi đối chiếu SHA-256, dùng tệp tại thẻ này vì cả phần chú thích cũng được tính vào mã băm.
+
+```bash
+git diff qemu-arm64-20261219 HEAD -- driver tests run_tests.sh qemu-arm64
+```
+
 ## Cấu trúc thư mục
 
 ```

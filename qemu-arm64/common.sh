@@ -1,9 +1,6 @@
-# Dùng chung cho các script trong qemu-arm64/ (source, không chạy trực tiếp).
-
-# prepare_workdir THƯ_MỤC: chỉ chấp nhận thư mục làm việc do các script này tạo ra
-# (có file đánh dấu .sbpipe-arm64), hoặc thư mục chưa có / rỗng. Tránh việc truyền
-# nhầm đường dẫn rồi các lệnh "rm -rf THƯ_MỤC/build" xóa dữ liệu khác.
-# Đặt biến WORKDIR = đường dẫn tuyệt đối đã chuẩn hóa.
+# Các script QEMU dùng chung WORKDIR đã chuẩn hóa.
+# Chỉ khởi tạo trong thư mục mới hoặc rỗng. Nếu đã có dữ liệu, yêu cầu
+# dấu .sbpipe-arm64 để tránh dọn nhầm thư mục build của dự án khác.
 prepare_workdir() {
 	local w
 	w=$(realpath -m "$1")

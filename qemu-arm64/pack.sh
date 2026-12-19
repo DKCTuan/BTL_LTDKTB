@@ -1,20 +1,8 @@
 #!/usr/bin/env bash
-# Build sbpipe cho ARM64 rồi đóng gói cả project thành đĩa payload cho QEMU.
-#
-#   bash qemu-arm64/pack.sh [KDIR] [THƯ_MỤC]
-#   mặc định KDIR = ~/sbpipe-arm64/linux (từ build-kernel.sh), THƯ_MỤC = ~/sbpipe-arm64
-#   -> THƯ_MỤC/payload.img: tar của project, gồm
-#        driver/sbpipe.ko        bản đúng
-#        driver/sbpipe_bug1.ko   bản lỗi cố ý: bỏ lock
-#        driver/sbpipe_bug2.ko   bản lỗi cố ý: ngủ khi giữ lock
-#        tests/sbtest, tests/sbstress   link tĩnh cho arm64
-#
-#        manifest.txt, manifest.sha256   SHA-256 của mã nguồn, module, chương trình
-#                                        test và tên log biên dịch của chính lần build này
-#
-# Build trong bản sao ở THƯ_MỤC/build vì Kbuild không chấp nhận đường dẫn có dấu cách.
-# Log biên dịch được lưu vào logs/build_arm64_*.log (bằng chứng cho TC00).
-# Nếu payload cũ còn log chưa lấy về, chúng được chép vào logs/ của project trước.
+# bash qemu-arm64/pack.sh [KDIR] [THƯ_MỤC]
+# Biên dịch trong bản sao riêng vì Kbuild không hỗ trợ đường dẫn có dấu cách.
+# payload.img chứa ba module, hai chương trình test tĩnh và manifest cho TC00.
+# Thu log từ payload cũ trước khi ghi đè.
 set -euo pipefail
 
 PROJ=$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)

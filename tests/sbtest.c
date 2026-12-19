@@ -5,9 +5,9 @@
  *   ./sbtest all              chạy mọi test trong file này
  *   ./sbtest list             liệt kê test
  *
- * Mỗi test chạy trong một tiến trình con riêng (nhóm tiến trình riêng). Hết thời
- * gian cho phép mà chưa xong thì cả nhóm bị SIGKILL và test bị tính là FAIL
- * (driver treo / deadlock). Mã thoát: 0 nếu mọi test đạt, 1 nếu có test hỏng.
+ * Mỗi ca có một nhóm tiến trình riêng. Khi hết hạn, tiến trình cha gửi
+ * SIGKILL cho cả nhóm để dừng cả các tiến trình con đang chờ I/O.
+ * Quá hạn là một ca thất bại, chưa đủ để kết luận có deadlock.
  */
 #define _GNU_SOURCE
 #include <errno.h>
@@ -35,7 +35,7 @@ static size_t cap = 4096;
 static void *volatile BADPTR = (void *)1;
 static void *volatile NULLPTR;
 
-/* ------------------------------------------------------------------ helpers */
+/* helpers */
 
 static long now_ms(void)
 {
@@ -68,7 +68,7 @@ static int dopen(int idx, int flags)
 	return fd;
 }
 
-/* Lấy hết dữ liệu còn lại trong thiết bị để test bắt đầu từ buffer rỗng. */
+/* Đưa FIFO về trạng thái rỗng trước khi thử. */
 static void drain(int idx)
 {
 	char b[4096];
@@ -207,7 +207,7 @@ static int wait_timeout(pid_t pid, int ms, int *status)
 	}
 }
 
-/* --------------------------------------------- thao tác bất đồng bộ (fork) */
+/* thao tác bất đồng bộ (fork) */
 
 enum { OP_READ, OP_WRITE, OP_POLL };
 enum { SIG_NONE, SIG_NORESTART, SIG_RESTART };
@@ -315,7 +315,7 @@ static short poll_now(int fd, short events)
 	return pfd.revents;
 }
 
-/* ------------------------------------------------------------------- tests */
+/* tests */
 
 /* TC02: thiết bị là stream, lseek()/pread() trả ESPIPE. */
 static int tc02_lseek(void)
@@ -420,7 +420,7 @@ static int tc04_read_block(void)
 	return 0;
 }
 
-/* TC05: read() khi rỗng và không còn writer: trả 0. */
+/* TC05: chỉ nhận EOF khi đã đọc hết dữ liệu và không còn đầu ghi. */
 static int tc05_read_eof(void)
 {
 	struct opres res;
@@ -459,7 +459,7 @@ static int tc05_read_eof(void)
 	CHECK(r == 0, "read sau khi hết dữ liệu = %zd", r);
 	OK("(c) đọc hết 'hello' còn lại, lần sau trả 0");
 
-	/* (d) Nhiều writer, có fd dup(): EOF chỉ khi struct file ghi cuối cùng được thả. */
+	/* (d) dup() dùng chung struct file. Đóng một fd chưa đủ để báo EOF. */
 	{
 		int w2, wd;
 
@@ -1098,7 +1098,7 @@ static int tc17_capacity(void)
 	return 0;
 }
 
-/* ------------------------------------------------------------------ runner */
+/* runner */
 
 struct test {
 	const char *id;

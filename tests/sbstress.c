@@ -13,13 +13,13 @@
  *   off 16 payload        byte i = (seq*31 + id*17 + i) & 0xff
  *   off S-4 u32 checksum  FNV-1a của byte 0..S-5
  *
- * Mọi write() đều đúng S byte và nguyên tử nên số byte trong buffer luôn là bội
- * của S; luồng đọc đọc k*S byte (k ngẫu nhiên 1..4) nên luôn nhận bản ghi trọn
- * vẹn. Phát hiện:
+ * Mỗi lần đọc yêu cầu từ 1 đến 4 bản ghi. Nếu ghi nguyên tử và bộ đệm
+ * ban đầu rỗng, số byte trả về phải chia hết cho S.
+ * Các dấu hiệu lỗi:
  *   - bị trộn lẫn / hỏng : sai magic, size, checksum hoặc payload
  *   - bị đọc hai lần     : bit (writer, seq) trong bitmap đã được bật
  *   - bị mất             : cuối cùng còn bit (writer, seq < số đã ghi) chưa bật
- *   - sai thứ tự FIFO    : một luồng đọc thấy seq của cùng writer không tăng dần
+ *   - sai thứ tự         : seq của cùng nguồn không tăng trong một luồng đọc
  *   - ghi/đọc bị cắt     : write() trả khác S, read() trả không phải bội của S
  *   - treo               : 10 s không đọc thêm byte nào, hoặc luồng không kết thúc
  * Phát hiện lỗi thì dừng sớm và in vài lỗi đầu tiên. Mã thoát 0 khi không có lỗi.
@@ -362,7 +362,7 @@ int main(int argc, char **argv)
 			else if (lo < written[i])
 				in += __builtin_popcountll(v & ((1ULL << (written[i] - lo)) - 1));
 		}
-		miss = written[i] - in;		/* đã ghi mà không ai đọc được */
+		miss = written[i] - in;		/* đã ghi nhưng chưa có trong bitmap */
 		extra = all - in;		/* đọc được seq chưa từng được ghi */
 		printf("  writer %d: wrote %llu records, lost %llu, phantom %llu\n", i,
 		       (unsigned long long)written[i], (unsigned long long)miss,

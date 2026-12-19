@@ -2,25 +2,25 @@
 /*
  * sbpipe: character device hoạt động như pipe, phát triển từ simplebuf (Bài 5).
  *
- * Thay đổi so với simplebuf_bai5.c:
- *   - Bộ đệm phẳng 128 byte  ->  ring buffer "capacity" byte (tham số module).
- *   - Ghi đè toàn bộ        ->  ghi nối vào đuôi; đọc lấy byte cũ nhất và xóa.
- *   - Có llseek             ->  stream_open(), lseek()/pread() trả -ESPIPE.
- *   - Thêm mutex, 2 wait queue (readq, writeq), O_NONBLOCK, poll().
- *   - Đếm số phiên mở để đọc (nreaders) và để ghi (nwriters): read() trả 0
- *     (EOF) khi buffer rỗng và không còn ai mở để ghi.
+ * Mỗi minor có một FIFO riêng. Khi giữ mutex của thiết bị:
+ *   0 <= head < size
+ *   0 <= count <= size
+ *   tail = (head + count) % size
  *
- * Bất biến của mỗi thiết bị (chỉ đúng khi đang giữ dev->lock hoặc giữa hai
- * lần giữ lock):
- *   0 <= head < size,  0 <= count <= size,  tail = (head + count) % size
- *   Các byte hợp lệ: buf[head], buf[(head+1)%size], ..., count byte.
+ * Khi head == tail, count phân biệt bộ đệm rỗng với bộ đệm đầy.
+ * Chỉ cập nhật head và count sau khi sao chép thành công.
  *
- * Chế độ lỗi cố ý (chỉ dùng để chứng minh bộ test phát hiện được lỗi):
- *   make BUG=1  : bỏ lock ở đường dữ liệu read()/write().
- *   make BUG=2  : write() ngủ trong khi vẫn giữ mutex mà read() cần để đánh thức.
+ * Điều kiện chờ:
+ *   readq: có dữ liệu hoặc phiên ghi cuối cùng đã đóng.
+ *   writeq: đủ chỗ cho cả khối nếu ghi tối đa 64 byte.
+ *           Với khối lớn hơn, một byte trống là đủ.
  *
- * Kiểm thử đường lỗi khi nạp: "insmod sbpipe.ko fail_at=N" (N = 1..8) giả lập lỗi
- * ở bước thứ N của sbpipe_init() để chứng minh mọi tài nguyên đã tạo được dọn sạch.
+ * Nhả mutex trước khi ngủ để phía còn lại có thể thay đổi count.
+ * Sau khi lấy lại khóa phải kiểm tra lại vì có thể có nhiều bên chờ.
+ *
+ * Các bản dùng để kiểm thử trong QEMU:
+ *   BUG=1 bỏ mutex ở read/write, BUG=2 giữ mutex khi chờ ghi.
+ *   fail_at=1..8 giả lập lỗi tại từng bước khởi tạo.
  */
 #include <linux/init.h>
 #include <linux/module.h>
@@ -48,7 +48,7 @@ static unsigned int capacity = 4096;
 module_param(capacity, uint, 0444);
 MODULE_PARM_DESC(capacity, "ring buffer size in bytes per device (64..1048576, default 4096)");
 
-/* trace = 1 để ghi nhật ký mỗi callback; trace = 0 để tắt. */
+/* Bật trace khi cần theo dõi từng lần gọi, kể cả open và release. */
 static int trace;
 module_param(trace, int, 0444);
 MODULE_PARM_DESC(trace, "log each callback: 0 = off, 1 = on");
@@ -74,8 +74,8 @@ MODULE_PARM_DESC(fail_at, "fault injection: fail module init at step 1..8 (0 = o
 static struct sbpipe_dev devs[NDEVS];
 static dev_t base_dev;
 static struct class *sb_class;
-/* true chỉ sau khi init xong toàn bộ: open() trước đó bị từ chối, nên nếu init lỗi
- * giữa chừng và dọn dẹp, không file nào còn giữ buffer đã giải phóng. */
+/* cdev_add() có thể cho phép open() trước khi tạo xong thiết bị thứ hai.
+ * Chặn mở sớm để có thể thu hồi cả hai bộ đệm nếu init lỗi. */
 static bool sb_ready;
 
 static dev_t sb_devt(int i)
@@ -177,7 +177,7 @@ static ssize_t sbpipe_read(struct file *file, char __user *ubuf,
 			sb_unlock(d);
 			return 0;
 		}
-		/* (R1) Nhả lock TRƯỚC khi ngủ, để writer lấy được lock và ghi. */
+		/* (R1) Nhả mutex để bên ghi có thể thêm dữ liệu. */
 		sb_unlock(d);
 		if (file->f_flags & O_NONBLOCK)
 			return -EAGAIN;
@@ -235,8 +235,8 @@ static ssize_t sbpipe_write(struct file *file, const char __user *ubuf,
 			return -EAGAIN;
 		}
 #if SBPIPE_BUG == 2
-		/* LỖI CỐ Ý: ngủ khi vẫn giữ mutex. Reader cần chính mutex này để lấy
-		 * dữ liệu và đánh thức writer -> hai bên chờ nhau mãi mãi. */
+		/* BUG=2: bên ghi giữ mutex trong lúc chờ chỗ trống.
+		 * Bên đọc cần chính mutex này để giải phóng chỗ. */
 		if (wait_event_interruptible(d->writeq, sb_space(d) >= need)) {
 			sb_unlock(d);
 			return -ERESTARTSYS;
@@ -254,7 +254,7 @@ static ssize_t sbpipe_write(struct file *file, const char __user *ubuf,
 #endif
 	}
 
-	/* Đang giữ lock và space >= need. Ghi nhiều nhất có thể trong một lần. */
+	/* Khối lớn hơn 64 byte có thể chỉ ghi được một phần. */
 	n = min(len, sb_space(d));
 	tail = (d->head + sb_count(d)) % d->size;
 	first = min(n, d->size - tail);
@@ -439,7 +439,7 @@ err_free:
 	return ret;
 }
 
-/* .owner = THIS_MODULE nên rmmod bị từ chối khi còn file mở; tới đây không còn ai dùng. */
+/* .owner giữ tham chiếu tới module cho đến khi đóng tệp cuối cùng. */
 static void __exit sbpipe_exit(void)
 {
 	int i = NDEVS;

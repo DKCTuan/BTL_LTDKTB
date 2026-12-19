@@ -1,22 +1,12 @@
 #!/usr/bin/env bash
-# Chạy toàn bộ bộ test sbpipe (TC00–TC20).
+# TC00–TC20. Chạy với quyền root trong máy ảo.
+# Không có --ko: biên dịch tại chỗ. Trong QEMU, dùng module do pack.sh tạo:
+#   ./run_tests.sh --ko driver/sbpipe.ko
+#   ./run_tests.sh --ko driver/sbpipe_bug1.ko --bug 1
+#   ./run_tests.sh --ko driver/sbpipe_bug2.ko --bug 2
 #
-#   sudo ./run_tests.sh                     tự biên dịch, chạy bản driver đúng, stress 60 s
-#   sudo ./run_tests.sh --bug 1             bản lỗi cố ý: bỏ lock
-#   sudo ./run_tests.sh --bug 2             bản lỗi cố ý: ngủ khi giữ lock
-#   sudo ./run_tests.sh --stress-secs 120   stress lâu hơn
-#   sudo ./run_tests.sh --ko FILE.ko        không biên dịch: dùng module và chương trình
-#                                           test build sẵn (guest QEMU không có gcc).
-#                                           TC00 dùng log biên dịch ghi trong manifest.txt
-#
-# Mã thoát:
-#   0  mọi test đạt VÀ lần chạy đủ điều kiện chính thức (không test nào bị bỏ qua,
-#      stress >= 60 s, bản driver đúng)
-#   1  có test không đạt
-#   2  không chạy được (thiếu quyền root, 1 CPU, build lỗi, thiếu file)
-#   3  không test nào hỏng nhưng lần chạy không chính thức (bỏ qua test, stress ngắn)
-#
-# Log đầy đủ (kèm dmesg) được lưu trong logs/.
+# Mã thoát: 0 nếu bản chuẩn đạt đủ các ca với stress >= 60 giây,
+# 1 nếu có ca lỗi, 2 nếu không chạy được, 3 nếu chưa đủ điều kiện.
 set -u
 export LC_ALL=C
 cd "$(dirname "$(readlink -f "$0")")" || exit 2
@@ -160,7 +150,7 @@ if [ "$(nproc)" -lt 2 ]; then
 	exit 2
 fi
 
-# ---------------------------------------------------------------- build
+# build
 echo "---- build ----"
 
 NWARN=
@@ -222,7 +212,7 @@ MARK="sbpipe-test-${STAMP}-$$"
 printf '<6>%s\n' "$MARK" > /dev/kmsg || exit 2
 unload || { echo "không gỡ được module sbpipe đang nạp"; exit 2; }
 
-# ---------------------------------------------------------------- TC00: build
+# TC00: build
 echo "[TC00] biên dịch không cảnh báo"
 [ -n "$BLOG" ] && [ -f "$BLOG" ] && echo "    log biên dịch: $BLOG" && sed 's/^/      /' "$BLOG"
 if [ "$NWARN" = 0 ]; then
@@ -231,7 +221,7 @@ else
 	echo "    FAIL: $NWARN cảnh báo"; record TC00 FAIL "biên dịch không cảnh báo"
 fi
 
-# ---------------------------------------------------------------- TC01: load
+# TC01: load
 echo "[TC01] nạp module, tạo /dev/sbpipe0, /dev/sbpipe1 tự động"
 res=PASS
 load || res=FAIL
@@ -248,7 +238,7 @@ echo "    major động = $MAJ, capacity mặc định = $CAPV"
 [ "$CAPV" = 4096 ] || { echo "    FAIL: capacity mặc định phải là 4096"; res=FAIL; }
 record TC01 $res "nạp module, tạo thiết bị tự động"
 
-# ---------------------------------------------------------------- TC02..TC15
+# TC02..TC15
 # Nạp lại module trước mỗi test: test nào cũng bắt đầu từ thiết bị mới (head = 0),
 # và trạng thái hỏng do bản driver lỗi không lan sang test sau.
 # Chụp stack thật trong TC07 của BUG=2, khi cả hai phía cùng bị chặn.
@@ -294,7 +284,7 @@ for t in TC02 TC03 TC04 TC05 TC06 TC07 TC08 TC09 TC10 TC11 TC12 TC13 TC14 TC15; 
 	[ -z "$snap" ] || wait "$snap"
 done
 
-# ---------------------------------------------------------------- TC16: rmmod
+# TC16: rmmod
 echo "[TC16] rmmod khi còn file đang mở; gỡ sạch; nạp/gỡ lặp lại"
 res=PASS
 if reload && exec 3</dev/sbpipe0; then
@@ -330,7 +320,7 @@ else
 fi
 record TC16 $res "rmmod bị từ chối khi còn file mở; gỡ sạch"
 
-# ---------------------------------------------------------------- TC17: capacity
+# TC17: capacity
 echo "[TC17] tham số capacity: giá trị biên, chức năng ở capacity nhỏ nhất và lớn nhất"
 res=PASS
 unload || res=FAIL
@@ -363,7 +353,7 @@ for c in 64 65 127 4095 4097 1048576 256 ""; do
 done
 record TC17 $res "dung lượng buffer = tham số capacity, giá trị biên"
 
-# ---------------------------------------------------------------- TC20: lỗi khi nạp
+# TC20: lỗi khi nạp
 echo "[TC20] lỗi giữa chừng trong init (fail_at=1..8): insmod thất bại, không để lại gì"
 res=PASS
 unload || res=FAIL
@@ -388,7 +378,7 @@ else
 fi
 record TC20 $res "lỗi giữa chừng khi nạp module được dọn sạch"
 
-# ---------------------------------------------------------------- TC18: stress
+# TC18: stress
 echo "[TC18] stress: 4 luồng ghi + 4 luồng đọc, ${STRESS_SECS}s, trên CẢ HAI thiết bị cùng lúc"
 res=PASS
 if reload; then
@@ -410,7 +400,7 @@ else
 fi
 record TC18 $res "stress 4W/4R ${STRESS_SECS}s, dữ liệu tự kiểm chứng"
 
-# ---------------------------------------------------------------- TC19: dmesg
+# TC19: dmesg
 echo "[TC19] dmesg toàn bộ phiên test không có oops/BUG/WARNING; gỡ module sạch cuối phiên"
 res=PASS
 if unload; then
@@ -433,7 +423,7 @@ fi
 [ $res = PASS ] && echo "    ok: module đã gỡ, không còn /dev/sbpipe*, /sys/class/sbpipe, /sys/module/sbpipe"
 record TC19 $res "dmesg sạch trong suốt phiên test; gỡ module sạch"
 
-# ---------------------------------------------------------------- summary
+# summary
 echo "=================== KẾT QUẢ ==================="
 for r in "${RESULTS[@]}"; do echo "  $r"; done
 echo "-----------------------------------------------"
