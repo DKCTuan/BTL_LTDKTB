@@ -1,0 +1,1174 @@
+sbpipe-init: đã chép project vào /root/sbpipe
+sbpipe-init: 5.15.163-dbg aarch64, 4 CPU
+hrtimer môi trường QEMU: ngoại lệ=1 (SBPIPE_STRICT=1 để tắt)
+=================== sbpipe test suite ===================
+date      : Sat Dec 19 12:22:04 UTC 2026
+kernel    : 5.15.163-dbg  (aarch64)
+cpus      : 4
+gcc       : 
+kdebug    : KASAN PROVE_LOCKING DEBUG_MUTEXES DEBUG_ATOMIC_SLEEP
+bug mode  : 2
+stress    : 60s
+
+---- build ----
+dùng module build sẵn: driver/sbpipe_bug2.ko
+manifest:
+  date        2026-12-19T19:18:41+07:00
+  kernel      5.15.163-dbg (/home/congtuan/sbpipe-arm64/linux)
+  compiler    aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+  build_log   logs/build_arm64_20261219_191828.log
+  kernel_img  94abc3b22193a5f687579839d11374dcd6acf1c19199aafc42816fec2e383a82  arch/arm64/boot/Image
+  kernel_cfg  9cdef8e551b131b250811de25d9bf96c747080714e096bd6ce98ff6cbe41098c  .config
+  kernel_src  7c6d66f0266faf94d04b3bfe0d7a06eae3484c50 Linux 5.15.163 (/home/congtuan/linux-5.15.163)
+  qemu        QEMU emulator version 11.1.0 (v11.1.0-12130-ge470268ff4)
+  rootfs_img  e959b111aee08963463e7aecbb62bed017292fd31ec7d8f62a7011cac4385dc8  rootfs-arm64.img
+  rootfs_pkgs logs/rootfs-packages.txt (57 gói)
+  source      3414dcef0c67b6610b15b72ce1f44136b041f8146479a53df39145d49a5da765  driver/sbpipe.c
+  source      ca31141c933f743cbfe8c82680d72f3d0fcb90295b13e4a625cdb05e98264ceb  driver/Makefile
+  source      df997b358f1ed8e2cca9291ad6642846d16d18248d94adad087aea58906a1f73  tests/sbtest.c
+  source      d4c39b5d2213333731de5e4d17e5d9fae80db0b8c7d6414a4e8e82a7b98607d5  tests/sbstress.c
+  source      f04c0c2fb5755bab03e0771265aa6672e9b1e5c9f9984deb7cdfaf628e97c7e6  tests/Makefile
+  source      9cc7a2853a0d9778e8d73467f5d15a41094683fa87bc89c812ac05f3b78d476e  run_tests.sh
+  source      eda4ac4c3f4e76341c3055b981075060827c9973b54e91c5eb6699421d3a4620  Makefile
+  source      17a4745e1a42c6cfafb7ccc0f79c9dbf8c137178e2953ba3c6ae5318077a4d09  qemu-arm64/boot.ps1
+  source      ae954f5e7665bff74b854d84dfae21297464fd3ff0bb1f5986e291b9a8be4466  qemu-arm64/build-kernel.sh
+  source      af7d77b061bb179ad65be088b9a0877102063ddb916cad33f4c0494b000ea151  qemu-arm64/common.sh
+  source      9460e037e4223ba135a9eeb596e7c3ece34b864bcc281baa766364846d6ba8ff  qemu-arm64/make-rootfs.sh
+  source      1ba76de29ec557bd73451ce77e5211e73e389dd9c607a1876c1cba4458a8813a  qemu-arm64/pack.sh
+  source      1bdc36bee3ca3b4ae9328da30d4c2675f9d2cc07acdfa57913d9d89642ac1758  qemu-arm64/pull-logs.sh
+kiểm tra checksum (module, test, log biên dịch; mã nguồn):
+driver/sbpipe.ko: OK
+driver/sbpipe_bug1.ko: OK
+driver/sbpipe_bug2.ko: OK
+tests/sbtest: OK
+tests/sbstress: OK
+logs/build_arm64_20261219_191828.log: OK
+driver/sbpipe.c: OK
+driver/Makefile: OK
+tests/sbtest.c: OK
+tests/sbstress.c: OK
+tests/Makefile: OK
+run_tests.sh: OK
+Makefile: OK
+qemu-arm64/boot.ps1: OK
+qemu-arm64/build-kernel.sh: OK
+qemu-arm64/common.sh: OK
+qemu-arm64/make-rootfs.sh: OK
+qemu-arm64/pack.sh: OK
+qemu-arm64/pull-logs.sh: OK
+  driver/sbpipe_bug2.ko là driver/sbpipe_bug2.ko của manifest: OK
+vermagic:       5.15.163-dbg SMP preempt mod_unload aarch64
+parm:           capacity:ring buffer size in bytes per device (64..1048576, default 4096) (uint)
+parm:           trace:log each callback: 0 = off, 1 = on (int)
+parm:           fail_at:fault injection: fail module init at step 1..8 (0 = off) (int)
+sha256 các file được test:
+  f0b697c5a39352a876836574b14f2a5775e60b7ea3f89ba8179690db2a37b7f1  driver/sbpipe_bug2.ko
+  5a5cd9a6096a57004d83925b8c1bb6430dff0a4e4b5ca7a219a4b17bb4347f8d  tests/sbtest
+  de58d3d2ffb1463aae0350f0c680ab7b2a891dd4b3591bdcccf5087e7a88a4d7  tests/sbstress
+
+[TC00] biên dịch không cảnh báo
+    log biên dịch: logs/build_arm64_20261219_191828.log
+      ### make -C driver KDIR=/home/congtuan/sbpipe-arm64/linux BUG=1 KCFLAGS=-g
+      make: Entering directory '/home/congtuan/sbpipe-arm64/build/sbpipe/driver'
+      make -C /home/congtuan/sbpipe-arm64/linux M=/home/congtuan/sbpipe-arm64/build/sbpipe/driver modules
+      make[1]: Entering directory '/home/congtuan/sbpipe-arm64/linux'
+        CC [M]  /home/congtuan/sbpipe-arm64/build/sbpipe/driver/sbpipe.o
+        MODPOST /home/congtuan/sbpipe-arm64/build/sbpipe/driver/Module.symvers
+        CC [M]  /home/congtuan/sbpipe-arm64/build/sbpipe/driver/sbpipe.mod.o
+        LD [M]  /home/congtuan/sbpipe-arm64/build/sbpipe/driver/sbpipe.ko
+      make[1]: Leaving directory '/home/congtuan/sbpipe-arm64/linux'
+      make: Leaving directory '/home/congtuan/sbpipe-arm64/build/sbpipe/driver'
+      ### make -C driver KDIR=/home/congtuan/sbpipe-arm64/linux BUG=2 KCFLAGS=-g
+      make: Entering directory '/home/congtuan/sbpipe-arm64/build/sbpipe/driver'
+      make -C /home/congtuan/sbpipe-arm64/linux M=/home/congtuan/sbpipe-arm64/build/sbpipe/driver modules
+      make[1]: Entering directory '/home/congtuan/sbpipe-arm64/linux'
+        CC [M]  /home/congtuan/sbpipe-arm64/build/sbpipe/driver/sbpipe.o
+        MODPOST /home/congtuan/sbpipe-arm64/build/sbpipe/driver/Module.symvers
+        CC [M]  /home/congtuan/sbpipe-arm64/build/sbpipe/driver/sbpipe.mod.o
+        LD [M]  /home/congtuan/sbpipe-arm64/build/sbpipe/driver/sbpipe.ko
+      make[1]: Leaving directory '/home/congtuan/sbpipe-arm64/linux'
+      make: Leaving directory '/home/congtuan/sbpipe-arm64/build/sbpipe/driver'
+      ### make -C driver KDIR=/home/congtuan/sbpipe-arm64/linux BUG=0 KCFLAGS=-g
+      make: Entering directory '/home/congtuan/sbpipe-arm64/build/sbpipe/driver'
+      make -C /home/congtuan/sbpipe-arm64/linux M=/home/congtuan/sbpipe-arm64/build/sbpipe/driver modules
+      make[1]: Entering directory '/home/congtuan/sbpipe-arm64/linux'
+        CC [M]  /home/congtuan/sbpipe-arm64/build/sbpipe/driver/sbpipe.o
+        MODPOST /home/congtuan/sbpipe-arm64/build/sbpipe/driver/Module.symvers
+        CC [M]  /home/congtuan/sbpipe-arm64/build/sbpipe/driver/sbpipe.mod.o
+        LD [M]  /home/congtuan/sbpipe-arm64/build/sbpipe/driver/sbpipe.ko
+      make[1]: Leaving directory '/home/congtuan/sbpipe-arm64/linux'
+      make: Leaving directory '/home/congtuan/sbpipe-arm64/build/sbpipe/driver'
+      ### make -C tests CC=aarch64-linux-gnu-gcc (-Wall -Wextra -Werror -static)
+      make: Entering directory '/home/congtuan/sbpipe-arm64/build/sbpipe/tests'
+      aarch64-linux-gnu-gcc -O2 -g -Wall -Wextra -Werror -static -o sbtest sbtest.c -lpthread
+      aarch64-linux-gnu-gcc -O2 -g -Wall -Wextra -Werror -static -o sbstress sbstress.c -lpthread
+      make: Leaving directory '/home/congtuan/sbpipe-arm64/build/sbpipe/tests'
+    ok: 0 cảnh báo
+==> TC00 PASS
+
+[TC01] nạp module, tạo /dev/sbpipe0, /dev/sbpipe1 tự động
+    /dev/sbpipe0: char 511:0
+    /dev/sbpipe1: char 511:1
+    major động = 511, capacity mặc định = 4096
+==> TC01 PASS
+
+sbtest: capacity = 4096
+[TC02] lseek()/pread() -> ESPIPE
+    ok: lseek(SET/CUR/END) = -1, errno = ESPIPE
+    ok: pread = -1, errno = ESPIPE
+RESULT TC02 PASS (200 ms)
+==> TC02 PASS
+
+sbtest: capacity = 4096
+[TC03] read() có dữ liệu: FIFO, xóa byte đã đọc
+    ok: read(3) -> 3 byte 'ABC' (byte cũ nhất trước)
+    ok: read(100) -> 7 byte 'DEFGHIJ' (chỉ trả số byte đang có)
+    ok: đọc lại -> EAGAIN: byte đã đọc đã bị xóa khỏi buffer
+    ok: dữ liệu đúng thứ tự khi vòng qua cuối ring buffer
+    ok: read(0) khi rỗng và write(0) khi đầy trả 0 ngay, buffer không đổi
+RESULT TC03 PASS (1617 ms)
+==> TC03 PASS
+
+sbtest: capacity = 4096
+[TC04] read() rỗng, còn writer: ngủ tới khi có dữ liệu
+    ok: reader đang ngủ (state S) khi buffer rỗng và writer còn mở
+    ok: sau write('Z'), reader thức dậy và nhận đúng 1 byte 'Z'
+RESULT TC04 PASS (1162 ms)
+==> TC04 PASS
+
+sbtest: capacity = 4096
+[TC05] read() rỗng, không còn writer: trả 0
+    ok: (a) rỗng, không có writer -> read trả 0 ngay
+    ok: (b) reader đang ngủ nhận 0 (EOF) khi writer cuối cùng đóng
+    ok: (c) đọc hết 'hello' còn lại, lần sau trả 0
+    ok: (d) 2 writer + 1 fd dup: reader chỉ nhận 0 sau khi đóng fd ghi cuối cùng
+RESULT TC05 PASS (2734 ms)
+==> TC05 PASS
+
+sbtest: capacity = 4096
+[TC06] write() còn chỗ: ghi tối đa, trả số byte
+    ok: write(100) khi còn 10 byte trống -> trả 10
+    ok: đọc lại đúng 4096 byte theo thứ tự
+RESULT TC06 PASS (240 ms)
+==> TC06 PASS
+
+sbtest: capacity = 4096
+[TC07] write() đầy: ngủ tới khi có chỗ
+    ok: writer ngủ khi buffer đầy
+    stack TC07: logs/stack_bug2_20261219_122200.log
+    FAIL: quá 30 s chưa xong (driver treo / deadlock?)
+RESULT TC07 FAIL
+==> TC07 FAIL
+
+sbtest: capacity = 4096
+[TC08] write() <= 64 byte nguyên tử (tất định)
+    FAIL: quá 30 s chưa xong (driver treo / deadlock?)
+RESULT TC08 FAIL
+==> TC08 FAIL
+
+sbtest: capacity = 4096
+[TC09] write() <= 64 byte không trộn lẫn (8 tiến trình)
+[  386.127181] INFO: task sbtest:416 blocked for more than 30 seconds.
+[  386.131391]       Tainted: G           O      5.15.163-dbg #1
+[  386.132976] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+[  386.149938] INFO: task sbtest:417 blocked for more than 30 seconds.
+[  386.152396]       Tainted: G           O      5.15.163-dbg #1
+[  386.155949] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+[  386.174247] INFO: task sbtest:418 blocked for more than 30 seconds.
+[  386.176203]       Tainted: G           O      5.15.163-dbg #1
+[  386.177321] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+[  386.190290] INFO: task sbtest:419 blocked for more than 30 seconds.
+[  386.191653]       Tainted: G           O      5.15.163-dbg #1
+[  386.192737] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+[  386.205283] INFO: task sbtest:420 blocked for more than 30 seconds.
+[  386.207495]       Tainted: G           O      5.15.163-dbg #1
+[  386.209429] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+[  386.226761] INFO: task sbtest:421 blocked for more than 30 seconds.
+[  386.228290]       Tainted: G           O      5.15.163-dbg #1
+[  386.229499] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+[  416.836036] INFO: task sbtest:416 blocked for more than 61 seconds.
+[  416.838386]       Tainted: G           O      5.15.163-dbg #1
+[  416.840018] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+[  416.857927] INFO: task sbtest:417 blocked for more than 61 seconds.
+[  416.859802]       Tainted: G           O      5.15.163-dbg #1
+[  416.862896] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+[  416.876298] INFO: task sbtest:418 blocked for more than 61 seconds.
+[  416.880763]       Tainted: G           O      5.15.163-dbg #1
+[  416.882908] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+[  416.904642] INFO: task sbtest:419 blocked for more than 61 seconds.
+[  416.906562]       Tainted: G           O      5.15.163-dbg #1
+[  416.909726] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+    FAIL: quá 300 s chưa xong (driver treo / deadlock?)
+RESULT TC09 FAIL
+    dmesg có dấu hiệu lỗi kernel trong lúc chạy TC09:
+      <3>[  386.127181] INFO: task sbtest:416 blocked for more than 30 seconds.
+      <3>[  386.131391]       Tainted: G           O      5.15.163-dbg #1
+      <3>[  386.132976] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+      <6>[  386.136404] Call trace:
+      <3>[  386.149938] INFO: task sbtest:417 blocked for more than 30 seconds.
+      <3>[  386.152396]       Tainted: G           O      5.15.163-dbg #1
+      <3>[  386.155949] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+      <6>[  386.159587] Call trace:
+      <3>[  386.174247] INFO: task sbtest:418 blocked for more than 30 seconds.
+      <3>[  386.176203]       Tainted: G           O      5.15.163-dbg #1
+      <3>[  386.177321] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+      <6>[  386.179132] Call trace:
+      <3>[  386.190290] INFO: task sbtest:419 blocked for more than 30 seconds.
+      <3>[  386.191653]       Tainted: G           O      5.15.163-dbg #1
+      <3>[  386.192737] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+      <6>[  386.194571] Call trace:
+      <3>[  386.205283] INFO: task sbtest:420 blocked for more than 30 seconds.
+      <3>[  386.207495]       Tainted: G           O      5.15.163-dbg #1
+      <3>[  386.209429] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+      <6>[  386.212828] Call trace:
+      <3>[  386.226761] INFO: task sbtest:421 blocked for more than 30 seconds.
+      <3>[  386.228290]       Tainted: G           O      5.15.163-dbg #1
+      <3>[  386.229499] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+      <6>[  386.234500] Call trace:
+      <4>[  386.248657] 
+      <4>[  386.250010] 1 lock held by khungtaskd/39:
+      <4>[  386.250719]  #0: ffffb554ef438a00 (rcu_read_lock){....}-{1:2}, at: debug_show_all_locks+0x44/0x1cc
+      <4>[  386.255773] 1 lock held by sbtest/414:
+      <4>[  386.256385]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_write+0xc0/0x518 [sbpipe]
+      <4>[  386.259728] 1 lock held by sbtest/415:
+      <4>[  386.260240]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_write+0xc0/0x518 [sbpipe]
+      <4>[  386.265920] 1 lock held by sbtest/416:
+      <4>[  386.266464]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+      <4>[  386.269534] 1 lock held by sbtest/417:
+      <4>[  386.270024]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+      <4>[  386.273162] 1 lock held by sbtest/418:
+      <4>[  386.273676]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+      <4>[  386.276752] 1 lock held by sbtest/419:
+      <4>[  386.277248]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+      <4>[  386.281837] 1 lock held by sbtest/420:
+      <4>[  386.282358]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+      <4>[  386.284426] 1 lock held by sbtest/421:
+      <4>[  386.284697]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+      <4>[  386.287049] =============================================
+      <3>[  416.836036] INFO: task sbtest:416 blocked for more than 61 seconds.
+      <3>[  416.838386]       Tainted: G           O      5.15.163-dbg #1
+      <3>[  416.840018] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+      <6>[  416.843002] Call trace:
+      <3>[  416.857927] INFO: task sbtest:417 blocked for more than 61 seconds.
+      <3>[  416.859802]       Tainted: G           O      5.15.163-dbg #1
+      <3>[  416.862896] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+      <6>[  416.866352] Call trace:
+      <3>[  416.876298] INFO: task sbtest:418 blocked for more than 61 seconds.
+      <3>[  416.880763]       Tainted: G           O      5.15.163-dbg #1
+      <3>[  416.882908] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+      <6>[  416.886700] Call trace:
+      <3>[  416.904642] INFO: task sbtest:419 blocked for more than 61 seconds.
+      <3>[  416.906562]       Tainted: G           O      5.15.163-dbg #1
+      <3>[  416.909726] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+      <6>[  416.913405] Call trace:
+      <4>[  416.930176] 
+      <4>[  416.930578] 1 lock held by khungtaskd/39:
+      <4>[  416.931212]  #0: ffffb554ef438a00 (rcu_read_lock){....}-{1:2}, at: debug_show_all_locks+0x44/0x1cc
+      <4>[  416.934348] 1 lock held by sbtest/414:
+      <4>[  416.934881]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_write+0xc0/0x518 [sbpipe]
+      <4>[  416.937362] 1 lock held by sbtest/415:
+      <4>[  416.937750]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_write+0xc0/0x518 [sbpipe]
+      <4>[  416.942724] 1 lock held by sbtest/416:
+      <4>[  416.943417]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+      <4>[  416.946977] 1 lock held by sbtest/417:
+      <4>[  416.947809]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+      <4>[  416.950959] 1 lock held by sbtest/418:
+      <4>[  416.951417]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+      <4>[  416.954154] 1 lock held by sbtest/419:
+      <4>[  416.954719]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+      <4>[  416.960699] 1 lock held by sbtest/420:
+      <4>[  416.961510]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+      <4>[  416.964430] 1 lock held by sbtest/421:
+      <4>[  416.964972]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+      <4>[  416.968370] =============================================
+==> TC09 FAIL
+
+sbtest: capacity = 4096
+[TC10] O_NONBLOCK -> EAGAIN
+    ok: read rỗng (writer còn mở) -> EAGAIN
+    ok: write khi đầy -> EAGAIN
+    ok: write(64) khi chỉ còn 30 byte trống -> EAGAIN (không ghi một phần)
+    ok: write(30) khi còn 30 byte trống -> 30
+RESULT TC10 PASS (211 ms)
+==> TC10 PASS
+
+sbtest: capacity = 4096
+[TC11] tín hiệu khi đang ngủ -> -ERESTARTSYS
+    ok: read đang ngủ + SIGUSR1 (không SA_RESTART) -> -1/EINTR
+    ok: read + SIGUSR1 (SA_RESTART) -> syscall chạy lại, nhận 'R': driver trả -ERESTARTSYS
+    ok: write đang ngủ + SIGUSR1 -> -1/EINTR
+    FAIL: quá 45 s chưa xong (driver treo / deadlock?)
+RESULT TC11 FAIL
+==> TC11 FAIL
+
+sbtest: capacity = 4096
+[TC12] con trỏ user lỗi -> EFAULT, buffer không đổi
+    ok: read lỗi ở đoạn chép thứ hai (vắt qua cuối ring) -> EFAULT, 20 byte còn nguyên
+    ok: write lỗi ở đoạn chép thứ hai -> EFAULT, buffer vẫn rỗng; ghi/đọc tiếp vẫn đúng
+    ok: write với con trỏ 1, NULL, vùng vắt qua trang không hợp lệ -> EFAULT
+    ok: buffer vẫn chỉ chứa đúng '12345' -> write lỗi không làm thay đổi buffer
+    ok: read với con trỏ 1, NULL và vùng vắt qua trang không hợp lệ -> EFAULT
+    ok: sau read lỗi, 'ABCDEF' vẫn còn nguyên trong buffer
+RESULT TC12 PASS (311 ms)
+==> TC12 PASS
+
+sbtest: capacity = 4096
+[TC13] poll(): POLLIN/POLLOUT/POLLHUP + đánh thức
+    ok: rỗng: không POLLIN, có POLLOUT (revents=0x4)
+    ok: có dữ liệu, còn chỗ: POLLIN|POLLOUT (revents=0x5)
+    ok: đầy: POLLIN, không POLLOUT (revents=0x1)
+    ok: poll(POLLOUT) đang chờ được đánh thức sau khi đọc 1 byte (390 ms)
+    ok: poll(POLLIN) đang chờ được đánh thức sau write (398 ms)
+    ok: poll đang chờ thức khi writer cuối cùng đóng: POLLHUP, không POLLIN (revents=0x10)
+    ok: rỗng và không còn writer: POLLHUP, không POLLIN (revents=0x10)
+RESULT TC13 PASS (3139 ms)
+==> TC13 PASS
+
+sbtest: capacity = 4096
+[TC14] hai thiết bị độc lập
+    ok: ghi vào sbpipe0 không làm sbpipe1 có dữ liệu
+    ok: sbpipe1 đầy không ảnh hưởng sbpipe0; sbpipe0 vẫn đọc đúng 'dev0data'
+RESULT TC14 PASS (260 ms)
+==> TC14 PASS
+
+sbtest: capacity = 4096
+[TC15] không ngủ khi giữ lock (không deadlock)
+    ok: 4 writer đang ngủ chờ chỗ trống
+    FAIL (line 1024): reader treo khi writer đang ngủ: writer ngủ trong lúc giữ lock?
+    FAIL: quá 60 s chưa xong (driver treo / deadlock?)
+RESULT TC15 FAIL
+==> TC15 FAIL
+
+[TC16] rmmod khi còn file đang mở; gỡ sạch; nạp/gỡ lặp lại
+    đã mở /dev/sbpipe0 (fd 3); lsmod: sbpipe                 24576  2
+    ok: rmmod bị từ chối vì module đang được dùng: rmmod: ERROR: Module sbpipe is in use
+    ok: sau khi đóng file, rmmod thành công, không còn /dev/sbpipe*, /sys/class/sbpipe, /sys/module/sbpipe, /proc/devices
+    ok: 10 vòng insmod/rmmod liên tiếp, mỗi vòng đều gỡ sạch
+==> TC16 PASS
+
+[TC17] tham số capacity: giá trị biên, chức năng ở capacity nhỏ nhất và lớn nhất
+[  921.778780] sbpipe: capacity must be in [64, 1048576], got 10
+    ok: capacity=10 bị từ chối (EINVAL, có thông báo trong dmesg, không để lại gì)
+[  925.645168] sbpipe: capacity must be in [64, 1048576], got 63
+    ok: capacity=63 bị từ chối (EINVAL, có thông báo trong dmesg, không để lại gì)
+[  929.286954] sbpipe: capacity must be in [64, 1048576], got 1048577
+    ok: capacity=1048577 bị từ chối (EINVAL, có thông báo trong dmesg, không để lại gì)
+    capacity = 64: TC03 TC06 TC08 TC10 TC12 TC17
+sbtest: capacity = 64
+[TC03] read() có dữ liệu: FIFO, xóa byte đã đọc
+    ok: read(3) -> 3 byte 'ABC' (byte cũ nhất trước)
+    ok: read(100) -> 7 byte 'DEFGHIJ' (chỉ trả số byte đang có)
+    ok: đọc lại -> EAGAIN: byte đã đọc đã bị xóa khỏi buffer
+    ok: dữ liệu đúng thứ tự khi vòng qua cuối ring buffer
+    ok: read(0) khi rỗng và write(0) khi đầy trả 0 ngay, buffer không đổi
+RESULT TC03 PASS (998 ms)
+sbtest: capacity = 64
+[TC06] write() còn chỗ: ghi tối đa, trả số byte
+    ok: write(100) khi còn 10 byte trống -> trả 10
+    ok: đọc lại đúng 64 byte theo thứ tự
+RESULT TC06 PASS (195 ms)
+sbtest: capacity = 64
+[TC08] write() <= 64 byte nguyên tử (tất định)
+    FAIL: quá 30 s chưa xong (driver treo / deadlock?)
+RESULT TC08 FAIL
+sbtest: capacity = 64
+[TC10] O_NONBLOCK -> EAGAIN
+    ok: read rỗng (writer còn mở) -> EAGAIN
+    ok: write khi đầy -> EAGAIN
+    ok: write(64) khi chỉ còn 30 byte trống -> EAGAIN (không ghi một phần)
+    ok: write(30) khi còn 30 byte trống -> 30
+RESULT TC10 PASS (211 ms)
+sbtest: capacity = 64
+[TC12] con trỏ user lỗi -> EFAULT, buffer không đổi
+    ok: read lỗi ở đoạn chép thứ hai (vắt qua cuối ring) -> EFAULT, 20 byte còn nguyên
+    ok: write lỗi ở đoạn chép thứ hai -> EFAULT, buffer vẫn rỗng; ghi/đọc tiếp vẫn đúng
+    ok: write với con trỏ 1, NULL, vùng vắt qua trang không hợp lệ -> EFAULT
+    ok: buffer vẫn chỉ chứa đúng '12345' -> write lỗi không làm thay đổi buffer
+    ok: read với con trỏ 1, NULL và vùng vắt qua trang không hợp lệ -> EFAULT
+    ok: sau read lỗi, 'ABCDEF' vẫn còn nguyên trong buffer
+RESULT TC12 PASS (257 ms)
+sbtest: capacity = 64
+[TC17] dung lượng = tham số capacity
+    ok: ghi được đúng 64 byte = capacity, sau đó EAGAIN
+RESULT TC17 PASS (205 ms)
+    capacity = 65: TC03 TC17
+sbtest: capacity = 65
+[TC03] read() có dữ liệu: FIFO, xóa byte đã đọc
+    ok: read(3) -> 3 byte 'ABC' (byte cũ nhất trước)
+    ok: read(100) -> 7 byte 'DEFGHIJ' (chỉ trả số byte đang có)
+    ok: đọc lại -> EAGAIN: byte đã đọc đã bị xóa khỏi buffer
+    ok: dữ liệu đúng thứ tự khi vòng qua cuối ring buffer
+    ok: read(0) khi rỗng và write(0) khi đầy trả 0 ngay, buffer không đổi
+RESULT TC03 PASS (1025 ms)
+sbtest: capacity = 65
+[TC17] dung lượng = tham số capacity
+    ok: ghi được đúng 65 byte = capacity, sau đó EAGAIN
+RESULT TC17 PASS (191 ms)
+    capacity = 127: TC03 TC17
+sbtest: capacity = 127
+[TC03] read() có dữ liệu: FIFO, xóa byte đã đọc
+    ok: read(3) -> 3 byte 'ABC' (byte cũ nhất trước)
+    ok: read(100) -> 7 byte 'DEFGHIJ' (chỉ trả số byte đang có)
+    ok: đọc lại -> EAGAIN: byte đã đọc đã bị xóa khỏi buffer
+    ok: dữ liệu đúng thứ tự khi vòng qua cuối ring buffer
+    ok: read(0) khi rỗng và write(0) khi đầy trả 0 ngay, buffer không đổi
+RESULT TC03 PASS (1033 ms)
+sbtest: capacity = 127
+[TC17] dung lượng = tham số capacity
+    ok: ghi được đúng 127 byte = capacity, sau đó EAGAIN
+RESULT TC17 PASS (226 ms)
+    capacity = 4095: TC03 TC17
+sbtest: capacity = 4095
+[TC03] read() có dữ liệu: FIFO, xóa byte đã đọc
+    ok: read(3) -> 3 byte 'ABC' (byte cũ nhất trước)
+    ok: read(100) -> 7 byte 'DEFGHIJ' (chỉ trả số byte đang có)
+    ok: đọc lại -> EAGAIN: byte đã đọc đã bị xóa khỏi buffer
+    ok: dữ liệu đúng thứ tự khi vòng qua cuối ring buffer
+    ok: read(0) khi rỗng và write(0) khi đầy trả 0 ngay, buffer không đổi
+RESULT TC03 PASS (1032 ms)
+sbtest: capacity = 4095
+[TC17] dung lượng = tham số capacity
+    ok: ghi được đúng 4095 byte = capacity, sau đó EAGAIN
+RESULT TC17 PASS (210 ms)
+    capacity = 4097: TC03 TC17
+sbtest: capacity = 4097
+[TC03] read() có dữ liệu: FIFO, xóa byte đã đọc
+    ok: read(3) -> 3 byte 'ABC' (byte cũ nhất trước)
+    ok: read(100) -> 7 byte 'DEFGHIJ' (chỉ trả số byte đang có)
+    ok: đọc lại -> EAGAIN: byte đã đọc đã bị xóa khỏi buffer
+    ok: dữ liệu đúng thứ tự khi vòng qua cuối ring buffer
+    ok: read(0) khi rỗng và write(0) khi đầy trả 0 ngay, buffer không đổi
+RESULT TC03 PASS (1051 ms)
+sbtest: capacity = 4097
+[TC17] dung lượng = tham số capacity
+    ok: ghi được đúng 4097 byte = capacity, sau đó EAGAIN
+RESULT TC17 PASS (179 ms)
+    capacity = 1048576: TC03 TC06 TC17
+sbtest: capacity = 1048576
+[TC03] read() có dữ liệu: FIFO, xóa byte đã đọc
+    ok: read(3) -> 3 byte 'ABC' (byte cũ nhất trước)
+    ok: read(100) -> 7 byte 'DEFGHIJ' (chỉ trả số byte đang có)
+    ok: đọc lại -> EAGAIN: byte đã đọc đã bị xóa khỏi buffer
+    ok: dữ liệu đúng thứ tự khi vòng qua cuối ring buffer
+    ok: read(0) khi rỗng và write(0) khi đầy trả 0 ngay, buffer không đổi
+RESULT TC03 PASS (1939 ms)
+sbtest: capacity = 1048576
+[TC06] write() còn chỗ: ghi tối đa, trả số byte
+    ok: write(100) khi còn 10 byte trống -> trả 10
+    ok: đọc lại đúng 1048576 byte theo thứ tự
+RESULT TC06 PASS (553 ms)
+sbtest: capacity = 1048576
+[TC17] dung lượng = tham số capacity
+    ok: ghi được đúng 1048576 byte = capacity, sau đó EAGAIN
+RESULT TC17 PASS (878 ms)
+    capacity = 256: TC17
+sbtest: capacity = 256
+[TC17] dung lượng = tham số capacity
+    ok: ghi được đúng 256 byte = capacity, sau đó EAGAIN
+RESULT TC17 PASS (248 ms)
+    capacity = mặc định (4096): TC17
+sbtest: capacity = 4096
+[TC17] dung lượng = tham số capacity
+    ok: ghi được đúng 4096 byte = capacity, sau đó EAGAIN
+RESULT TC17 PASS (197 ms)
+==> TC17 FAIL
+
+[TC20] lỗi giữa chừng trong init (fail_at=1..8): insmod thất bại, không để lại gì
+    ok: fail_at=1: insmod thất bại, mọi tài nguyên đã tạo được dọn sạch
+    ok: fail_at=2: insmod thất bại, mọi tài nguyên đã tạo được dọn sạch
+    ok: fail_at=3: insmod thất bại, mọi tài nguyên đã tạo được dọn sạch
+    ok: fail_at=4: insmod thất bại, mọi tài nguyên đã tạo được dọn sạch
+    ok: fail_at=5: insmod thất bại, mọi tài nguyên đã tạo được dọn sạch
+    ok: fail_at=6: insmod thất bại, mọi tài nguyên đã tạo được dọn sạch
+    ok: fail_at=7: insmod thất bại, mọi tài nguyên đã tạo được dọn sạch
+    ok: fail_at=8: insmod thất bại, mọi tài nguyên đã tạo được dọn sạch
+    ok: sau 8 lần nạp lỗi, nạp bình thường vẫn hoạt động
+==> TC20 PASS
+
+[TC18] stress: 4 luồng ghi + 4 luồng đọc, 60s, trên CẢ HAI thiết bị cùng lúc
+  --- /dev/sbpipe0 ---
+    sbstress: dev=/dev/sbpipe0 writers=4 readers=4 duration=60s record=48B
+      t= 10s  records read=4761
+    sbstress: FAIL - TREO: 10 s không đọc thêm được byte nào; còn 8 luồng kẹt, đã đọc 4761 bản ghi
+      duplicated=0 corrupted=0 out_of_order=0 short_write=0 write_err=0 bad_read_len=0 read_err=0
+  --- /dev/sbpipe1 ---
+    sbstress: dev=/dev/sbpipe1 writers=4 readers=4 duration=60s record=40B
+      t= 10s  records read=11516
+      t= 20s  records read=27989
+      t= 30s  records read=43917
+      t= 40s  records read=60575
+      t= 50s  records read=76965
+      t= 60s  records read=93335
+      writer 0: wrote 24215 records, lost 0, phantom 0
+      writer 1: wrote 24102 records, lost 0, phantom 0
+      writer 2: wrote 21326 records, lost 0, phantom 0
+      writer 3: wrote 23709 records, lost 0, phantom 0
+    RESULT-STRESS written=93352 read=93352 bytes_read=3734080
+      lost=0 phantom=0
+      duplicated=0 corrupted=0 out_of_order=0 short_write=0 write_err=0 bad_read_len=0 read_err=0
+      bản ghi mỗi reader: 23310 23687 23201 23154
+    sbstress: PASS - mỗi bản ghi được đọc đúng một lần, không hỏng; mỗi reader thấy seq của từng writer tăng dần; mọi reader đều đọc được dữ liệu
+==> TC18 FAIL
+
+[TC19] dmesg toàn bộ phiên test không có oops/BUG/WARNING; gỡ module sạch cuối phiên
+    hrtimer: 0 dòng mức 4, ngoại lệ QEMU=1
+    các dòng mức warn trở lên (để xem lại bằng tay):
+      <4>[  176.419128] sbpipe: loading out-of-tree module taints kernel.
+      <3>[  386.127181] INFO: task sbtest:416 blocked for more than 30 seconds.
+      <3>[  386.131391]       Tainted: G           O      5.15.163-dbg #1
+      <3>[  386.132976] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+      <3>[  386.149938] INFO: task sbtest:417 blocked for more than 30 seconds.
+      <3>[  386.152396]       Tainted: G           O      5.15.163-dbg #1
+      <3>[  386.155949] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+      <3>[  386.174247] INFO: task sbtest:418 blocked for more than 30 seconds.
+      <3>[  386.176203]       Tainted: G           O      5.15.163-dbg #1
+      <3>[  386.177321] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+      <3>[  386.190290] INFO: task sbtest:419 blocked for more than 30 seconds.
+      <3>[  386.191653]       Tainted: G           O      5.15.163-dbg #1
+      <3>[  386.192737] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+      <3>[  386.205283] INFO: task sbtest:420 blocked for more than 30 seconds.
+      <3>[  386.207495]       Tainted: G           O      5.15.163-dbg #1
+      <3>[  386.209429] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+      <3>[  386.226761] INFO: task sbtest:421 blocked for more than 30 seconds.
+      <3>[  386.228290]       Tainted: G           O      5.15.163-dbg #1
+      <3>[  386.229499] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+      <4>[  386.248657] 
+      <4>[  386.250010] 1 lock held by khungtaskd/39:
+      <4>[  386.250719]  #0: ffffb554ef438a00 (rcu_read_lock){....}-{1:2}, at: debug_show_all_locks+0x44/0x1cc
+      <4>[  386.255773] 1 lock held by sbtest/414:
+      <4>[  386.256385]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_write+0xc0/0x518 [sbpipe]
+      <4>[  386.259728] 1 lock held by sbtest/415:
+      <4>[  386.260240]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_write+0xc0/0x518 [sbpipe]
+      <4>[  386.265920] 1 lock held by sbtest/416:
+      <4>[  386.266464]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+      <4>[  386.269534] 1 lock held by sbtest/417:
+      <4>[  386.270024]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+      <4>[  386.273162] 1 lock held by sbtest/418:
+      <4>[  386.273676]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+      <4>[  386.276752] 1 lock held by sbtest/419:
+      <4>[  386.277248]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+      <4>[  386.281837] 1 lock held by sbtest/420:
+      <4>[  386.282358]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+      <4>[  386.284426] 1 lock held by sbtest/421:
+      <4>[  386.284697]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+      <4>[  386.287049] =============================================
+      <3>[  416.836036] INFO: task sbtest:416 blocked for more than 61 seconds.
+      <3>[  416.838386]       Tainted: G           O      5.15.163-dbg #1
+      <3>[  416.840018] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+      <3>[  416.857927] INFO: task sbtest:417 blocked for more than 61 seconds.
+      <3>[  416.859802]       Tainted: G           O      5.15.163-dbg #1
+      <3>[  416.862896] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+      <3>[  416.876298] INFO: task sbtest:418 blocked for more than 61 seconds.
+      <3>[  416.880763]       Tainted: G           O      5.15.163-dbg #1
+      <3>[  416.882908] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+      <3>[  416.904642] INFO: task sbtest:419 blocked for more than 61 seconds.
+      <3>[  416.906562]       Tainted: G           O      5.15.163-dbg #1
+      <3>[  416.909726] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+      <4>[  416.930176] 
+      <4>[  416.930578] 1 lock held by khungtaskd/39:
+      <4>[  416.931212]  #0: ffffb554ef438a00 (rcu_read_lock){....}-{1:2}, at: debug_show_all_locks+0x44/0x1cc
+      <4>[  416.934348] 1 lock held by sbtest/414:
+      <4>[  416.934881]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_write+0xc0/0x518 [sbpipe]
+      <4>[  416.937362] 1 lock held by sbtest/415:
+      <4>[  416.937750]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_write+0xc0/0x518 [sbpipe]
+      <4>[  416.942724] 1 lock held by sbtest/416:
+      <4>[  416.943417]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+      <4>[  416.946977] 1 lock held by sbtest/417:
+      <4>[  416.947809]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+      <4>[  416.950959] 1 lock held by sbtest/418:
+      <4>[  416.951417]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+      <4>[  416.954154] 1 lock held by sbtest/419:
+      <4>[  416.954719]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+      <4>[  416.960699] 1 lock held by sbtest/420:
+      <4>[  416.961510]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+      <4>[  416.964430] 1 lock held by sbtest/421:
+      <4>[  416.964972]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+      <4>[  416.968370] =============================================
+      <3>[  921.778780] sbpipe: capacity must be in [64, 1048576], got 10
+      <3>[  925.645168] sbpipe: capacity must be in [64, 1048576], got 63
+      <3>[  929.286954] sbpipe: capacity must be in [64, 1048576], got 1048577
+    <3>[  386.127181] INFO: task sbtest:416 blocked for more than 30 seconds.
+    <3>[  386.131391]       Tainted: G           O      5.15.163-dbg #1
+    <3>[  386.132976] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+    <6>[  386.136404] Call trace:
+    <3>[  386.149938] INFO: task sbtest:417 blocked for more than 30 seconds.
+    <3>[  386.152396]       Tainted: G           O      5.15.163-dbg #1
+    <3>[  386.155949] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+    <6>[  386.159587] Call trace:
+    <3>[  386.174247] INFO: task sbtest:418 blocked for more than 30 seconds.
+    <3>[  386.176203]       Tainted: G           O      5.15.163-dbg #1
+    <3>[  386.177321] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+    <6>[  386.179132] Call trace:
+    <3>[  386.190290] INFO: task sbtest:419 blocked for more than 30 seconds.
+    <3>[  386.191653]       Tainted: G           O      5.15.163-dbg #1
+    <3>[  386.192737] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+    <6>[  386.194571] Call trace:
+    <3>[  386.205283] INFO: task sbtest:420 blocked for more than 30 seconds.
+    <3>[  386.207495]       Tainted: G           O      5.15.163-dbg #1
+    <3>[  386.209429] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+    <6>[  386.212828] Call trace:
+    <3>[  386.226761] INFO: task sbtest:421 blocked for more than 30 seconds.
+    <3>[  386.228290]       Tainted: G           O      5.15.163-dbg #1
+    <3>[  386.229499] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+    <6>[  386.234500] Call trace:
+    <4>[  386.248657] 
+    <4>[  386.250010] 1 lock held by khungtaskd/39:
+    <4>[  386.250719]  #0: ffffb554ef438a00 (rcu_read_lock){....}-{1:2}, at: debug_show_all_locks+0x44/0x1cc
+    <4>[  386.255773] 1 lock held by sbtest/414:
+    <4>[  386.256385]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_write+0xc0/0x518 [sbpipe]
+    <4>[  386.259728] 1 lock held by sbtest/415:
+    <4>[  386.260240]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_write+0xc0/0x518 [sbpipe]
+    <4>[  386.265920] 1 lock held by sbtest/416:
+    <4>[  386.266464]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+    <4>[  386.269534] 1 lock held by sbtest/417:
+    <4>[  386.270024]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+    <4>[  386.273162] 1 lock held by sbtest/418:
+    <4>[  386.273676]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+    <4>[  386.276752] 1 lock held by sbtest/419:
+    <4>[  386.277248]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+    <4>[  386.281837] 1 lock held by sbtest/420:
+    <4>[  386.282358]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+    <4>[  386.284426] 1 lock held by sbtest/421:
+    <4>[  386.284697]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+    <4>[  386.287049] =============================================
+    <3>[  416.836036] INFO: task sbtest:416 blocked for more than 61 seconds.
+    <3>[  416.838386]       Tainted: G           O      5.15.163-dbg #1
+    <3>[  416.840018] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+    <6>[  416.843002] Call trace:
+    <3>[  416.857927] INFO: task sbtest:417 blocked for more than 61 seconds.
+    <3>[  416.859802]       Tainted: G           O      5.15.163-dbg #1
+    <3>[  416.862896] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+    <6>[  416.866352] Call trace:
+    <3>[  416.876298] INFO: task sbtest:418 blocked for more than 61 seconds.
+    <3>[  416.880763]       Tainted: G           O      5.15.163-dbg #1
+    <3>[  416.882908] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+    <6>[  416.886700] Call trace:
+    <3>[  416.904642] INFO: task sbtest:419 blocked for more than 61 seconds.
+    <3>[  416.906562]       Tainted: G           O      5.15.163-dbg #1
+    <3>[  416.909726] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+    <6>[  416.913405] Call trace:
+    <4>[  416.930176] 
+    <4>[  416.930578] 1 lock held by khungtaskd/39:
+    <4>[  416.931212]  #0: ffffb554ef438a00 (rcu_read_lock){....}-{1:2}, at: debug_show_all_locks+0x44/0x1cc
+    <4>[  416.934348] 1 lock held by sbtest/414:
+    <4>[  416.934881]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_write+0xc0/0x518 [sbpipe]
+    <4>[  416.937362] 1 lock held by sbtest/415:
+    <4>[  416.937750]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_write+0xc0/0x518 [sbpipe]
+    <4>[  416.942724] 1 lock held by sbtest/416:
+    <4>[  416.943417]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+    <4>[  416.946977] 1 lock held by sbtest/417:
+    <4>[  416.947809]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+    <4>[  416.950959] 1 lock held by sbtest/418:
+    <4>[  416.951417]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+    <4>[  416.954154] 1 lock held by sbtest/419:
+    <4>[  416.954719]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+    <4>[  416.960699] 1 lock held by sbtest/420:
+    <4>[  416.961510]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+    <4>[  416.964430] 1 lock held by sbtest/421:
+    <4>[  416.964972]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+    <4>[  416.968370] =============================================
+==> TC19 FAIL
+
+=================== KẾT QUẢ ===================
+  TC00  PASS biên dịch không cảnh báo
+  TC01  PASS nạp module, tạo thiết bị tự động
+  TC02  PASS lseek()/pread() -> ESPIPE
+  TC03  PASS read() có dữ liệu: FIFO, xóa byte đã đọc
+  TC04  PASS read() rỗng, còn writer: ngủ tới khi có dữ liệu
+  TC05  PASS read() rỗng, không còn writer: trả 0
+  TC06  PASS write() còn chỗ: ghi tối đa, trả số byte
+  TC07  FAIL write() đầy: ngủ tới khi có chỗ
+  TC08  FAIL write() <= 64 byte nguyên tử (tất định)
+  TC09  FAIL write() <= 64 byte không trộn lẫn (8 tiến trình)
+  TC10  PASS O_NONBLOCK -> EAGAIN
+  TC11  FAIL tín hiệu khi đang ngủ -> -ERESTARTSYS
+  TC12  PASS con trỏ user lỗi -> EFAULT, buffer không đổi
+  TC13  PASS poll(): POLLIN/POLLOUT/POLLHUP + đánh thức
+  TC14  PASS hai thiết bị độc lập
+  TC15  FAIL không ngủ khi giữ lock (không deadlock)
+  TC16  PASS rmmod bị từ chối khi còn file mở; gỡ sạch
+  TC17  FAIL dung lượng buffer = tham số capacity, giá trị biên
+  TC20  PASS lỗi giữa chừng khi nạp module được dọn sạch
+  TC18  FAIL stress 4W/4R 60s, dữ liệu tự kiểm chứng
+  TC19  FAIL dmesg sạch trong suốt phiên test; gỡ module sạch
+-----------------------------------------------
+  PASS: 13   FAIL: 8   SKIP: 0   (bug mode 2, stress 60s)
+  không chính thức: đây là bản driver lỗi cố ý
+
+---- dmesg (từ dấu sbpipe-test-20261219_122200-142) ----
+<7>[  165.356499] sbpipe-test-20261219_122200-142
+<4>[  176.419128] sbpipe: loading out-of-tree module taints kernel.
+<5>[  176.685772] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  176.686395] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  194.282244] sbpipe: unloaded
+<5>[  196.802262] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  196.803013] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  206.436835] sbpipe: unloaded
+<5>[  209.100857] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  209.101593] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  220.309356] sbpipe: unloaded
+<5>[  222.970050] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  222.970717] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  233.850804] sbpipe: unloaded
+<5>[  236.348755] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  236.349153] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  248.131019] sbpipe: unloaded
+<5>[  250.682405] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  250.683168] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  260.074290] sbpipe: unloaded
+<5>[  262.548631] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  262.549032] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  302.681987] sbpipe: unloaded
+<5>[  305.514714] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  305.515396] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  345.730129] sbpipe: unloaded
+<5>[  348.508460] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  348.508911] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<3>[  386.127181] INFO: task sbtest:416 blocked for more than 30 seconds.
+<3>[  386.131391]       Tainted: G           O      5.15.163-dbg #1
+<3>[  386.132976] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+<6>[  386.134675] task:sbtest          state:D stack:    0 pid:  416 ppid:   413 flags:0x00000004
+<6>[  386.136404] Call trace:
+<6>[  386.136728]  __switch_to+0x15c/0x1dc
+<6>[  386.137272]  __schedule+0x524/0xd80
+<6>[  386.137716]  schedule+0xf4/0x1a0
+<6>[  386.138056]  schedule_preempt_disabled+0x3c/0x70
+<6>[  386.141049]  __mutex_lock+0x43c/0x640
+<6>[  386.141555]  mutex_lock_nested+0x60/0x74
+<6>[  386.141923]  sbpipe_open+0x78/0x144 [sbpipe]
+<6>[  386.142411]  chrdev_open+0x15c/0x350
+<6>[  386.142774]  do_dentry_open+0x300/0x6fc
+<6>[  386.143192]  vfs_open+0x54/0x64
+<6>[  386.143597]  path_openat+0xd80/0x1154
+<6>[  386.144282]  do_filp_open+0x108/0x210
+<6>[  386.144972]  do_sys_openat2+0x130/0x28c
+<6>[  386.145668]  __arm64_sys_openat+0xfc/0x164
+<6>[  386.146332]  invoke_syscall+0x60/0x190
+<6>[  386.147025]  el0_svc_common.constprop.0+0x80/0x164
+<6>[  386.147764]  do_el0_svc+0x38/0xac
+<6>[  386.148366]  el0_svc+0x6c/0xf0
+<6>[  386.148808]  el0t_64_sync_handler+0x108/0x114
+<6>[  386.149175]  el0t_64_sync+0x1a0/0x1a4
+<3>[  386.149938] INFO: task sbtest:417 blocked for more than 30 seconds.
+<3>[  386.152396]       Tainted: G           O      5.15.163-dbg #1
+<3>[  386.155949] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+<6>[  386.158418] task:sbtest          state:D stack:    0 pid:  417 ppid:   413 flags:0x0000000c
+<6>[  386.159587] Call trace:
+<6>[  386.159849]  __switch_to+0x15c/0x1dc
+<6>[  386.160236]  __schedule+0x524/0xd80
+<6>[  386.160659]  schedule+0xf4/0x1a0
+<6>[  386.161221]  schedule_preempt_disabled+0x3c/0x70
+<6>[  386.161826]  __mutex_lock+0x43c/0x640
+<6>[  386.162476]  mutex_lock_nested+0x60/0x74
+<6>[  386.163098]  sbpipe_open+0x78/0x144 [sbpipe]
+<6>[  386.163914]  chrdev_open+0x15c/0x350
+<6>[  386.164553]  do_dentry_open+0x300/0x6fc
+<6>[  386.165168]  vfs_open+0x54/0x64
+<6>[  386.165718]  path_openat+0xd80/0x1154
+<6>[  386.166446]  do_filp_open+0x108/0x210
+<6>[  386.167047]  do_sys_openat2+0x130/0x28c
+<6>[  386.167625]  __arm64_sys_openat+0xfc/0x164
+<6>[  386.168226]  invoke_syscall+0x60/0x190
+<6>[  386.171080]  el0_svc_common.constprop.0+0x80/0x164
+<6>[  386.171787]  do_el0_svc+0x38/0xac
+<6>[  386.172392]  el0_svc+0x6c/0xf0
+<6>[  386.173034]  el0t_64_sync_handler+0x108/0x114
+<6>[  386.173650]  el0t_64_sync+0x1a0/0x1a4
+<3>[  386.174247] INFO: task sbtest:418 blocked for more than 30 seconds.
+<3>[  386.176203]       Tainted: G           O      5.15.163-dbg #1
+<3>[  386.177321] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+<6>[  386.178490] task:sbtest          state:D stack:    0 pid:  418 ppid:   413 flags:0x00000004
+<6>[  386.179132] Call trace:
+<6>[  386.179383]  __switch_to+0x15c/0x1dc
+<6>[  386.179741]  __schedule+0x524/0xd80
+<6>[  386.180077]  schedule+0xf4/0x1a0
+<6>[  386.180400]  schedule_preempt_disabled+0x3c/0x70
+<6>[  386.180730]  __mutex_lock+0x43c/0x640
+<6>[  386.181105]  mutex_lock_nested+0x60/0x74
+<6>[  386.181451]  sbpipe_open+0x78/0x144 [sbpipe]
+<6>[  386.181904]  chrdev_open+0x15c/0x350
+<6>[  386.182281]  do_dentry_open+0x300/0x6fc
+<6>[  386.182635]  vfs_open+0x54/0x64
+<6>[  386.182939]  path_openat+0xd80/0x1154
+<6>[  386.183289]  do_filp_open+0x108/0x210
+<6>[  386.183636]  do_sys_openat2+0x130/0x28c
+<6>[  386.185818]  __arm64_sys_openat+0xfc/0x164
+<6>[  386.186468]  invoke_syscall+0x60/0x190
+<6>[  386.187092]  el0_svc_common.constprop.0+0x80/0x164
+<6>[  386.187726]  do_el0_svc+0x38/0xac
+<6>[  386.188383]  el0_svc+0x6c/0xf0
+<6>[  386.189000]  el0t_64_sync_handler+0x108/0x114
+<6>[  386.189649]  el0t_64_sync+0x1a0/0x1a4
+<3>[  386.190290] INFO: task sbtest:419 blocked for more than 30 seconds.
+<3>[  386.191653]       Tainted: G           O      5.15.163-dbg #1
+<3>[  386.192737] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+<6>[  386.193915] task:sbtest          state:D stack:    0 pid:  419 ppid:   413 flags:0x00000004
+<6>[  386.194571] Call trace:
+<6>[  386.194816]  __switch_to+0x15c/0x1dc
+<6>[  386.195176]  __schedule+0x524/0xd80
+<6>[  386.195497]  schedule+0xf4/0x1a0
+<6>[  386.195828]  schedule_preempt_disabled+0x3c/0x70
+<6>[  386.196160]  __mutex_lock+0x43c/0x640
+<6>[  386.196526]  mutex_lock_nested+0x60/0x74
+<6>[  386.196875]  sbpipe_open+0x78/0x144 [sbpipe]
+<6>[  386.197366]  chrdev_open+0x15c/0x350
+<6>[  386.197714]  do_dentry_open+0x300/0x6fc
+<6>[  386.198083]  vfs_open+0x54/0x64
+<6>[  386.198389]  path_openat+0xd80/0x1154
+<6>[  386.198716]  do_filp_open+0x108/0x210
+<6>[  386.199047]  do_sys_openat2+0x130/0x28c
+<6>[  386.199355]  __arm64_sys_openat+0xfc/0x164
+<6>[  386.199665]  invoke_syscall+0x60/0x190
+<6>[  386.201506]  el0_svc_common.constprop.0+0x80/0x164
+<6>[  386.202300]  do_el0_svc+0x38/0xac
+<6>[  386.203048]  el0_svc+0x6c/0xf0
+<6>[  386.203884]  el0t_64_sync_handler+0x108/0x114
+<6>[  386.204599]  el0t_64_sync+0x1a0/0x1a4
+<3>[  386.205283] INFO: task sbtest:420 blocked for more than 30 seconds.
+<3>[  386.207495]       Tainted: G           O      5.15.163-dbg #1
+<3>[  386.209429] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+<6>[  386.211730] task:sbtest          state:D stack:    0 pid:  420 ppid:   413 flags:0x00000004
+<6>[  386.212828] Call trace:
+<6>[  386.213333]  __switch_to+0x15c/0x1dc
+<6>[  386.213982]  __schedule+0x524/0xd80
+<6>[  386.214589]  schedule+0xf4/0x1a0
+<6>[  386.215159]  schedule_preempt_disabled+0x3c/0x70
+<6>[  386.217348]  __mutex_lock+0x43c/0x640
+<6>[  386.217999]  mutex_lock_nested+0x60/0x74
+<6>[  386.218653]  sbpipe_open+0x78/0x144 [sbpipe]
+<6>[  386.219511]  chrdev_open+0x15c/0x350
+<6>[  386.220155]  do_dentry_open+0x300/0x6fc
+<6>[  386.220833]  vfs_open+0x54/0x64
+<6>[  386.221386]  path_openat+0xd80/0x1154
+<6>[  386.221972]  do_filp_open+0x108/0x210
+<6>[  386.222635]  do_sys_openat2+0x130/0x28c
+<6>[  386.223134]  __arm64_sys_openat+0xfc/0x164
+<6>[  386.223572]  invoke_syscall+0x60/0x190
+<6>[  386.224138]  el0_svc_common.constprop.0+0x80/0x164
+<6>[  386.224693]  do_el0_svc+0x38/0xac
+<6>[  386.225109]  el0_svc+0x6c/0xf0
+<6>[  386.225588]  el0t_64_sync_handler+0x108/0x114
+<6>[  386.226211]  el0t_64_sync+0x1a0/0x1a4
+<3>[  386.226761] INFO: task sbtest:421 blocked for more than 30 seconds.
+<3>[  386.228290]       Tainted: G           O      5.15.163-dbg #1
+<3>[  386.229499] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+<6>[  386.233399] task:sbtest          state:D stack:    0 pid:  421 ppid:   413 flags:0x00000004
+<6>[  386.234500] Call trace:
+<6>[  386.234991]  __switch_to+0x15c/0x1dc
+<6>[  386.235662]  __schedule+0x524/0xd80
+<6>[  386.236249]  schedule+0xf4/0x1a0
+<6>[  386.236824]  schedule_preempt_disabled+0x3c/0x70
+<6>[  386.237451]  __mutex_lock+0x43c/0x640
+<6>[  386.238033]  mutex_lock_nested+0x60/0x74
+<6>[  386.238635]  sbpipe_open+0x78/0x144 [sbpipe]
+<6>[  386.239506]  chrdev_open+0x15c/0x350
+<6>[  386.240118]  do_dentry_open+0x300/0x6fc
+<6>[  386.240756]  vfs_open+0x54/0x64
+<6>[  386.241359]  path_openat+0xd80/0x1154
+<6>[  386.241968]  do_filp_open+0x108/0x210
+<6>[  386.242610]  do_sys_openat2+0x130/0x28c
+<6>[  386.243694]  __arm64_sys_openat+0xfc/0x164
+<6>[  386.244027]  invoke_syscall+0x60/0x190
+<6>[  386.244372]  el0_svc_common.constprop.0+0x80/0x164
+<6>[  386.244727]  do_el0_svc+0x38/0xac
+<6>[  386.245183]  el0_svc+0x6c/0xf0
+<6>[  386.245638]  el0t_64_sync_handler+0x108/0x114
+<6>[  386.245999]  el0t_64_sync+0x1a0/0x1a4
+<4>[  386.248657] 
+                  Showing all locks held in the system:
+<4>[  386.250010] 1 lock held by khungtaskd/39:
+<4>[  386.250719]  #0: ffffb554ef438a00 (rcu_read_lock){....}-{1:2}, at: debug_show_all_locks+0x44/0x1cc
+<4>[  386.255773] 1 lock held by sbtest/414:
+<4>[  386.256385]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_write+0xc0/0x518 [sbpipe]
+<4>[  386.259728] 1 lock held by sbtest/415:
+<4>[  386.260240]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_write+0xc0/0x518 [sbpipe]
+<4>[  386.265920] 1 lock held by sbtest/416:
+<4>[  386.266464]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+<4>[  386.269534] 1 lock held by sbtest/417:
+<4>[  386.270024]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+<4>[  386.273162] 1 lock held by sbtest/418:
+<4>[  386.273676]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+<4>[  386.276752] 1 lock held by sbtest/419:
+<4>[  386.277248]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+<4>[  386.281837] 1 lock held by sbtest/420:
+<4>[  386.282358]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+<4>[  386.284426] 1 lock held by sbtest/421:
+<4>[  386.284697]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+
+<4>[  386.287049] =============================================
+
+<3>[  416.836036] INFO: task sbtest:416 blocked for more than 61 seconds.
+<3>[  416.838386]       Tainted: G           O      5.15.163-dbg #1
+<3>[  416.840018] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+<6>[  416.841916] task:sbtest          state:D stack:    0 pid:  416 ppid:   413 flags:0x00000004
+<6>[  416.843002] Call trace:
+<6>[  416.843542]  __switch_to+0x15c/0x1dc
+<6>[  416.844234]  __schedule+0x524/0xd80
+<6>[  416.844952]  schedule+0xf4/0x1a0
+<6>[  416.847048]  schedule_preempt_disabled+0x3c/0x70
+<6>[  416.847794]  __mutex_lock+0x43c/0x640
+<6>[  416.848423]  mutex_lock_nested+0x60/0x74
+<6>[  416.849031]  sbpipe_open+0x78/0x144 [sbpipe]
+<6>[  416.849912]  chrdev_open+0x15c/0x350
+<6>[  416.850480]  do_dentry_open+0x300/0x6fc
+<6>[  416.851098]  vfs_open+0x54/0x64
+<6>[  416.851755]  path_openat+0xd80/0x1154
+<6>[  416.852388]  do_filp_open+0x108/0x210
+<6>[  416.853002]  do_sys_openat2+0x130/0x28c
+<6>[  416.853641]  __arm64_sys_openat+0xfc/0x164
+<6>[  416.854230]  invoke_syscall+0x60/0x190
+<6>[  416.854862]  el0_svc_common.constprop.0+0x80/0x164
+<6>[  416.855544]  do_el0_svc+0x38/0xac
+<6>[  416.856190]  el0_svc+0x6c/0xf0
+<6>[  416.856740]  el0t_64_sync_handler+0x108/0x114
+<6>[  416.857298]  el0t_64_sync+0x1a0/0x1a4
+<3>[  416.857927] INFO: task sbtest:417 blocked for more than 61 seconds.
+<3>[  416.859802]       Tainted: G           O      5.15.163-dbg #1
+<3>[  416.862896] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+<6>[  416.865390] task:sbtest          state:D stack:    0 pid:  417 ppid:   413 flags:0x0000000c
+<6>[  416.866352] Call trace:
+<6>[  416.866611]  __switch_to+0x15c/0x1dc
+<6>[  416.867002]  __schedule+0x524/0xd80
+<6>[  416.867360]  schedule+0xf4/0x1a0
+<6>[  416.867742]  schedule_preempt_disabled+0x3c/0x70
+<6>[  416.868169]  __mutex_lock+0x43c/0x640
+<6>[  416.868506]  mutex_lock_nested+0x60/0x74
+<6>[  416.868833]  sbpipe_open+0x78/0x144 [sbpipe]
+<6>[  416.869332]  chrdev_open+0x15c/0x350
+<6>[  416.869736]  do_dentry_open+0x300/0x6fc
+<6>[  416.870094]  vfs_open+0x54/0x64
+<6>[  416.870502]  path_openat+0xd80/0x1154
+<6>[  416.871136]  do_filp_open+0x108/0x210
+<6>[  416.871581]  do_sys_openat2+0x130/0x28c
+<6>[  416.872075]  __arm64_sys_openat+0xfc/0x164
+<6>[  416.872448]  invoke_syscall+0x60/0x190
+<6>[  416.873126]  el0_svc_common.constprop.0+0x80/0x164
+<6>[  416.873775]  do_el0_svc+0x38/0xac
+<6>[  416.874401]  el0_svc+0x6c/0xf0
+<6>[  416.875016]  el0t_64_sync_handler+0x108/0x114
+<6>[  416.875686]  el0t_64_sync+0x1a0/0x1a4
+<3>[  416.876298] INFO: task sbtest:418 blocked for more than 61 seconds.
+<3>[  416.880763]       Tainted: G           O      5.15.163-dbg #1
+<3>[  416.882908] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+<6>[  416.885220] task:sbtest          state:D stack:    0 pid:  418 ppid:   413 flags:0x00000004
+<6>[  416.886700] Call trace:
+<6>[  416.887239]  __switch_to+0x15c/0x1dc
+<6>[  416.887932]  __schedule+0x524/0xd80
+<6>[  416.888533]  schedule+0xf4/0x1a0
+<6>[  416.889145]  schedule_preempt_disabled+0x3c/0x70
+<6>[  416.889832]  __mutex_lock+0x43c/0x640
+<6>[  416.890422]  mutex_lock_nested+0x60/0x74
+<6>[  416.891289]  sbpipe_open+0x78/0x144 [sbpipe]
+<6>[  416.892004]  chrdev_open+0x15c/0x350
+<6>[  416.895321]  do_dentry_open+0x300/0x6fc
+<6>[  416.897299]  vfs_open+0x54/0x64
+<6>[  416.898038]  path_openat+0xd80/0x1154
+<6>[  416.898975]  do_filp_open+0x108/0x210
+<6>[  416.899710]  do_sys_openat2+0x130/0x28c
+<6>[  416.900288]  __arm64_sys_openat+0xfc/0x164
+<6>[  416.900939]  invoke_syscall+0x60/0x190
+<6>[  416.901743]  el0_svc_common.constprop.0+0x80/0x164
+<6>[  416.902359]  do_el0_svc+0x38/0xac
+<6>[  416.902918]  el0_svc+0x6c/0xf0
+<6>[  416.903493]  el0t_64_sync_handler+0x108/0x114
+<6>[  416.904090]  el0t_64_sync+0x1a0/0x1a4
+<3>[  416.904642] INFO: task sbtest:419 blocked for more than 61 seconds.
+<3>[  416.906562]       Tainted: G           O      5.15.163-dbg #1
+<3>[  416.909726] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+<6>[  416.911758] task:sbtest          state:D stack:    0 pid:  419 ppid:   413 flags:0x00000004
+<6>[  416.913405] Call trace:
+<6>[  416.913943]  __switch_to+0x15c/0x1dc
+<6>[  416.914638]  __schedule+0x524/0xd80
+<6>[  416.915026]  schedule+0xf4/0x1a0
+<6>[  416.915615]  schedule_preempt_disabled+0x3c/0x70
+<6>[  416.916246]  __mutex_lock+0x43c/0x640
+<6>[  416.916931]  mutex_lock_nested+0x60/0x74
+<6>[  416.917535]  sbpipe_open+0x78/0x144 [sbpipe]
+<6>[  416.918350]  chrdev_open+0x15c/0x350
+<6>[  416.919069]  do_dentry_open+0x300/0x6fc
+<6>[  416.919743]  vfs_open+0x54/0x64
+<6>[  416.920424]  path_openat+0xd80/0x1154
+<6>[  416.921074]  do_filp_open+0x108/0x210
+<6>[  416.922010]  do_sys_openat2+0x130/0x28c
+<6>[  416.922548]  __arm64_sys_openat+0xfc/0x164
+<6>[  416.923028]  invoke_syscall+0x60/0x190
+<6>[  416.927132]  el0_svc_common.constprop.0+0x80/0x164
+<6>[  416.927968]  do_el0_svc+0x38/0xac
+<6>[  416.928944]  el0_svc+0x6c/0xf0
+<6>[  416.929363]  el0t_64_sync_handler+0x108/0x114
+<6>[  416.929803]  el0t_64_sync+0x1a0/0x1a4
+<4>[  416.930176] 
+                  Showing all locks held in the system:
+<4>[  416.930578] 1 lock held by khungtaskd/39:
+<4>[  416.931212]  #0: ffffb554ef438a00 (rcu_read_lock){....}-{1:2}, at: debug_show_all_locks+0x44/0x1cc
+<4>[  416.934348] 1 lock held by sbtest/414:
+<4>[  416.934881]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_write+0xc0/0x518 [sbpipe]
+<4>[  416.937362] 1 lock held by sbtest/415:
+<4>[  416.937750]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_write+0xc0/0x518 [sbpipe]
+<4>[  416.942724] 1 lock held by sbtest/416:
+<4>[  416.943417]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+<4>[  416.946977] 1 lock held by sbtest/417:
+<4>[  416.947809]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+<4>[  416.950959] 1 lock held by sbtest/418:
+<4>[  416.951417]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+<4>[  416.954154] 1 lock held by sbtest/419:
+<4>[  416.954719]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+<4>[  416.960699] 1 lock held by sbtest/420:
+<4>[  416.961510]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+<4>[  416.964430] 1 lock held by sbtest/421:
+<4>[  416.964972]  #0: ffffb554a770fed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+
+<4>[  416.968370] =============================================
+
+<6>[  659.309487] sbpipe: unloaded
+<5>[  661.663226] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  661.664020] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  671.295647] sbpipe: unloaded
+<5>[  673.884331] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  673.885548] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  730.439163] sbpipe: unloaded
+<5>[  733.050723] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  733.051128] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  743.016328] sbpipe: unloaded
+<5>[  745.613385] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  745.616225] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  759.383587] sbpipe: unloaded
+<5>[  762.151085] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  762.151832] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  772.767606] sbpipe: unloaded
+<5>[  775.522044] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  775.522711] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  844.559357] sbpipe: unloaded
+<5>[  847.143993] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  847.144461] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  855.061042] sbpipe: unloaded
+<5>[  859.418613] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  859.419020] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  861.392817] sbpipe: unloaded
+<5>[  864.938122] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  864.938538] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  867.038551] sbpipe: unloaded
+<5>[  870.575425] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  870.575861] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  872.660008] sbpipe: unloaded
+<5>[  875.757125] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  875.757546] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  877.619805] sbpipe: unloaded
+<5>[  880.701755] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  880.702529] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  882.655186] sbpipe: unloaded
+<5>[  885.991156] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  885.991917] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  888.160542] sbpipe: unloaded
+<5>[  891.709653] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  891.710054] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  893.674350] sbpipe: unloaded
+<5>[  896.941987] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  896.942735] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  898.940749] sbpipe: unloaded
+<5>[  902.861960] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  902.862549] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  905.191332] sbpipe: unloaded
+<5>[  908.801341] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  908.801738] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  911.020316] sbpipe: unloaded
+<3>[  921.778780] sbpipe: capacity must be in [64, 1048576], got 10
+<3>[  925.645168] sbpipe: capacity must be in [64, 1048576], got 63
+<3>[  929.286954] sbpipe: capacity must be in [64, 1048576], got 1048577
+<5>[  932.914938] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  932.915604] sbpipe: loaded, 2 devices at 511:0, capacity=64
+<6>[  937.035926] sbpipe: unloaded
+<5>[  939.080349] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  939.080763] sbpipe: loaded, 2 devices at 511:0, capacity=64
+<6>[  942.243067] sbpipe: unloaded
+<5>[  944.527030] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  944.527460] sbpipe: loaded, 2 devices at 511:0, capacity=64
+<6>[  977.910386] sbpipe: unloaded
+<5>[  980.095940] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  980.096667] sbpipe: loaded, 2 devices at 511:0, capacity=64
+<6>[  983.229454] sbpipe: unloaded
+<5>[  985.280075] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  985.280806] sbpipe: loaded, 2 devices at 511:0, capacity=64
+<6>[  988.501912] sbpipe: unloaded
+<5>[  990.692675] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  990.693066] sbpipe: loaded, 2 devices at 511:0, capacity=64
+<6>[  993.975898] sbpipe: unloaded
+<5>[  996.065065] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  996.065858] sbpipe: loaded, 2 devices at 511:0, capacity=65
+<6>[ 1000.011253] sbpipe: unloaded
+<5>[ 1002.185616] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[ 1002.186354] sbpipe: loaded, 2 devices at 511:0, capacity=65
+<6>[ 1005.621368] sbpipe: unloaded
+<5>[ 1008.617571] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[ 1008.618188] sbpipe: loaded, 2 devices at 511:0, capacity=127
+<6>[ 1012.952773] sbpipe: unloaded
+<5>[ 1015.527556] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[ 1015.528166] sbpipe: loaded, 2 devices at 511:0, capacity=127
+<6>[ 1019.303886] sbpipe: unloaded
+<5>[ 1021.553072] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[ 1021.553496] sbpipe: loaded, 2 devices at 511:0, capacity=4095
+<6>[ 1025.655317] sbpipe: unloaded
+<5>[ 1027.969238] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[ 1027.970051] sbpipe: loaded, 2 devices at 511:0, capacity=4095
+<6>[ 1031.352148] sbpipe: unloaded
+<5>[ 1033.659647] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[ 1033.660404] sbpipe: loaded, 2 devices at 511:0, capacity=4097
+<6>[ 1037.886028] sbpipe: unloaded
+<5>[ 1040.043088] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[ 1040.043481] sbpipe: loaded, 2 devices at 511:0, capacity=4097
+<6>[ 1043.257054] sbpipe: unloaded
+<5>[ 1045.536695] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[ 1045.537088] sbpipe: loaded, 2 devices at 511:0, capacity=1048576
+<6>[ 1050.412095] sbpipe: unloaded
+<5>[ 1052.657019] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[ 1052.657757] sbpipe: loaded, 2 devices at 511:0, capacity=1048576
+<6>[ 1056.406236] sbpipe: unloaded
+<5>[ 1058.479096] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[ 1058.479495] sbpipe: loaded, 2 devices at 511:0, capacity=1048576
+<6>[ 1062.318952] sbpipe: unloaded
+<5>[ 1064.328096] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[ 1064.328483] sbpipe: loaded, 2 devices at 511:0, capacity=256
+<6>[ 1068.038989] sbpipe: unloaded
+<5>[ 1070.267972] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[ 1070.268367] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[ 1073.497764] sbpipe: unloaded
+<6>[ 1083.651957] sbpipe: fail_at=1: simulating init failure (-12)
+<6>[ 1083.652645] sbpipe: init failed (-12), everything released
+<6>[ 1083.901260] sbpipe: fail_at=1: simulating init failure (-12)
+<6>[ 1083.901791] sbpipe: init failed (-12), everything released
+<6>[ 1088.134911] sbpipe: fail_at=2: simulating init failure (-12)
+<6>[ 1088.135786] sbpipe: init failed (-12), everything released
+<6>[ 1088.418936] sbpipe: fail_at=2: simulating init failure (-12)
+<6>[ 1088.420304] sbpipe: init failed (-12), everything released
+<6>[ 1092.706358] sbpipe: fail_at=3: simulating init failure (-16)
+<6>[ 1092.707448] sbpipe: init failed (-16), everything released
+<6>[ 1096.943021] sbpipe: fail_at=4: simulating init failure (-12)
+<6>[ 1096.943979] sbpipe: init failed (-12), everything released
+<6>[ 1097.191418] sbpipe: fail_at=4: simulating init failure (-12)
+<6>[ 1097.193365] sbpipe: init failed (-12), everything released
+<6>[ 1101.638436] sbpipe: fail_at=5: simulating init failure (-16)
+<6>[ 1101.644777] sbpipe: init failed (-16), everything released
+<6>[ 1105.888080] sbpipe: fail_at=6: simulating init failure (-12)
+<6>[ 1105.894587] sbpipe: init failed (-12), everything released
+<6>[ 1106.149282] sbpipe: fail_at=6: simulating init failure (-12)
+<6>[ 1106.152265] sbpipe: init failed (-12), everything released
+<6>[ 1110.354873] sbpipe: fail_at=7: simulating init failure (-16)
+<6>[ 1110.381608] sbpipe: init failed (-16), everything released
+<6>[ 1115.106673] sbpipe: fail_at=8: simulating init failure (-12)
+<6>[ 1115.150290] sbpipe: init failed (-12), everything released
+<6>[ 1115.487412] sbpipe: fail_at=8: simulating init failure (-12)
+<6>[ 1115.512596] sbpipe: init failed (-12), everything released
+<5>[ 1120.015281] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[ 1120.015683] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[ 1122.707094] sbpipe: unloaded
+<5>[ 1132.632963] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[ 1132.633360] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[ 1205.096607] sbpipe: unloaded
+
+log: logs/test_20261219_122200_bug2.log
+dmesg: logs/dmesg_20261219_122200_bug2.log
+EXIT 1: có test không đạt
+sbpipe-init: run_tests.sh EXIT=1
+sbpipe-init: đã lưu /root/sbpipe (kèm logs) về đĩa payload
+[ 1230.629580] sysrq: Power Off
+[ 1230.746938] reboot: Power down

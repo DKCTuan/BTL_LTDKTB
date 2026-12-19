@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.pdf binary
+*.docx binary
+logs/*.log -text
+*.png binary
+*.ps1 text eol=lf

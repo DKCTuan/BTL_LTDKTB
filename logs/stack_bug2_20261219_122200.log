@@ -1,0 +1,26 @@
+Linux sbpipe-arm64 5.15.163-dbg #1 SMP PREEMPT Fri Dec 18 20:15:11 WIB 2026 aarch64 aarch64 aarch64 GNU/Linux
+f0b697c5a39352a876836574b14f2a5775e60b7ea3f89ba8179690db2a37b7f1  driver/sbpipe_bug2.ko
+pid=362 wchan=sbpipe_write state=S
+[<0>] __switch_to+0x15c/0x1dc
+[<0>] sbpipe_write+0x18c/0x518 [sbpipe]
+[<0>] vfs_write+0x11c/0x2d0
+[<0>] ksys_write+0x164/0x180
+[<0>] __arm64_sys_write+0x44/0x60
+[<0>] invoke_syscall+0x60/0x190
+[<0>] el0_svc_common.constprop.0+0x80/0x164
+[<0>] do_el0_svc+0x38/0xac
+[<0>] el0_svc+0x6c/0xf0
+[<0>] el0t_64_sync_handler+0x108/0x114
+[<0>] el0t_64_sync+0x1a0/0x1a4
+pid=361 wchan=sbpipe_read state=S
+[<0>] __switch_to+0x15c/0x1dc
+[<0>] sbpipe_read+0xf4/0x51c [sbpipe]
+[<0>] vfs_read+0xd8/0x25c
+[<0>] ksys_read+0x164/0x180
+[<0>] __arm64_sys_read+0x44/0x60
+[<0>] invoke_syscall+0x60/0x190
+[<0>] el0_svc_common.constprop.0+0x80/0x164
+[<0>] do_el0_svc+0x38/0xac
+[<0>] el0_svc+0x6c/0xf0
+[<0>] el0t_64_sync_handler+0x108/0x114
+[<0>] el0t_64_sync+0x1a0/0x1a4
