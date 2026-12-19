@@ -2,7 +2,7 @@ sbpipe-init: đã chép project vào /root/sbpipe
 sbpipe-init: 5.15.163-dbg aarch64, 4 CPU
 hrtimer môi trường QEMU: ngoại lệ=1 (SBPIPE_STRICT=1 để tắt)
 =================== sbpipe test suite ===================
-date      : Sat Dec 19 12:22:06 UTC 2026
+date      : Sat Dec 19 15:59:08 UTC 2026
 kernel    : 5.15.163-dbg  (aarch64)
 cpus      : 4
 gcc       : 
@@ -13,28 +13,29 @@ stress    : 60s
 ---- build ----
 dùng module build sẵn: driver/sbpipe_bug1.ko
 manifest:
-  date        2026-12-19T19:18:41+07:00
+  date        2026-12-19T22:56:53+07:00
   kernel      5.15.163-dbg (/home/congtuan/sbpipe-arm64/linux)
   compiler    aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
-  build_log   logs/build_arm64_20261219_191828.log
+  build_log   logs/build_arm64_20261219_225639.log
+  git_commit  ca9640f28c9d8139a4495e6137c19b79d5b11294
   kernel_img  94abc3b22193a5f687579839d11374dcd6acf1c19199aafc42816fec2e383a82  arch/arm64/boot/Image
   kernel_cfg  9cdef8e551b131b250811de25d9bf96c747080714e096bd6ce98ff6cbe41098c  .config
   kernel_src  7c6d66f0266faf94d04b3bfe0d7a06eae3484c50 Linux 5.15.163 (/home/congtuan/linux-5.15.163)
   qemu        QEMU emulator version 11.1.0 (v11.1.0-12130-ge470268ff4)
   rootfs_img  e959b111aee08963463e7aecbb62bed017292fd31ec7d8f62a7011cac4385dc8  rootfs-arm64.img
   rootfs_pkgs logs/rootfs-packages.txt (57 gói)
-  source      3414dcef0c67b6610b15b72ce1f44136b041f8146479a53df39145d49a5da765  driver/sbpipe.c
+  source      49977f2b5283972c087560e622d5ef6f713b465d7d5e91f21ead31197b0167d1  driver/sbpipe.c
   source      ca31141c933f743cbfe8c82680d72f3d0fcb90295b13e4a625cdb05e98264ceb  driver/Makefile
-  source      df997b358f1ed8e2cca9291ad6642846d16d18248d94adad087aea58906a1f73  tests/sbtest.c
-  source      d4c39b5d2213333731de5e4d17e5d9fae80db0b8c7d6414a4e8e82a7b98607d5  tests/sbstress.c
+  source      011f39394e491accb4584568fc4a6f9d46eb6fb4dcfd47a30955b59cfc359dbb  tests/sbtest.c
+  source      f0b290527aea476c0703ef0c0c921342606f4f15619a0a28ceea9fc83858043b  tests/sbstress.c
   source      f04c0c2fb5755bab03e0771265aa6672e9b1e5c9f9984deb7cdfaf628e97c7e6  tests/Makefile
-  source      9cc7a2853a0d9778e8d73467f5d15a41094683fa87bc89c812ac05f3b78d476e  run_tests.sh
+  source      47c8362005e4ccff9782731293f8604284d9400dd24c2e14d0c675da61034c8b  run_tests.sh
   source      eda4ac4c3f4e76341c3055b981075060827c9973b54e91c5eb6699421d3a4620  Makefile
-  source      17a4745e1a42c6cfafb7ccc0f79c9dbf8c137178e2953ba3c6ae5318077a4d09  qemu-arm64/boot.ps1
+  source      cec1d394463524dd6b3b0ecd0fa6607bb223c818a32b47f083cb3184f7fb00bb  qemu-arm64/boot.ps1
   source      ae954f5e7665bff74b854d84dfae21297464fd3ff0bb1f5986e291b9a8be4466  qemu-arm64/build-kernel.sh
-  source      af7d77b061bb179ad65be088b9a0877102063ddb916cad33f4c0494b000ea151  qemu-arm64/common.sh
+  source      20ae35593c53453d9bbe4416cd408030f49b1523a6b46fc2d3dec2ec75631eb6  qemu-arm64/common.sh
   source      9460e037e4223ba135a9eeb596e7c3ece34b864bcc281baa766364846d6ba8ff  qemu-arm64/make-rootfs.sh
-  source      1ba76de29ec557bd73451ce77e5211e73e389dd9c607a1876c1cba4458a8813a  qemu-arm64/pack.sh
+  source      7a93155623399159e30baa124cfa36700af9c9d6c0cf96929f214f2fa9b7b344  qemu-arm64/pack.sh
   source      1bdc36bee3ca3b4ae9328da30d4c2675f9d2cc07acdfa57913d9d89642ac1758  qemu-arm64/pull-logs.sh
 kiểm tra checksum (module, test, log biên dịch; mã nguồn):
 driver/sbpipe.ko: OK
@@ -42,7 +43,7 @@ driver/sbpipe_bug1.ko: OK
 driver/sbpipe_bug2.ko: OK
 tests/sbtest: OK
 tests/sbstress: OK
-logs/build_arm64_20261219_191828.log: OK
+logs/build_arm64_20261219_225639.log: OK
 driver/sbpipe.c: OK
 driver/Makefile: OK
 tests/sbtest.c: OK
@@ -62,47 +63,47 @@ parm:           capacity:ring buffer size in bytes per device (64..1048576, defa
 parm:           trace:log each callback: 0 = off, 1 = on (int)
 parm:           fail_at:fault injection: fail module init at step 1..8 (0 = off) (int)
 sha256 các file được test:
-  7f12a8dec787d867b2299e6ebf34012df9145d65789f1586864bf3f4a3680d18  driver/sbpipe_bug1.ko
-  5a5cd9a6096a57004d83925b8c1bb6430dff0a4e4b5ca7a219a4b17bb4347f8d  tests/sbtest
-  de58d3d2ffb1463aae0350f0c680ab7b2a891dd4b3591bdcccf5087e7a88a4d7  tests/sbstress
+  4206eda3dda98f0c5af87cbe0ae46efea13666fbbf4fbbd03c21f60bd6e108b9  driver/sbpipe_bug1.ko
+  85ed152adf76de838a012f2058fd351c8399c005e116bda5a04a1a292875a931  tests/sbtest
+  7575a67fab3d5062a1aa1fe7029be6fc774887ffa55ca5ce08a362e271017d45  tests/sbstress
 
 [TC00] biên dịch không cảnh báo
-    log biên dịch: logs/build_arm64_20261219_191828.log
+    log biên dịch: logs/build_arm64_20261219_225639.log
       ### make -C driver KDIR=/home/congtuan/sbpipe-arm64/linux BUG=1 KCFLAGS=-g
-      make: Entering directory '/home/congtuan/sbpipe-arm64/build/sbpipe/driver'
-      make -C /home/congtuan/sbpipe-arm64/linux M=/home/congtuan/sbpipe-arm64/build/sbpipe/driver modules
+      make: Entering directory '/home/congtuan/sbpipe-arm64/run-ca9640f.zTou3z/build/sbpipe/driver'
+      make -C /home/congtuan/sbpipe-arm64/linux M=/home/congtuan/sbpipe-arm64/run-ca9640f.zTou3z/build/sbpipe/driver modules
       make[1]: Entering directory '/home/congtuan/sbpipe-arm64/linux'
-        CC [M]  /home/congtuan/sbpipe-arm64/build/sbpipe/driver/sbpipe.o
-        MODPOST /home/congtuan/sbpipe-arm64/build/sbpipe/driver/Module.symvers
-        CC [M]  /home/congtuan/sbpipe-arm64/build/sbpipe/driver/sbpipe.mod.o
-        LD [M]  /home/congtuan/sbpipe-arm64/build/sbpipe/driver/sbpipe.ko
+        CC [M]  /home/congtuan/sbpipe-arm64/run-ca9640f.zTou3z/build/sbpipe/driver/sbpipe.o
+        MODPOST /home/congtuan/sbpipe-arm64/run-ca9640f.zTou3z/build/sbpipe/driver/Module.symvers
+        CC [M]  /home/congtuan/sbpipe-arm64/run-ca9640f.zTou3z/build/sbpipe/driver/sbpipe.mod.o
+        LD [M]  /home/congtuan/sbpipe-arm64/run-ca9640f.zTou3z/build/sbpipe/driver/sbpipe.ko
       make[1]: Leaving directory '/home/congtuan/sbpipe-arm64/linux'
-      make: Leaving directory '/home/congtuan/sbpipe-arm64/build/sbpipe/driver'
+      make: Leaving directory '/home/congtuan/sbpipe-arm64/run-ca9640f.zTou3z/build/sbpipe/driver'
       ### make -C driver KDIR=/home/congtuan/sbpipe-arm64/linux BUG=2 KCFLAGS=-g
-      make: Entering directory '/home/congtuan/sbpipe-arm64/build/sbpipe/driver'
-      make -C /home/congtuan/sbpipe-arm64/linux M=/home/congtuan/sbpipe-arm64/build/sbpipe/driver modules
+      make: Entering directory '/home/congtuan/sbpipe-arm64/run-ca9640f.zTou3z/build/sbpipe/driver'
+      make -C /home/congtuan/sbpipe-arm64/linux M=/home/congtuan/sbpipe-arm64/run-ca9640f.zTou3z/build/sbpipe/driver modules
       make[1]: Entering directory '/home/congtuan/sbpipe-arm64/linux'
-        CC [M]  /home/congtuan/sbpipe-arm64/build/sbpipe/driver/sbpipe.o
-        MODPOST /home/congtuan/sbpipe-arm64/build/sbpipe/driver/Module.symvers
-        CC [M]  /home/congtuan/sbpipe-arm64/build/sbpipe/driver/sbpipe.mod.o
-        LD [M]  /home/congtuan/sbpipe-arm64/build/sbpipe/driver/sbpipe.ko
+        CC [M]  /home/congtuan/sbpipe-arm64/run-ca9640f.zTou3z/build/sbpipe/driver/sbpipe.o
+        MODPOST /home/congtuan/sbpipe-arm64/run-ca9640f.zTou3z/build/sbpipe/driver/Module.symvers
+        CC [M]  /home/congtuan/sbpipe-arm64/run-ca9640f.zTou3z/build/sbpipe/driver/sbpipe.mod.o
+        LD [M]  /home/congtuan/sbpipe-arm64/run-ca9640f.zTou3z/build/sbpipe/driver/sbpipe.ko
       make[1]: Leaving directory '/home/congtuan/sbpipe-arm64/linux'
-      make: Leaving directory '/home/congtuan/sbpipe-arm64/build/sbpipe/driver'
+      make: Leaving directory '/home/congtuan/sbpipe-arm64/run-ca9640f.zTou3z/build/sbpipe/driver'
       ### make -C driver KDIR=/home/congtuan/sbpipe-arm64/linux BUG=0 KCFLAGS=-g
-      make: Entering directory '/home/congtuan/sbpipe-arm64/build/sbpipe/driver'
-      make -C /home/congtuan/sbpipe-arm64/linux M=/home/congtuan/sbpipe-arm64/build/sbpipe/driver modules
+      make: Entering directory '/home/congtuan/sbpipe-arm64/run-ca9640f.zTou3z/build/sbpipe/driver'
+      make -C /home/congtuan/sbpipe-arm64/linux M=/home/congtuan/sbpipe-arm64/run-ca9640f.zTou3z/build/sbpipe/driver modules
       make[1]: Entering directory '/home/congtuan/sbpipe-arm64/linux'
-        CC [M]  /home/congtuan/sbpipe-arm64/build/sbpipe/driver/sbpipe.o
-        MODPOST /home/congtuan/sbpipe-arm64/build/sbpipe/driver/Module.symvers
-        CC [M]  /home/congtuan/sbpipe-arm64/build/sbpipe/driver/sbpipe.mod.o
-        LD [M]  /home/congtuan/sbpipe-arm64/build/sbpipe/driver/sbpipe.ko
+        CC [M]  /home/congtuan/sbpipe-arm64/run-ca9640f.zTou3z/build/sbpipe/driver/sbpipe.o
+        MODPOST /home/congtuan/sbpipe-arm64/run-ca9640f.zTou3z/build/sbpipe/driver/Module.symvers
+        CC [M]  /home/congtuan/sbpipe-arm64/run-ca9640f.zTou3z/build/sbpipe/driver/sbpipe.mod.o
+        LD [M]  /home/congtuan/sbpipe-arm64/run-ca9640f.zTou3z/build/sbpipe/driver/sbpipe.ko
       make[1]: Leaving directory '/home/congtuan/sbpipe-arm64/linux'
-      make: Leaving directory '/home/congtuan/sbpipe-arm64/build/sbpipe/driver'
+      make: Leaving directory '/home/congtuan/sbpipe-arm64/run-ca9640f.zTou3z/build/sbpipe/driver'
       ### make -C tests CC=aarch64-linux-gnu-gcc (-Wall -Wextra -Werror -static)
-      make: Entering directory '/home/congtuan/sbpipe-arm64/build/sbpipe/tests'
+      make: Entering directory '/home/congtuan/sbpipe-arm64/run-ca9640f.zTou3z/build/sbpipe/tests'
       aarch64-linux-gnu-gcc -O2 -g -Wall -Wextra -Werror -static -o sbtest sbtest.c -lpthread
       aarch64-linux-gnu-gcc -O2 -g -Wall -Wextra -Werror -static -o sbstress sbstress.c -lpthread
-      make: Leaving directory '/home/congtuan/sbpipe-arm64/build/sbpipe/tests'
+      make: Leaving directory '/home/congtuan/sbpipe-arm64/run-ca9640f.zTou3z/build/sbpipe/tests'
     ok: 0 cảnh báo
 ==> TC00 PASS
 
@@ -116,7 +117,7 @@ sbtest: capacity = 4096
 [TC02] lseek()/pread() -> ESPIPE
     ok: lseek(SET/CUR/END) = -1, errno = ESPIPE
     ok: pread = -1, errno = ESPIPE
-RESULT TC02 PASS (205 ms)
+RESULT TC02 PASS (158 ms)
 ==> TC02 PASS
 
 sbtest: capacity = 4096
@@ -133,7 +134,7 @@ sbtest: capacity = 4096
 [TC04] read() rỗng, còn writer: ngủ tới khi có dữ liệu
     ok: reader đang ngủ (state S) khi buffer rỗng và writer còn mở
     ok: sau write('Z'), reader thức dậy và nhận đúng 1 byte 'Z'
-RESULT TC04 PASS (1204 ms)
+RESULT TC04 PASS (1024 ms)
 ==> TC04 PASS
 
 sbtest: capacity = 4096
@@ -142,21 +143,21 @@ sbtest: capacity = 4096
     ok: (b) reader đang ngủ nhận 0 (EOF) khi writer cuối cùng đóng
     ok: (c) đọc hết 'hello' còn lại, lần sau trả 0
     ok: (d) 2 writer + 1 fd dup: reader chỉ nhận 0 sau khi đóng fd ghi cuối cùng
-RESULT TC05 PASS (2944 ms)
+RESULT TC05 PASS (2509 ms)
 ==> TC05 PASS
 
 sbtest: capacity = 4096
 [TC06] write() còn chỗ: ghi tối đa, trả số byte
     ok: write(100) khi còn 10 byte trống -> trả 10
     ok: đọc lại đúng 4096 byte theo thứ tự
-RESULT TC06 PASS (239 ms)
+RESULT TC06 PASS (178 ms)
 ==> TC06 PASS
 
 sbtest: capacity = 4096
 [TC07] write() đầy: ngủ tới khi có chỗ
     ok: writer ngủ khi buffer đầy
     ok: reader đọc 1 byte -> writer thức dậy, ghi được 1 byte
-RESULT TC07 PASS (1413 ms)
+RESULT TC07 PASS (942 ms)
 ==> TC07 PASS
 
 sbtest: capacity = 4096
@@ -165,16 +166,15 @@ sbtest: capacity = 4096
     ok: sau khi giải phóng 34 byte (đủ 64 trống) -> write(64) trả 64
     ok: khối 64 byte nằm liền nhau ở cuối buffer
     ok: write(65) khi còn 30 byte trống -> trả 30 (chỉ <= 64 mới nguyên tử)
-RESULT TC08 PASS (1557 ms)
+RESULT TC08 PASS (2053 ms)
 ==> TC08 PASS
 
 sbtest: capacity = 4096
 [TC09] write() <= 64 byte không trộn lẫn (8 tiến trình)
-    writer 1: nhận seq 2, mong đợi 1 (mất/lặp/sai thứ tự)
-    writer 0: nhận seq 22, mong đợi 21 (mất/lặp/sai thứ tự)
-    writer 1: nhận seq 4, mong đợi 3 (mất/lặp/sai thứ tự)
-    FAIL (line 695): sau 1000 byte đầu (tách được 28 bản ghi): 89 byte mất khung, 0 bản ghi sai id, 0 bản ghi lẫn byte lạ, 3 bản ghi sai số thứ tự
-RESULT TC09 FAIL (558 ms)
+    writer 1: nhận seq 4, mong đợi 0 (mất/lặp/sai thứ tự)
+    writer 0: nhận seq 37, mong đợi 35 (mất/lặp/sai thứ tự)
+    FAIL (line 695): sau 2000 byte đầu (tách được 52 bản ghi): 232 byte mất khung, 0 bản ghi sai id, 0 bản ghi lẫn byte lạ, 2 bản ghi sai số thứ tự
+RESULT TC09 FAIL (526 ms)
 ==> TC09 FAIL
 
 sbtest: capacity = 4096
@@ -183,7 +183,7 @@ sbtest: capacity = 4096
     ok: write khi đầy -> EAGAIN
     ok: write(64) khi chỉ còn 30 byte trống -> EAGAIN (không ghi một phần)
     ok: write(30) khi còn 30 byte trống -> 30
-RESULT TC10 PASS (250 ms)
+RESULT TC10 PASS (212 ms)
 ==> TC10 PASS
 
 sbtest: capacity = 4096
@@ -192,7 +192,7 @@ sbtest: capacity = 4096
     ok: read + SIGUSR1 (SA_RESTART) -> syscall chạy lại, nhận 'R': driver trả -ERESTARTSYS
     ok: write đang ngủ + SIGUSR1 -> -1/EINTR
     ok: write + SIGUSR1 (SA_RESTART) -> syscall chạy lại thành công
-RESULT TC11 PASS (4817 ms)
+RESULT TC11 PASS (3148 ms)
 ==> TC11 PASS
 
 sbtest: capacity = 4096
@@ -203,7 +203,7 @@ sbtest: capacity = 4096
     ok: buffer vẫn chỉ chứa đúng '12345' -> write lỗi không làm thay đổi buffer
     ok: read với con trỏ 1, NULL và vùng vắt qua trang không hợp lệ -> EFAULT
     ok: sau read lỗi, 'ABCDEF' vẫn còn nguyên trong buffer
-RESULT TC12 PASS (279 ms)
+RESULT TC12 PASS (308 ms)
 ==> TC12 PASS
 
 sbtest: capacity = 4096
@@ -211,28 +211,28 @@ sbtest: capacity = 4096
     ok: rỗng: không POLLIN, có POLLOUT (revents=0x4)
     ok: có dữ liệu, còn chỗ: POLLIN|POLLOUT (revents=0x5)
     ok: đầy: POLLIN, không POLLOUT (revents=0x1)
-    ok: poll(POLLOUT) đang chờ được đánh thức sau khi đọc 1 byte (374 ms)
-    ok: poll(POLLIN) đang chờ được đánh thức sau write (396 ms)
+    ok: poll(POLLOUT) đang chờ được đánh thức sau khi đọc 1 byte (328 ms)
+    ok: poll(POLLIN) đang chờ được đánh thức sau write (397 ms)
     ok: poll đang chờ thức khi writer cuối cùng đóng: POLLHUP, không POLLIN (revents=0x10)
     ok: rỗng và không còn writer: POLLHUP, không POLLIN (revents=0x10)
-RESULT TC13 PASS (3136 ms)
+RESULT TC13 PASS (2370 ms)
 ==> TC13 PASS
 
 sbtest: capacity = 4096
 [TC14] hai thiết bị độc lập
     ok: ghi vào sbpipe0 không làm sbpipe1 có dữ liệu
     ok: sbpipe1 đầy không ảnh hưởng sbpipe0; sbpipe0 vẫn đọc đúng 'dev0data'
-RESULT TC14 PASS (226 ms)
+RESULT TC14 PASS (199 ms)
 ==> TC14 PASS
 
 sbtest: capacity = 4096
 [TC15] không ngủ khi giữ lock (không deadlock)
     ok: 4 writer đang ngủ chờ chỗ trống
-    ok: reader lấy được lock và đọc 64 byte trong 9 ms
+    ok: reader lấy được lock và đọc 64 byte trong 3 ms
     ok: cả 4 writer được đánh thức, tổng 4352 byte đọc đủ
     ok: writer ghi được khi 4 reader đang ngủ; tất cả reader kết thúc, tổng 4 byte
     ok: writer 1 ghi trước khi chỉ trống 1 byte, writer 64 ghi đủ sau khi có chỗ
-RESULT TC15 PASS (7757 ms)
+RESULT TC15 PASS (7550 ms)
 ==> TC15 PASS
 
 [TC16] rmmod khi còn file đang mở; gỡ sạch; nạp/gỡ lặp lại
@@ -243,11 +243,11 @@ RESULT TC15 PASS (7757 ms)
 ==> TC16 PASS
 
 [TC17] tham số capacity: giá trị biên, chức năng ở capacity nhỏ nhất và lớn nhất
-[  473.261883] sbpipe: capacity must be in [64, 1048576], got 10
+[  433.800172] sbpipe: capacity must be in [64, 1048576], got 10
     ok: capacity=10 bị từ chối (EINVAL, có thông báo trong dmesg, không để lại gì)
-[  477.108902] sbpipe: capacity must be in [64, 1048576], got 63
+[  437.482375] sbpipe: capacity must be in [64, 1048576], got 63
     ok: capacity=63 bị từ chối (EINVAL, có thông báo trong dmesg, không để lại gì)
-[  480.971298] sbpipe: capacity must be in [64, 1048576], got 1048577
+[  441.135876] sbpipe: capacity must be in [64, 1048576], got 1048577
     ok: capacity=1048577 bị từ chối (EINVAL, có thông báo trong dmesg, không để lại gì)
     capacity = 64: TC03 TC06 TC08 TC10 TC12 TC17
 sbtest: capacity = 64
@@ -257,26 +257,26 @@ sbtest: capacity = 64
     ok: đọc lại -> EAGAIN: byte đã đọc đã bị xóa khỏi buffer
     ok: dữ liệu đúng thứ tự khi vòng qua cuối ring buffer
     ok: read(0) khi rỗng và write(0) khi đầy trả 0 ngay, buffer không đổi
-RESULT TC03 PASS (1191 ms)
+RESULT TC03 PASS (1163 ms)
 sbtest: capacity = 64
 [TC06] write() còn chỗ: ghi tối đa, trả số byte
     ok: write(100) khi còn 10 byte trống -> trả 10
     ok: đọc lại đúng 64 byte theo thứ tự
-RESULT TC06 PASS (229 ms)
+RESULT TC06 PASS (245 ms)
 sbtest: capacity = 64
 [TC08] write() <= 64 byte nguyên tử (tất định)
     ok: writer 64 vẫn ngủ, writer nonblock ghi đủ 30 byte trống
     ok: sau khi giải phóng 34 byte (đủ 64 trống) -> write(64) trả 64
     ok: khối 64 byte nằm liền nhau ở cuối buffer
     ok: write(65) khi còn 30 byte trống -> trả 30 (chỉ <= 64 mới nguyên tử)
-RESULT TC08 PASS (1546 ms)
+RESULT TC08 PASS (1491 ms)
 sbtest: capacity = 64
 [TC10] O_NONBLOCK -> EAGAIN
     ok: read rỗng (writer còn mở) -> EAGAIN
     ok: write khi đầy -> EAGAIN
     ok: write(64) khi chỉ còn 30 byte trống -> EAGAIN (không ghi một phần)
     ok: write(30) khi còn 30 byte trống -> 30
-RESULT TC10 PASS (210 ms)
+RESULT TC10 PASS (217 ms)
 sbtest: capacity = 64
 [TC12] con trỏ user lỗi -> EFAULT, buffer không đổi
     ok: read lỗi ở đoạn chép thứ hai (vắt qua cuối ring) -> EFAULT, 20 byte còn nguyên
@@ -285,11 +285,11 @@ sbtest: capacity = 64
     ok: buffer vẫn chỉ chứa đúng '12345' -> write lỗi không làm thay đổi buffer
     ok: read với con trỏ 1, NULL và vùng vắt qua trang không hợp lệ -> EFAULT
     ok: sau read lỗi, 'ABCDEF' vẫn còn nguyên trong buffer
-RESULT TC12 PASS (256 ms)
+RESULT TC12 PASS (268 ms)
 sbtest: capacity = 64
 [TC17] dung lượng = tham số capacity
     ok: ghi được đúng 64 byte = capacity, sau đó EAGAIN
-RESULT TC17 PASS (228 ms)
+RESULT TC17 PASS (216 ms)
     capacity = 65: TC03 TC17
 sbtest: capacity = 65
 [TC03] read() có dữ liệu: FIFO, xóa byte đã đọc
@@ -298,11 +298,11 @@ sbtest: capacity = 65
     ok: đọc lại -> EAGAIN: byte đã đọc đã bị xóa khỏi buffer
     ok: dữ liệu đúng thứ tự khi vòng qua cuối ring buffer
     ok: read(0) khi rỗng và write(0) khi đầy trả 0 ngay, buffer không đổi
-RESULT TC03 PASS (1190 ms)
+RESULT TC03 PASS (1215 ms)
 sbtest: capacity = 65
 [TC17] dung lượng = tham số capacity
     ok: ghi được đúng 65 byte = capacity, sau đó EAGAIN
-RESULT TC17 PASS (213 ms)
+RESULT TC17 PASS (207 ms)
     capacity = 127: TC03 TC17
 sbtest: capacity = 127
 [TC03] read() có dữ liệu: FIFO, xóa byte đã đọc
@@ -311,11 +311,11 @@ sbtest: capacity = 127
     ok: đọc lại -> EAGAIN: byte đã đọc đã bị xóa khỏi buffer
     ok: dữ liệu đúng thứ tự khi vòng qua cuối ring buffer
     ok: read(0) khi rỗng và write(0) khi đầy trả 0 ngay, buffer không đổi
-RESULT TC03 PASS (1195 ms)
+RESULT TC03 PASS (1145 ms)
 sbtest: capacity = 127
 [TC17] dung lượng = tham số capacity
     ok: ghi được đúng 127 byte = capacity, sau đó EAGAIN
-RESULT TC17 PASS (216 ms)
+RESULT TC17 PASS (211 ms)
     capacity = 4095: TC03 TC17
 sbtest: capacity = 4095
 [TC03] read() có dữ liệu: FIFO, xóa byte đã đọc
@@ -324,7 +324,7 @@ sbtest: capacity = 4095
     ok: đọc lại -> EAGAIN: byte đã đọc đã bị xóa khỏi buffer
     ok: dữ liệu đúng thứ tự khi vòng qua cuối ring buffer
     ok: read(0) khi rỗng và write(0) khi đầy trả 0 ngay, buffer không đổi
-RESULT TC03 PASS (1260 ms)
+RESULT TC03 PASS (1245 ms)
 sbtest: capacity = 4095
 [TC17] dung lượng = tham số capacity
     ok: ghi được đúng 4095 byte = capacity, sau đó EAGAIN
@@ -337,11 +337,11 @@ sbtest: capacity = 4097
     ok: đọc lại -> EAGAIN: byte đã đọc đã bị xóa khỏi buffer
     ok: dữ liệu đúng thứ tự khi vòng qua cuối ring buffer
     ok: read(0) khi rỗng và write(0) khi đầy trả 0 ngay, buffer không đổi
-RESULT TC03 PASS (1180 ms)
+RESULT TC03 PASS (1155 ms)
 sbtest: capacity = 4097
 [TC17] dung lượng = tham số capacity
     ok: ghi được đúng 4097 byte = capacity, sau đó EAGAIN
-RESULT TC17 PASS (210 ms)
+RESULT TC17 PASS (189 ms)
     capacity = 1048576: TC03 TC06 TC17
 sbtest: capacity = 1048576
 [TC03] read() có dữ liệu: FIFO, xóa byte đã đọc
@@ -350,26 +350,26 @@ sbtest: capacity = 1048576
     ok: đọc lại -> EAGAIN: byte đã đọc đã bị xóa khỏi buffer
     ok: dữ liệu đúng thứ tự khi vòng qua cuối ring buffer
     ok: read(0) khi rỗng và write(0) khi đầy trả 0 ngay, buffer không đổi
-RESULT TC03 PASS (2131 ms)
+RESULT TC03 PASS (2165 ms)
 sbtest: capacity = 1048576
 [TC06] write() còn chỗ: ghi tối đa, trả số byte
     ok: write(100) khi còn 10 byte trống -> trả 10
     ok: đọc lại đúng 1048576 byte theo thứ tự
-RESULT TC06 PASS (529 ms)
+RESULT TC06 PASS (586 ms)
 sbtest: capacity = 1048576
 [TC17] dung lượng = tham số capacity
     ok: ghi được đúng 1048576 byte = capacity, sau đó EAGAIN
-RESULT TC17 PASS (1030 ms)
+RESULT TC17 PASS (983 ms)
     capacity = 256: TC17
 sbtest: capacity = 256
 [TC17] dung lượng = tham số capacity
     ok: ghi được đúng 256 byte = capacity, sau đó EAGAIN
-RESULT TC17 PASS (217 ms)
+RESULT TC17 PASS (290 ms)
     capacity = mặc định (4096): TC17
 sbtest: capacity = 4096
 [TC17] dung lượng = tham số capacity
     ok: ghi được đúng 4096 byte = capacity, sau đó EAGAIN
-RESULT TC17 PASS (214 ms)
+RESULT TC17 PASS (224 ms)
 ==> TC17 PASS
 
 [TC20] lỗi giữa chừng trong init (fail_at=1..8): insmod thất bại, không để lại gì
@@ -387,31 +387,31 @@ RESULT TC17 PASS (214 ms)
 [TC18] stress: 4 luồng ghi + 4 luồng đọc, 60s, trên CẢ HAI thiết bị cùng lúc
   --- /dev/sbpipe0 ---
     sbstress: dev=/dev/sbpipe0 writers=4 readers=4 duration=60s record=48B
-      LỖI: reader 3: đọc lại lần hai writer=1 seq=1
+      LỖI: reader 3: đọc lại lần hai writer=0 seq=0
+      LỖI: reader 2: bản ghi hỏng/trộn lẫn (magic=00000000 writer=0 size=0 seq=0)
+      LỖI: reader 2: bản ghi hỏng/trộn lẫn (magic=00000000 writer=0 size=0 seq=0)
+      LỖI: reader 2: bản ghi hỏng/trộn lẫn (magic=00000000 writer=0 size=0 seq=0)
+      LỖI: reader 0: bản ghi hỏng/trộn lẫn (magic=00000000 writer=0 size=0 seq=0)
+    sbstress: FAIL - phát hiện lỗi ở giây 1, dừng sớm (đã đọc 5 bản ghi)
+      duplicated=4 corrupted=1011 out_of_order=1 short_write=0 write_err=0 bad_read_len=0 read_err=0
+  --- /dev/sbpipe1 ---
+    sbstress: dev=/dev/sbpipe1 writers=4 readers=4 duration=60s record=40B
       LỖI: reader 3: bản ghi hỏng/trộn lẫn (magic=00000000 writer=0 size=0 seq=0)
       LỖI: reader 0: bản ghi hỏng/trộn lẫn (magic=00000000 writer=0 size=0 seq=0)
       LỖI: reader 1: bản ghi hỏng/trộn lẫn (magic=00000000 writer=0 size=0 seq=0)
-      LỖI: reader 2: đọc lại lần hai writer=1 seq=0
-    sbstress: FAIL - phát hiện lỗi ở giây 1, dừng sớm (đã đọc 106 bản ghi)
-      duplicated=92 corrupted=852 out_of_order=18 short_write=0 write_err=0 bad_read_len=0 read_err=0
-  --- /dev/sbpipe1 ---
-    sbstress: dev=/dev/sbpipe1 writers=4 readers=4 duration=60s record=40B
-      LỖI: reader 3: đọc lại lần hai writer=0 seq=0
-      LỖI: reader 0: bản ghi hỏng/trộn lẫn (magic=00000000 writer=0 size=0 seq=0)
       LỖI: reader 1: bản ghi hỏng/trộn lẫn (magic=00000000 writer=0 size=0 seq=0)
-      LỖI: reader 2: bản ghi hỏng/trộn lẫn (magic=00000000 writer=0 size=0 seq=0)
-      LỖI: reader 0: bản ghi hỏng/trộn lẫn (magic=00000000 writer=0 size=0 seq=0)
-    sbstress: FAIL - phát hiện lỗi ở giây 1, dừng sớm (đã đọc 3 bản ghi)
-      duplicated=2 corrupted=1247 out_of_order=1 short_write=0 write_err=0 bad_read_len=0 read_err=0
+      LỖI: reader 1: bản ghi hỏng/trộn lẫn (magic=00000000 writer=0 size=0 seq=0)
+    sbstress: FAIL - phát hiện lỗi ở giây 1, dừng sớm (đã đọc 312 bản ghi)
+      duplicated=200 corrupted=1246 out_of_order=32 short_write=0 write_err=0 bad_read_len=0 read_err=0
 ==> TC18 FAIL
 
 [TC19] dmesg toàn bộ phiên test không có oops/BUG/WARNING; gỡ module sạch cuối phiên
     hrtimer: 0 dòng mức 4, ngoại lệ QEMU=1
     các dòng mức warn trở lên (để xem lại bằng tay):
-      <4>[  176.644486] sbpipe: loading out-of-tree module taints kernel.
-      <3>[  473.261883] sbpipe: capacity must be in [64, 1048576], got 10
-      <3>[  477.108902] sbpipe: capacity must be in [64, 1048576], got 63
-      <3>[  480.971298] sbpipe: capacity must be in [64, 1048576], got 1048577
+      <4>[  170.027088] sbpipe: loading out-of-tree module taints kernel.
+      <3>[  433.800172] sbpipe: capacity must be in [64, 1048576], got 10
+      <3>[  437.482375] sbpipe: capacity must be in [64, 1048576], got 63
+      <3>[  441.135876] sbpipe: capacity must be in [64, 1048576], got 1048577
     ok: không có dòng nào khớp mẫu lỗi (172 dòng kernel log)
     ok: module đã gỡ, không còn /dev/sbpipe*, /sys/class/sbpipe, /sys/module/sbpipe
 ==> TC19 PASS
@@ -442,184 +442,184 @@ RESULT TC17 PASS (214 ms)
   PASS: 19   FAIL: 2   SKIP: 0   (bug mode 1, stress 60s)
   không chính thức: đây là bản driver lỗi cố ý
 
----- dmesg (từ dấu sbpipe-test-20261219_122203-142) ----
-<7>[  165.219197] sbpipe-test-20261219_122203-142
-<4>[  176.644486] sbpipe: loading out-of-tree module taints kernel.
-<5>[  176.957171] sbpipe: built with intentional fault mode 1 (for test validation only)
-<6>[  176.957862] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  194.054894] sbpipe: unloaded
-<5>[  196.590263] sbpipe: built with intentional fault mode 1 (for test validation only)
-<6>[  196.590926] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  206.119080] sbpipe: unloaded
-<5>[  208.761728] sbpipe: built with intentional fault mode 1 (for test validation only)
-<6>[  208.762139] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  220.042949] sbpipe: unloaded
-<5>[  222.770661] sbpipe: built with intentional fault mode 1 (for test validation only)
-<6>[  222.771060] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  233.487624] sbpipe: unloaded
-<5>[  235.934596] sbpipe: built with intentional fault mode 1 (for test validation only)
-<6>[  235.935320] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  248.104774] sbpipe: unloaded
-<5>[  250.604456] sbpipe: built with intentional fault mode 1 (for test validation only)
-<6>[  250.604915] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  259.845980] sbpipe: unloaded
-<5>[  262.538404] sbpipe: built with intentional fault mode 1 (for test validation only)
-<6>[  262.538804] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  273.922654] sbpipe: unloaded
-<5>[  276.345856] sbpipe: built with intentional fault mode 1 (for test validation only)
-<6>[  276.346347] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  287.590168] sbpipe: unloaded
-<5>[  290.101442] sbpipe: built with intentional fault mode 1 (for test validation only)
-<6>[  290.102047] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  300.417594] sbpipe: unloaded
-<5>[  303.191070] sbpipe: built with intentional fault mode 1 (for test validation only)
-<6>[  303.191739] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  313.566594] sbpipe: unloaded
-<5>[  316.125023] sbpipe: built with intentional fault mode 1 (for test validation only)
-<6>[  316.125618] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  330.403379] sbpipe: unloaded
-<5>[  333.004064] sbpipe: built with intentional fault mode 1 (for test validation only)
-<6>[  333.004475] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  343.014704] sbpipe: unloaded
-<5>[  345.725626] sbpipe: built with intentional fault mode 1 (for test validation only)
-<6>[  345.726048] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  358.232064] sbpipe: unloaded
-<5>[  361.349022] sbpipe: built with intentional fault mode 1 (for test validation only)
-<6>[  361.349650] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  370.550618] sbpipe: unloaded
-<5>[  372.932380] sbpipe: built with intentional fault mode 1 (for test validation only)
-<6>[  372.932886] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  389.452530] sbpipe: unloaded
-<5>[  391.845026] sbpipe: built with intentional fault mode 1 (for test validation only)
-<6>[  391.845674] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  398.691844] sbpipe: unloaded
-<5>[  403.147979] sbpipe: built with intentional fault mode 1 (for test validation only)
-<6>[  403.148732] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  406.473464] sbpipe: unloaded
-<5>[  410.600628] sbpipe: built with intentional fault mode 1 (for test validation only)
-<6>[  410.601384] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  412.848342] sbpipe: unloaded
-<5>[  416.710048] sbpipe: built with intentional fault mode 1 (for test validation only)
-<6>[  416.712776] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  419.059540] sbpipe: unloaded
-<5>[  423.030237] sbpipe: built with intentional fault mode 1 (for test validation only)
-<6>[  423.030800] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  425.352318] sbpipe: unloaded
-<5>[  429.277198] sbpipe: built with intentional fault mode 1 (for test validation only)
-<6>[  429.277952] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  431.660665] sbpipe: unloaded
-<5>[  435.749949] sbpipe: built with intentional fault mode 1 (for test validation only)
-<6>[  435.752564] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  438.076831] sbpipe: unloaded
-<5>[  441.645610] sbpipe: built with intentional fault mode 1 (for test validation only)
-<6>[  441.646343] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  443.852982] sbpipe: unloaded
-<5>[  447.609738] sbpipe: built with intentional fault mode 1 (for test validation only)
-<6>[  447.610433] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  449.828236] sbpipe: unloaded
-<5>[  453.545384] sbpipe: built with intentional fault mode 1 (for test validation only)
-<6>[  453.545902] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  455.760745] sbpipe: unloaded
-<5>[  459.441965] sbpipe: built with intentional fault mode 1 (for test validation only)
-<6>[  459.442374] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  461.679846] sbpipe: unloaded
-<3>[  473.261883] sbpipe: capacity must be in [64, 1048576], got 10
-<3>[  477.108902] sbpipe: capacity must be in [64, 1048576], got 63
-<3>[  480.971298] sbpipe: capacity must be in [64, 1048576], got 1048577
-<5>[  484.689014] sbpipe: built with intentional fault mode 1 (for test validation only)
-<6>[  484.689842] sbpipe: loaded, 2 devices at 511:0, capacity=64
-<6>[  489.487147] sbpipe: unloaded
-<5>[  491.947936] sbpipe: built with intentional fault mode 1 (for test validation only)
-<6>[  491.948340] sbpipe: loaded, 2 devices at 511:0, capacity=64
-<6>[  495.822579] sbpipe: unloaded
-<5>[  498.308453] sbpipe: built with intentional fault mode 1 (for test validation only)
-<6>[  498.308862] sbpipe: loaded, 2 devices at 511:0, capacity=64
-<6>[  503.423508] sbpipe: unloaded
-<5>[  505.784554] sbpipe: built with intentional fault mode 1 (for test validation only)
-<6>[  505.785227] sbpipe: loaded, 2 devices at 511:0, capacity=64
-<6>[  509.358547] sbpipe: unloaded
-<5>[  512.116325] sbpipe: built with intentional fault mode 1 (for test validation only)
-<6>[  512.116920] sbpipe: loaded, 2 devices at 511:0, capacity=64
-<6>[  515.707803] sbpipe: unloaded
-<5>[  518.054130] sbpipe: built with intentional fault mode 1 (for test validation only)
-<6>[  518.054856] sbpipe: loaded, 2 devices at 511:0, capacity=64
-<6>[  521.619080] sbpipe: unloaded
-<5>[  524.062192] sbpipe: built with intentional fault mode 1 (for test validation only)
-<6>[  524.062668] sbpipe: loaded, 2 devices at 511:0, capacity=65
-<6>[  528.587677] sbpipe: unloaded
-<5>[  531.053030] sbpipe: built with intentional fault mode 1 (for test validation only)
-<6>[  531.053696] sbpipe: loaded, 2 devices at 511:0, capacity=65
-<6>[  534.778810] sbpipe: unloaded
-<5>[  537.289883] sbpipe: built with intentional fault mode 1 (for test validation only)
-<6>[  537.290657] sbpipe: loaded, 2 devices at 511:0, capacity=127
-<6>[  541.962028] sbpipe: unloaded
-<5>[  544.341539] sbpipe: built with intentional fault mode 1 (for test validation only)
-<6>[  544.342233] sbpipe: loaded, 2 devices at 511:0, capacity=127
-<6>[  548.230687] sbpipe: unloaded
-<5>[  550.795805] sbpipe: built with intentional fault mode 1 (for test validation only)
-<6>[  550.796540] sbpipe: loaded, 2 devices at 511:0, capacity=4095
-<6>[  555.774847] sbpipe: unloaded
-<5>[  558.235541] sbpipe: built with intentional fault mode 1 (for test validation only)
-<6>[  558.236300] sbpipe: loaded, 2 devices at 511:0, capacity=4095
-<6>[  562.050551] sbpipe: unloaded
-<5>[  564.521049] sbpipe: built with intentional fault mode 1 (for test validation only)
-<6>[  564.521439] sbpipe: loaded, 2 devices at 511:0, capacity=4097
-<6>[  569.243845] sbpipe: unloaded
-<5>[  571.659843] sbpipe: built with intentional fault mode 1 (for test validation only)
-<6>[  571.660373] sbpipe: loaded, 2 devices at 511:0, capacity=4097
-<6>[  575.220790] sbpipe: unloaded
-<5>[  577.581065] sbpipe: built with intentional fault mode 1 (for test validation only)
-<6>[  577.581506] sbpipe: loaded, 2 devices at 511:0, capacity=1048576
-<6>[  583.084806] sbpipe: unloaded
-<5>[  585.544136] sbpipe: built with intentional fault mode 1 (for test validation only)
-<6>[  585.544822] sbpipe: loaded, 2 devices at 511:0, capacity=1048576
-<6>[  589.344090] sbpipe: unloaded
-<5>[  591.833222] sbpipe: built with intentional fault mode 1 (for test validation only)
-<6>[  591.833635] sbpipe: loaded, 2 devices at 511:0, capacity=1048576
-<6>[  596.347474] sbpipe: unloaded
-<5>[  598.868555] sbpipe: built with intentional fault mode 1 (for test validation only)
-<6>[  598.869213] sbpipe: loaded, 2 devices at 511:0, capacity=256
-<6>[  602.547156] sbpipe: unloaded
-<5>[  604.903408] sbpipe: built with intentional fault mode 1 (for test validation only)
-<6>[  604.903802] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  608.417492] sbpipe: unloaded
-<6>[  618.878778] sbpipe: fail_at=1: simulating init failure (-12)
-<6>[  618.879509] sbpipe: init failed (-12), everything released
-<6>[  619.164740] sbpipe: fail_at=1: simulating init failure (-12)
-<6>[  619.165262] sbpipe: init failed (-12), everything released
-<6>[  623.653887] sbpipe: fail_at=2: simulating init failure (-12)
-<6>[  623.655095] sbpipe: init failed (-12), everything released
-<6>[  623.937423] sbpipe: fail_at=2: simulating init failure (-12)
-<6>[  623.938663] sbpipe: init failed (-12), everything released
-<6>[  628.221466] sbpipe: fail_at=3: simulating init failure (-16)
-<6>[  628.222376] sbpipe: init failed (-16), everything released
-<6>[  632.692168] sbpipe: fail_at=4: simulating init failure (-12)
-<6>[  632.693932] sbpipe: init failed (-12), everything released
-<6>[  632.985464] sbpipe: fail_at=4: simulating init failure (-12)
-<6>[  632.986483] sbpipe: init failed (-12), everything released
-<6>[  637.515301] sbpipe: fail_at=5: simulating init failure (-16)
-<6>[  637.521738] sbpipe: init failed (-16), everything released
-<6>[  641.771396] sbpipe: fail_at=6: simulating init failure (-12)
-<6>[  641.777352] sbpipe: init failed (-12), everything released
-<6>[  642.078856] sbpipe: fail_at=6: simulating init failure (-12)
-<6>[  642.086381] sbpipe: init failed (-12), everything released
-<6>[  646.417114] sbpipe: fail_at=7: simulating init failure (-16)
-<6>[  646.450089] sbpipe: init failed (-16), everything released
-<6>[  651.028874] sbpipe: fail_at=8: simulating init failure (-12)
-<6>[  651.054104] sbpipe: init failed (-12), everything released
-<6>[  651.396488] sbpipe: fail_at=8: simulating init failure (-12)
-<6>[  651.422460] sbpipe: init failed (-12), everything released
-<5>[  656.057834] sbpipe: built with intentional fault mode 1 (for test validation only)
-<6>[  656.058228] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  659.019854] sbpipe: unloaded
-<5>[  670.088893] sbpipe: built with intentional fault mode 1 (for test validation only)
-<6>[  670.089312] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  690.370227] sbpipe: unloaded
+---- dmesg (từ dấu sbpipe-test-20261219_155905-142) ----
+<7>[  154.287977] sbpipe-test-20261219_155905-142
+<4>[  170.027088] sbpipe: loading out-of-tree module taints kernel.
+<5>[  170.359116] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  170.359924] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  195.598217] sbpipe: unloaded
+<5>[  198.323043] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  198.323451] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  207.970188] sbpipe: unloaded
+<5>[  210.650749] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  210.651513] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  221.119510] sbpipe: unloaded
+<5>[  223.140308] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  223.140724] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  231.173955] sbpipe: unloaded
+<5>[  233.118217] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  233.118626] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  243.460677] sbpipe: unloaded
+<5>[  245.415359] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  245.415777] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  252.350536] sbpipe: unloaded
+<5>[  254.170703] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  254.171172] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  261.867197] sbpipe: unloaded
+<5>[  264.458097] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  264.458785] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  275.903359] sbpipe: unloaded
+<5>[  278.354294] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  278.354690] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  286.686442] sbpipe: unloaded
+<5>[  288.537651] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  288.538304] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  296.566132] sbpipe: unloaded
+<5>[  297.756606] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  297.757005] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  308.378889] sbpipe: unloaded
+<5>[  311.572132] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  311.572746] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  323.013479] sbpipe: unloaded
+<5>[  325.246064] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  325.246406] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  331.576200] sbpipe: unloaded
+<5>[  333.702002] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  333.702604] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  341.864481] sbpipe: unloaded
+<5>[  343.866324] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  343.866733] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  359.509498] sbpipe: unloaded
+<5>[  361.625843] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  361.626241] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  367.344144] sbpipe: unloaded
+<5>[  371.168538] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  371.169240] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  373.070506] sbpipe: unloaded
+<5>[  376.221036] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  376.221465] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  378.147744] sbpipe: unloaded
+<5>[  381.352091] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  381.352806] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  383.171164] sbpipe: unloaded
+<5>[  386.472069] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  386.472457] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  388.493298] sbpipe: unloaded
+<5>[  391.637301] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  391.637756] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  393.436676] sbpipe: unloaded
+<5>[  396.564672] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  396.566592] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  398.323855] sbpipe: unloaded
+<5>[  401.700523] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  401.705211] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  403.982004] sbpipe: unloaded
+<5>[  407.541078] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  407.541511] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  409.753276] sbpipe: unloaded
+<5>[  413.545130] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  413.545880] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  415.980084] sbpipe: unloaded
+<5>[  419.690844] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  419.691238] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  422.099228] sbpipe: unloaded
+<3>[  433.800172] sbpipe: capacity must be in [64, 1048576], got 10
+<3>[  437.482375] sbpipe: capacity must be in [64, 1048576], got 63
+<3>[  441.135876] sbpipe: capacity must be in [64, 1048576], got 1048577
+<5>[  445.076149] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  445.076898] sbpipe: loaded, 2 devices at 511:0, capacity=64
+<6>[  449.691854] sbpipe: unloaded
+<5>[  452.119385] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  452.119774] sbpipe: loaded, 2 devices at 511:0, capacity=64
+<6>[  455.925574] sbpipe: unloaded
+<5>[  458.618153] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  458.618916] sbpipe: loaded, 2 devices at 511:0, capacity=64
+<6>[  463.465310] sbpipe: unloaded
+<5>[  465.956962] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  465.959357] sbpipe: loaded, 2 devices at 511:0, capacity=64
+<6>[  469.738089] sbpipe: unloaded
+<5>[  472.160252] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  472.160675] sbpipe: loaded, 2 devices at 511:0, capacity=64
+<6>[  475.746024] sbpipe: unloaded
+<5>[  478.199526] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  478.200012] sbpipe: loaded, 2 devices at 511:0, capacity=64
+<6>[  482.082945] sbpipe: unloaded
+<5>[  484.367235] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  484.367634] sbpipe: loaded, 2 devices at 511:0, capacity=65
+<6>[  488.766905] sbpipe: unloaded
+<5>[  491.008907] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  491.009511] sbpipe: loaded, 2 devices at 511:0, capacity=65
+<6>[  494.582426] sbpipe: unloaded
+<5>[  496.949895] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  496.950312] sbpipe: loaded, 2 devices at 511:0, capacity=127
+<6>[  501.380331] sbpipe: unloaded
+<5>[  503.626898] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  503.627671] sbpipe: loaded, 2 devices at 511:0, capacity=127
+<6>[  507.202550] sbpipe: unloaded
+<5>[  509.629668] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  509.630349] sbpipe: loaded, 2 devices at 511:0, capacity=4095
+<6>[  514.340792] sbpipe: unloaded
+<5>[  516.704845] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  516.705409] sbpipe: loaded, 2 devices at 511:0, capacity=4095
+<6>[  520.055838] sbpipe: unloaded
+<5>[  522.371963] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  522.372401] sbpipe: loaded, 2 devices at 511:0, capacity=4097
+<6>[  526.791364] sbpipe: unloaded
+<5>[  529.038982] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  529.039374] sbpipe: loaded, 2 devices at 511:0, capacity=4097
+<6>[  532.625279] sbpipe: unloaded
+<5>[  534.958238] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  534.958912] sbpipe: loaded, 2 devices at 511:0, capacity=1048576
+<6>[  540.146646] sbpipe: unloaded
+<5>[  542.338017] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  542.338730] sbpipe: loaded, 2 devices at 511:0, capacity=1048576
+<6>[  546.255248] sbpipe: unloaded
+<5>[  548.631836] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  548.632559] sbpipe: loaded, 2 devices at 511:0, capacity=1048576
+<6>[  552.949975] sbpipe: unloaded
+<5>[  555.208079] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  555.208490] sbpipe: loaded, 2 devices at 511:0, capacity=256
+<6>[  559.428459] sbpipe: unloaded
+<5>[  561.744399] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  561.745052] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  565.214974] sbpipe: unloaded
+<6>[  575.222434] sbpipe: fail_at=1: simulating init failure (-12)
+<6>[  575.223589] sbpipe: init failed (-12), everything released
+<6>[  575.487097] sbpipe: fail_at=1: simulating init failure (-12)
+<6>[  575.487693] sbpipe: init failed (-12), everything released
+<6>[  579.865883] sbpipe: fail_at=2: simulating init failure (-12)
+<6>[  579.868369] sbpipe: init failed (-12), everything released
+<6>[  580.152694] sbpipe: fail_at=2: simulating init failure (-12)
+<6>[  580.153362] sbpipe: init failed (-12), everything released
+<6>[  584.391197] sbpipe: fail_at=3: simulating init failure (-16)
+<6>[  584.392768] sbpipe: init failed (-16), everything released
+<6>[  588.414547] sbpipe: fail_at=4: simulating init failure (-12)
+<6>[  588.415649] sbpipe: init failed (-12), everything released
+<6>[  588.674482] sbpipe: fail_at=4: simulating init failure (-12)
+<6>[  588.675883] sbpipe: init failed (-12), everything released
+<6>[  592.989618] sbpipe: fail_at=5: simulating init failure (-16)
+<6>[  592.996169] sbpipe: init failed (-16), everything released
+<6>[  597.403715] sbpipe: fail_at=6: simulating init failure (-12)
+<6>[  597.406978] sbpipe: init failed (-12), everything released
+<6>[  597.681699] sbpipe: fail_at=6: simulating init failure (-12)
+<6>[  597.686658] sbpipe: init failed (-12), everything released
+<6>[  601.931820] sbpipe: fail_at=7: simulating init failure (-16)
+<6>[  601.954818] sbpipe: init failed (-16), everything released
+<6>[  606.259390] sbpipe: fail_at=8: simulating init failure (-12)
+<6>[  606.285669] sbpipe: init failed (-12), everything released
+<6>[  606.659511] sbpipe: fail_at=8: simulating init failure (-12)
+<6>[  606.687806] sbpipe: init failed (-12), everything released
+<5>[  610.971272] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  610.972096] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  613.833614] sbpipe: unloaded
+<5>[  624.349931] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  624.350685] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  637.553956] sbpipe: unloaded
 
-log: logs/test_20261219_122203_bug1.log
-dmesg: logs/dmesg_20261219_122203_bug1.log
+log: logs/test_20261219_155905_bug1.log
+dmesg: logs/dmesg_20261219_155905_bug1.log
 EXIT 1: có test không đạt
 sbpipe-init: run_tests.sh EXIT=1
 sbpipe-init: đã lưu /root/sbpipe (kèm logs) về đĩa payload
-[  718.955483] sysrq: Power Off
-[  719.090368] reboot: Power down
+[  663.731524] sysrq: Power Off
+[  663.860766] reboot: Power down

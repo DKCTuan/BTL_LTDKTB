@@ -1,0 +1,125 @@
+<7>[  163.644042] sbpipe-test-20261219_163417-142
+<4>[  177.791842] sbpipe: loading out-of-tree module taints kernel.
+<6>[  178.115037] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  200.852915] sbpipe: unloaded
+<6>[  203.608153] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  213.978044] sbpipe: unloaded
+<6>[  216.823012] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  229.046088] sbpipe: unloaded
+<6>[  231.787198] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  243.674966] sbpipe: unloaded
+<6>[  246.535041] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  261.763153] sbpipe: unloaded
+<6>[  264.962725] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  276.593658] sbpipe: unloaded
+<6>[  279.551635] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  291.329797] sbpipe: unloaded
+<6>[  294.158217] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  307.063596] sbpipe: unloaded
+<6>[  310.727726] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  392.711584] sbpipe: unloaded
+<6>[  394.558202] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  401.642999] sbpipe: unloaded
+<6>[  403.684114] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  415.157123] sbpipe: unloaded
+<6>[  417.002306] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  424.543311] sbpipe: unloaded
+<6>[  426.449206] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  436.184538] sbpipe: unloaded
+<6>[  438.062510] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  445.232205] sbpipe: unloaded
+<6>[  447.146284] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  462.086656] sbpipe: unloaded
+<6>[  464.777798] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  471.641114] sbpipe: unloaded
+<6>[  475.720170] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  477.690998] sbpipe: unloaded
+<6>[  481.012907] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  482.936614] sbpipe: unloaded
+<6>[  486.567115] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  488.319275] sbpipe: unloaded
+<6>[  491.837911] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  493.615961] sbpipe: unloaded
+<6>[  496.745804] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  498.536539] sbpipe: unloaded
+<6>[  501.822192] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  503.655572] sbpipe: unloaded
+<6>[  506.790493] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  508.743342] sbpipe: unloaded
+<6>[  511.737894] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  513.495734] sbpipe: unloaded
+<6>[  516.677933] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  518.615166] sbpipe: unloaded
+<6>[  521.545844] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  523.427886] sbpipe: unloaded
+<3>[  533.536591] sbpipe: capacity must be in [64, 1048576], got 10
+<3>[  536.810824] sbpipe: capacity must be in [64, 1048576], got 63
+<3>[  540.134964] sbpipe: capacity must be in [64, 1048576], got 1048577
+<6>[  543.503671] sbpipe: loaded, 2 devices at 511:0, capacity=64
+<6>[  547.294721] sbpipe: unloaded
+<6>[  549.434503] sbpipe: loaded, 2 devices at 511:0, capacity=64
+<6>[  552.440356] sbpipe: unloaded
+<6>[  554.618277] sbpipe: loaded, 2 devices at 511:0, capacity=64
+<6>[  559.251324] sbpipe: unloaded
+<6>[  561.644560] sbpipe: loaded, 2 devices at 511:0, capacity=64
+<6>[  565.294616] sbpipe: unloaded
+<6>[  567.734390] sbpipe: loaded, 2 devices at 511:0, capacity=64
+<6>[  571.401271] sbpipe: unloaded
+<6>[  573.464841] sbpipe: loaded, 2 devices at 511:0, capacity=64
+<6>[  576.418806] sbpipe: unloaded
+<6>[  578.452042] sbpipe: loaded, 2 devices at 511:0, capacity=65
+<6>[  582.500987] sbpipe: unloaded
+<6>[  584.599314] sbpipe: loaded, 2 devices at 511:0, capacity=65
+<6>[  587.762562] sbpipe: unloaded
+<6>[  589.854886] sbpipe: loaded, 2 devices at 511:0, capacity=127
+<6>[  593.753644] sbpipe: unloaded
+<6>[  595.830420] sbpipe: loaded, 2 devices at 511:0, capacity=127
+<6>[  599.011694] sbpipe: unloaded
+<6>[  601.161822] sbpipe: loaded, 2 devices at 511:0, capacity=4095
+<6>[  605.135994] sbpipe: unloaded
+<6>[  607.190801] sbpipe: loaded, 2 devices at 511:0, capacity=4095
+<6>[  610.293907] sbpipe: unloaded
+<6>[  612.452428] sbpipe: loaded, 2 devices at 511:0, capacity=4097
+<6>[  616.489230] sbpipe: unloaded
+<6>[  618.639658] sbpipe: loaded, 2 devices at 511:0, capacity=4097
+<6>[  621.744427] sbpipe: unloaded
+<6>[  623.919021] sbpipe: loaded, 2 devices at 511:0, capacity=1048576
+<6>[  628.760280] sbpipe: unloaded
+<6>[  630.832538] sbpipe: loaded, 2 devices at 511:0, capacity=1048576
+<6>[  634.153570] sbpipe: unloaded
+<6>[  636.205017] sbpipe: loaded, 2 devices at 511:0, capacity=1048576
+<6>[  640.293334] sbpipe: unloaded
+<6>[  642.278574] sbpipe: loaded, 2 devices at 511:0, capacity=256
+<6>[  645.356638] sbpipe: unloaded
+<6>[  647.513974] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  650.515842] sbpipe: unloaded
+<6>[  659.280792] sbpipe: fail_at=1: simulating init failure (-12)
+<6>[  659.282020] sbpipe: init failed (-12), everything released
+<6>[  659.538439] sbpipe: fail_at=1: simulating init failure (-12)
+<6>[  659.538998] sbpipe: init failed (-12), everything released
+<6>[  663.312999] sbpipe: fail_at=2: simulating init failure (-12)
+<6>[  663.313949] sbpipe: init failed (-12), everything released
+<6>[  663.571627] sbpipe: fail_at=2: simulating init failure (-12)
+<6>[  663.572520] sbpipe: init failed (-12), everything released
+<6>[  667.425818] sbpipe: fail_at=3: simulating init failure (-16)
+<6>[  667.426713] sbpipe: init failed (-16), everything released
+<6>[  671.115732] sbpipe: fail_at=4: simulating init failure (-12)
+<6>[  671.116747] sbpipe: init failed (-12), everything released
+<6>[  671.374109] sbpipe: fail_at=4: simulating init failure (-12)
+<6>[  671.375204] sbpipe: init failed (-12), everything released
+<6>[  675.159124] sbpipe: fail_at=5: simulating init failure (-16)
+<6>[  675.162533] sbpipe: init failed (-16), everything released
+<6>[  678.946920] sbpipe: fail_at=6: simulating init failure (-12)
+<6>[  678.955449] sbpipe: init failed (-12), everything released
+<6>[  679.205846] sbpipe: fail_at=6: simulating init failure (-12)
+<6>[  679.209001] sbpipe: init failed (-12), everything released
+<6>[  682.962188] sbpipe: fail_at=7: simulating init failure (-16)
+<6>[  682.985916] sbpipe: init failed (-16), everything released
+<6>[  686.838581] sbpipe: fail_at=8: simulating init failure (-12)
+<6>[  686.865417] sbpipe: init failed (-12), everything released
+<6>[  687.141672] sbpipe: fail_at=8: simulating init failure (-12)
+<6>[  687.160731] sbpipe: init failed (-12), everything released
+<6>[  690.947415] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  693.457992] sbpipe: unloaded
+<6>[  702.597095] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  773.968015] sbpipe: unloaded

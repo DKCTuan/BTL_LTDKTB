@@ -1,0 +1,1 @@
+2026-12-19T16:31:26+00:00 bug=2 stress=60 exit=1 log=logs/test_20261219_161046_bug2.log

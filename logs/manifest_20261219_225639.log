@@ -1,0 +1,30 @@
+date        2026-12-19T22:56:53+07:00
+kernel      5.15.163-dbg (/home/congtuan/sbpipe-arm64/linux)
+compiler    aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+build_log   logs/build_arm64_20261219_225639.log
+git_commit  ca9640f28c9d8139a4495e6137c19b79d5b11294
+kernel_img  94abc3b22193a5f687579839d11374dcd6acf1c19199aafc42816fec2e383a82  arch/arm64/boot/Image
+kernel_cfg  9cdef8e551b131b250811de25d9bf96c747080714e096bd6ce98ff6cbe41098c  .config
+kernel_src  7c6d66f0266faf94d04b3bfe0d7a06eae3484c50 Linux 5.15.163 (/home/congtuan/linux-5.15.163)
+qemu        QEMU emulator version 11.1.0 (v11.1.0-12130-ge470268ff4)
+rootfs_img  e959b111aee08963463e7aecbb62bed017292fd31ec7d8f62a7011cac4385dc8  rootfs-arm64.img
+rootfs_pkgs logs/rootfs-packages.txt (57 gói)
+source      49977f2b5283972c087560e622d5ef6f713b465d7d5e91f21ead31197b0167d1  driver/sbpipe.c
+source      ca31141c933f743cbfe8c82680d72f3d0fcb90295b13e4a625cdb05e98264ceb  driver/Makefile
+source      011f39394e491accb4584568fc4a6f9d46eb6fb4dcfd47a30955b59cfc359dbb  tests/sbtest.c
+source      f0b290527aea476c0703ef0c0c921342606f4f15619a0a28ceea9fc83858043b  tests/sbstress.c
+source      f04c0c2fb5755bab03e0771265aa6672e9b1e5c9f9984deb7cdfaf628e97c7e6  tests/Makefile
+source      47c8362005e4ccff9782731293f8604284d9400dd24c2e14d0c675da61034c8b  run_tests.sh
+source      eda4ac4c3f4e76341c3055b981075060827c9973b54e91c5eb6699421d3a4620  Makefile
+source      cec1d394463524dd6b3b0ecd0fa6607bb223c818a32b47f083cb3184f7fb00bb  qemu-arm64/boot.ps1
+source      ae954f5e7665bff74b854d84dfae21297464fd3ff0bb1f5986e291b9a8be4466  qemu-arm64/build-kernel.sh
+source      20ae35593c53453d9bbe4416cd408030f49b1523a6b46fc2d3dec2ec75631eb6  qemu-arm64/common.sh
+source      9460e037e4223ba135a9eeb596e7c3ece34b864bcc281baa766364846d6ba8ff  qemu-arm64/make-rootfs.sh
+source      7a93155623399159e30baa124cfa36700af9c9d6c0cf96929f214f2fa9b7b344  qemu-arm64/pack.sh
+source      1bdc36bee3ca3b4ae9328da30d4c2675f9d2cc07acdfa57913d9d89642ac1758  qemu-arm64/pull-logs.sh
+04c68376e9bf1faad57baa27291630789e8176c1f4e57517a8dfe7188db4a4d0  driver/sbpipe.ko
+4206eda3dda98f0c5af87cbe0ae46efea13666fbbf4fbbd03c21f60bd6e108b9  driver/sbpipe_bug1.ko
+c653884c84b9f8519c873e34fb73a9721c07430fa5498ea33a001475d322376e  driver/sbpipe_bug2.ko
+85ed152adf76de838a012f2058fd351c8399c005e116bda5a04a1a292875a931  tests/sbtest
+7575a67fab3d5062a1aa1fe7029be6fc774887ffa55ca5ce08a362e271017d45  tests/sbstress
+060106f4dab8ecbe254327e5b5a4f3bd3d00658fc423db654a073252f908649c  logs/build_arm64_20261219_225639.log

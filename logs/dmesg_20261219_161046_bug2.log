@@ -1,0 +1,469 @@
+<7>[  157.984714] sbpipe-test-20261219_161046-142
+<4>[  169.990541] sbpipe: loading out-of-tree module taints kernel.
+<5>[  170.242072] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  170.242649] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  189.627614] sbpipe: unloaded
+<5>[  192.585592] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  192.585985] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  203.636204] sbpipe: unloaded
+<5>[  206.585136] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  206.585530] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  219.606949] sbpipe: unloaded
+<5>[  222.835129] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  222.835598] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  235.457696] sbpipe: unloaded
+<5>[  238.450334] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  238.450743] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  253.259147] sbpipe: unloaded
+<5>[  255.810698] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  255.811276] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  267.046486] sbpipe: unloaded
+<5>[  269.969229] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  269.969623] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  313.070903] sbpipe: unloaded
+<5>[  316.503433] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  316.505480] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  358.761679] sbpipe: unloaded
+<5>[  361.914393] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  361.915173] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<3>[  413.182325] INFO: task sbtest:417 blocked for more than 30 seconds.
+<3>[  413.191551]       Tainted: G           O      5.15.163-dbg #1
+<3>[  413.196281] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+<6>[  413.201245] task:sbtest          state:D stack:    0 pid:  417 ppid:   414 flags:0x0000000c
+<6>[  413.205149] Call trace:
+<6>[  413.205615]  __switch_to+0x15c/0x1dc
+<6>[  413.206311]  __schedule+0x524/0xd80
+<6>[  413.206788]  schedule+0xf4/0x1a0
+<6>[  413.207150]  schedule_preempt_disabled+0x3c/0x70
+<6>[  413.208798]  __mutex_lock+0x43c/0x640
+<6>[  413.209571]  mutex_lock_nested+0x60/0x74
+<6>[  413.210197]  sbpipe_open+0x78/0x144 [sbpipe]
+<6>[  413.212295]  chrdev_open+0x15c/0x350
+<6>[  413.212957]  do_dentry_open+0x300/0x6fc
+<6>[  413.213549]  vfs_open+0x54/0x64
+<6>[  413.214103]  path_openat+0xd80/0x1154
+<6>[  413.214680]  do_filp_open+0x108/0x210
+<6>[  413.216180]  do_sys_openat2+0x130/0x28c
+<6>[  413.216571]  __arm64_sys_openat+0xfc/0x164
+<6>[  413.217069]  invoke_syscall+0x60/0x190
+<6>[  413.217673]  el0_svc_common.constprop.0+0x80/0x164
+<6>[  413.218264]  do_el0_svc+0x38/0xac
+<6>[  413.218875]  el0_svc+0x6c/0xf0
+<6>[  413.220399]  el0t_64_sync_handler+0x108/0x114
+<6>[  413.220856]  el0t_64_sync+0x1a0/0x1a4
+<3>[  413.221514] INFO: task sbtest:418 blocked for more than 30 seconds.
+<3>[  413.222838]       Tainted: G           O      5.15.163-dbg #1
+<3>[  413.224830] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+<6>[  413.226769] task:sbtest          state:D stack:    0 pid:  418 ppid:   414 flags:0x00000004
+<6>[  413.229174] Call trace:
+<6>[  413.229643]  __switch_to+0x15c/0x1dc
+<6>[  413.230140]  __schedule+0x524/0xd80
+<6>[  413.230483]  schedule+0xf4/0x1a0
+<6>[  413.230798]  schedule_preempt_disabled+0x3c/0x70
+<6>[  413.231130]  __mutex_lock+0x43c/0x640
+<6>[  413.231502]  mutex_lock_nested+0x60/0x74
+<6>[  413.237210]  sbpipe_open+0x78/0x144 [sbpipe]
+<6>[  413.238317]  chrdev_open+0x15c/0x350
+<6>[  413.239044]  do_dentry_open+0x300/0x6fc
+<6>[  413.239748]  vfs_open+0x54/0x64
+<6>[  413.241989]  path_openat+0xd80/0x1154
+<6>[  413.242720]  do_filp_open+0x108/0x210
+<6>[  413.243389]  do_sys_openat2+0x130/0x28c
+<6>[  413.243889]  __arm64_sys_openat+0xfc/0x164
+<6>[  413.245335]  invoke_syscall+0x60/0x190
+<6>[  413.245727]  el0_svc_common.constprop.0+0x80/0x164
+<6>[  413.246261]  do_el0_svc+0x38/0xac
+<6>[  413.246832]  el0_svc+0x6c/0xf0
+<6>[  413.247450]  el0t_64_sync_handler+0x108/0x114
+<6>[  413.248090]  el0t_64_sync+0x1a0/0x1a4
+<3>[  413.250031] INFO: task sbtest:419 blocked for more than 30 seconds.
+<3>[  413.251301]       Tainted: G           O      5.15.163-dbg #1
+<3>[  413.253257] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+<6>[  413.254706] task:sbtest          state:D stack:    0 pid:  419 ppid:   414 flags:0x00000004
+<6>[  413.255645] Call trace:
+<6>[  413.257426]  __switch_to+0x15c/0x1dc
+<6>[  413.258096]  __schedule+0x524/0xd80
+<6>[  413.258673]  schedule+0xf4/0x1a0
+<6>[  413.260310]  schedule_preempt_disabled+0x3c/0x70
+<6>[  413.260975]  __mutex_lock+0x43c/0x640
+<6>[  413.261591]  mutex_lock_nested+0x60/0x74
+<6>[  413.262023]  sbpipe_open+0x78/0x144 [sbpipe]
+<6>[  413.262759]  chrdev_open+0x15c/0x350
+<6>[  413.263297]  do_dentry_open+0x300/0x6fc
+<6>[  413.263966]  vfs_open+0x54/0x64
+<6>[  413.265784]  path_openat+0xd80/0x1154
+<6>[  413.266392]  do_filp_open+0x108/0x210
+<6>[  413.266763]  do_sys_openat2+0x130/0x28c
+<6>[  413.267092]  __arm64_sys_openat+0xfc/0x164
+<6>[  413.267688]  invoke_syscall+0x60/0x190
+<6>[  413.269629]  el0_svc_common.constprop.0+0x80/0x164
+<6>[  413.270338]  do_el0_svc+0x38/0xac
+<6>[  413.270864]  el0_svc+0x6c/0xf0
+<6>[  413.271226]  el0t_64_sync_handler+0x108/0x114
+<6>[  413.271587]  el0t_64_sync+0x1a0/0x1a4
+<3>[  413.271936] INFO: task sbtest:420 blocked for more than 30 seconds.
+<3>[  413.274222]       Tainted: G           O      5.15.163-dbg #1
+<3>[  413.275511] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+<6>[  413.278991] task:sbtest          state:D stack:    0 pid:  420 ppid:   414 flags:0x00000004
+<6>[  413.281726] Call trace:
+<6>[  413.282259]  __switch_to+0x15c/0x1dc
+<6>[  413.282984]  __schedule+0x524/0xd80
+<6>[  413.283675]  schedule+0xf4/0x1a0
+<6>[  413.284336]  schedule_preempt_disabled+0x3c/0x70
+<6>[  413.286428]  __mutex_lock+0x43c/0x640
+<6>[  413.287140]  mutex_lock_nested+0x60/0x74
+<6>[  413.287838]  sbpipe_open+0x78/0x144 [sbpipe]
+<6>[  413.290284]  chrdev_open+0x15c/0x350
+<6>[  413.291045]  do_dentry_open+0x300/0x6fc
+<6>[  413.293082]  vfs_open+0x54/0x64
+<6>[  413.293680]  path_openat+0xd80/0x1154
+<6>[  413.294034]  do_filp_open+0x108/0x210
+<6>[  413.294404]  do_sys_openat2+0x130/0x28c
+<6>[  413.294728]  __arm64_sys_openat+0xfc/0x164
+<6>[  413.295061]  invoke_syscall+0x60/0x190
+<6>[  413.295629]  el0_svc_common.constprop.0+0x80/0x164
+<6>[  413.297761]  do_el0_svc+0x38/0xac
+<6>[  413.298383]  el0_svc+0x6c/0xf0
+<6>[  413.298878]  el0t_64_sync_handler+0x108/0x114
+<6>[  413.299570]  el0t_64_sync+0x1a0/0x1a4
+<3>[  413.302506] INFO: task sbtest:421 blocked for more than 30 seconds.
+<3>[  413.305295]       Tainted: G           O      5.15.163-dbg #1
+<3>[  413.308681] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+<6>[  413.310080] task:sbtest          state:D stack:    0 pid:  421 ppid:   414 flags:0x00000004
+<6>[  413.310774] Call trace:
+<6>[  413.312229]  __switch_to+0x15c/0x1dc
+<6>[  413.312776]  __schedule+0x524/0xd80
+<6>[  413.313239]  schedule+0xf4/0x1a0
+<6>[  413.313798]  schedule_preempt_disabled+0x3c/0x70
+<6>[  413.314380]  __mutex_lock+0x43c/0x640
+<6>[  413.315039]  mutex_lock_nested+0x60/0x74
+<6>[  413.315622]  sbpipe_open+0x78/0x144 [sbpipe]
+<6>[  413.318086]  chrdev_open+0x15c/0x350
+<6>[  413.318781]  do_dentry_open+0x300/0x6fc
+<6>[  413.319401]  vfs_open+0x54/0x64
+<6>[  413.321374]  path_openat+0xd80/0x1154
+<6>[  413.321989]  do_filp_open+0x108/0x210
+<6>[  413.322582]  do_sys_openat2+0x130/0x28c
+<6>[  413.322971]  __arm64_sys_openat+0xfc/0x164
+<6>[  413.323299]  invoke_syscall+0x60/0x190
+<6>[  413.324766]  el0_svc_common.constprop.0+0x80/0x164
+<6>[  413.325166]  do_el0_svc+0x38/0xac
+<6>[  413.325508]  el0_svc+0x6c/0xf0
+<6>[  413.325846]  el0t_64_sync_handler+0x108/0x114
+<6>[  413.326251]  el0t_64_sync+0x1a0/0x1a4
+<3>[  413.326639] INFO: task sbtest:422 blocked for more than 30 seconds.
+<3>[  413.329202]       Tainted: G           O      5.15.163-dbg #1
+<3>[  413.331142] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+<6>[  413.334123] task:sbtest          state:D stack:    0 pid:  422 ppid:   414 flags:0x00000004
+<6>[  413.335202] Call trace:
+<6>[  413.335599]  __switch_to+0x15c/0x1dc
+<6>[  413.337072]  __schedule+0x524/0xd80
+<6>[  413.337427]  schedule+0xf4/0x1a0
+<6>[  413.338078]  schedule_preempt_disabled+0x3c/0x70
+<6>[  413.338665]  __mutex_lock+0x43c/0x640
+<6>[  413.339150]  mutex_lock_nested+0x60/0x74
+<6>[  413.341041]  sbpipe_open+0x78/0x144 [sbpipe]
+<6>[  413.341818]  chrdev_open+0x15c/0x350
+<6>[  413.342456]  do_dentry_open+0x300/0x6fc
+<6>[  413.343054]  vfs_open+0x54/0x64
+<6>[  413.343620]  path_openat+0xd80/0x1154
+<6>[  413.344182]  do_filp_open+0x108/0x210
+<6>[  413.345844]  do_sys_openat2+0x130/0x28c
+<6>[  413.346495]  __arm64_sys_openat+0xfc/0x164
+<6>[  413.347071]  invoke_syscall+0x60/0x190
+<6>[  413.347673]  el0_svc_common.constprop.0+0x80/0x164
+<6>[  413.348140]  do_el0_svc+0x38/0xac
+<6>[  413.350082]  el0_svc+0x6c/0xf0
+<6>[  413.350781]  el0t_64_sync_handler+0x108/0x114
+<6>[  413.351429]  el0t_64_sync+0x1a0/0x1a4
+<4>[  413.352401] 
+                  Showing all locks held in the system:
+<4>[  413.355144] 1 lock held by khungtaskd/39:
+<4>[  413.357121]  #0: ffffdc7657838a00 (rcu_read_lock){....}-{1:2}, at: debug_show_all_locks+0x44/0x1cc
+<4>[  413.363209] 1 lock held by sbtest/415:
+<4>[  413.364652]  #0: ffffdc76524d8ed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_write+0xc0/0x518 [sbpipe]
+<4>[  413.366926] 1 lock held by sbtest/416:
+<4>[  413.367464]  #0: ffffdc76524d8ed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_write+0xc0/0x518 [sbpipe]
+<4>[  413.374892] 1 lock held by sbtest/417:
+<4>[  413.375503]  #0: ffffdc76524d8ed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+<4>[  413.379475] 1 lock held by sbtest/418:
+<4>[  413.380019]  #0: ffffdc76524d8ed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+<4>[  413.385629] 1 lock held by sbtest/419:
+<4>[  413.386153]  #0: ffffdc76524d8ed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+<4>[  413.390128] 1 lock held by sbtest/420:
+<4>[  413.390607]  #0: ffffdc76524d8ed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+<4>[  413.394419] 1 lock held by sbtest/421:
+<4>[  413.394743]  #0: ffffdc76524d8ed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+<4>[  413.397727] 1 lock held by sbtest/422:
+<4>[  413.398259]  #0: ffffdc76524d8ed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+
+<4>[  413.402978] =============================================
+
+<3>[  443.898044] INFO: task sbtest:417 blocked for more than 61 seconds.
+<3>[  443.902580]       Tainted: G           O      5.15.163-dbg #1
+<3>[  443.904231] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+<6>[  443.908514] task:sbtest          state:D stack:    0 pid:  417 ppid:   414 flags:0x0000000c
+<6>[  443.909592] Call trace:
+<6>[  443.910017]  __switch_to+0x15c/0x1dc
+<6>[  443.910748]  __schedule+0x524/0xd80
+<6>[  443.911348]  schedule+0xf4/0x1a0
+<6>[  443.911793]  schedule_preempt_disabled+0x3c/0x70
+<6>[  443.913338]  __mutex_lock+0x43c/0x640
+<6>[  443.914016]  mutex_lock_nested+0x60/0x74
+<6>[  443.914655]  sbpipe_open+0x78/0x144 [sbpipe]
+<6>[  443.915658]  chrdev_open+0x15c/0x350
+<6>[  443.917885]  do_dentry_open+0x300/0x6fc
+<6>[  443.918632]  vfs_open+0x54/0x64
+<6>[  443.919265]  path_openat+0xd80/0x1154
+<6>[  443.919911]  do_filp_open+0x108/0x210
+<6>[  443.922178]  do_sys_openat2+0x130/0x28c
+<6>[  443.922891]  __arm64_sys_openat+0xfc/0x164
+<6>[  443.925087]  invoke_syscall+0x60/0x190
+<6>[  443.925700]  el0_svc_common.constprop.0+0x80/0x164
+<6>[  443.926077]  do_el0_svc+0x38/0xac
+<6>[  443.926407]  el0_svc+0x6c/0xf0
+<6>[  443.926763]  el0t_64_sync_handler+0x108/0x114
+<6>[  443.928013]  el0t_64_sync+0x1a0/0x1a4
+<3>[  443.928399] INFO: task sbtest:418 blocked for more than 61 seconds.
+<3>[  443.929651]       Tainted: G           O      5.15.163-dbg #1
+<3>[  443.930695] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+<6>[  443.933046] task:sbtest          state:D stack:    0 pid:  418 ppid:   414 flags:0x00000004
+<6>[  443.933709] Call trace:
+<6>[  443.933954]  __switch_to+0x15c/0x1dc
+<6>[  443.934353]  __schedule+0x524/0xd80
+<6>[  443.934969]  schedule+0xf4/0x1a0
+<6>[  443.935516]  schedule_preempt_disabled+0x3c/0x70
+<6>[  443.936073]  __mutex_lock+0x43c/0x640
+<6>[  443.938078]  mutex_lock_nested+0x60/0x74
+<6>[  443.938688]  sbpipe_open+0x78/0x144 [sbpipe]
+<6>[  443.940389]  chrdev_open+0x15c/0x350
+<6>[  443.940774]  do_dentry_open+0x300/0x6fc
+<6>[  443.941365]  vfs_open+0x54/0x64
+<6>[  443.942074]  path_openat+0xd80/0x1154
+<6>[  443.942766]  do_filp_open+0x108/0x210
+<6>[  443.943593]  do_sys_openat2+0x130/0x28c
+<6>[  443.944886]  __arm64_sys_openat+0xfc/0x164
+<6>[  443.945250]  invoke_syscall+0x60/0x190
+<6>[  443.945598]  el0_svc_common.constprop.0+0x80/0x164
+<6>[  443.946008]  do_el0_svc+0x38/0xac
+<6>[  443.946379]  el0_svc+0x6c/0xf0
+<6>[  443.946762]  el0t_64_sync_handler+0x108/0x114
+<6>[  443.947347]  el0t_64_sync+0x1a0/0x1a4
+<3>[  443.949372] INFO: task sbtest:419 blocked for more than 61 seconds.
+<3>[  443.951461]       Tainted: G           O      5.15.163-dbg #1
+<3>[  443.954818] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+<6>[  443.958464] task:sbtest          state:D stack:    0 pid:  419 ppid:   414 flags:0x00000004
+<6>[  443.959647] Call trace:
+<6>[  443.960153]  __switch_to+0x15c/0x1dc
+<6>[  443.962395]  __schedule+0x524/0xd80
+<6>[  443.963068]  schedule+0xf4/0x1a0
+<6>[  443.963722]  schedule_preempt_disabled+0x3c/0x70
+<6>[  443.965290]  __mutex_lock+0x43c/0x640
+<6>[  443.965912]  mutex_lock_nested+0x60/0x74
+<6>[  443.966493]  sbpipe_open+0x78/0x144 [sbpipe]
+<6>[  443.967284]  chrdev_open+0x15c/0x350
+<6>[  443.969235]  do_dentry_open+0x300/0x6fc
+<6>[  443.970054]  vfs_open+0x54/0x64
+<6>[  443.970593]  path_openat+0xd80/0x1154
+<6>[  443.971154]  do_filp_open+0x108/0x210
+<6>[  443.971503]  do_sys_openat2+0x130/0x28c
+<6>[  443.972769]  __arm64_sys_openat+0xfc/0x164
+<6>[  443.973133]  invoke_syscall+0x60/0x190
+<6>[  443.973478]  el0_svc_common.constprop.0+0x80/0x164
+<6>[  443.973822]  do_el0_svc+0x38/0xac
+<6>[  443.974146]  el0_svc+0x6c/0xf0
+<6>[  443.974524]  el0t_64_sync_handler+0x108/0x114
+<6>[  443.974868]  el0t_64_sync+0x1a0/0x1a4
+<3>[  443.975249] INFO: task sbtest:420 blocked for more than 61 seconds.
+<3>[  443.977796]       Tainted: G           O      5.15.163-dbg #1
+<3>[  443.979536] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+<6>[  443.982437] task:sbtest          state:D stack:    0 pid:  420 ppid:   414 flags:0x00000004
+<6>[  443.983089] Call trace:
+<6>[  443.984644]  __switch_to+0x15c/0x1dc
+<6>[  443.985276]  __schedule+0x524/0xd80
+<6>[  443.985823]  schedule+0xf4/0x1a0
+<6>[  443.986306]  schedule_preempt_disabled+0x3c/0x70
+<6>[  443.986813]  __mutex_lock+0x43c/0x640
+<6>[  443.988428]  mutex_lock_nested+0x60/0x74
+<6>[  443.989026]  sbpipe_open+0x78/0x144 [sbpipe]
+<6>[  443.989830]  chrdev_open+0x15c/0x350
+<6>[  443.990303]  do_dentry_open+0x300/0x6fc
+<6>[  443.990661]  vfs_open+0x54/0x64
+<6>[  443.990970]  path_openat+0xd80/0x1154
+<6>[  443.991303]  do_filp_open+0x108/0x210
+<6>[  443.991635]  do_sys_openat2+0x130/0x28c
+<6>[  443.992903]  __arm64_sys_openat+0xfc/0x164
+<6>[  443.993281]  invoke_syscall+0x60/0x190
+<6>[  443.993625]  el0_svc_common.constprop.0+0x80/0x164
+<6>[  443.994270]  do_el0_svc+0x38/0xac
+<6>[  443.994809]  el0_svc+0x6c/0xf0
+<6>[  443.996716]  el0t_64_sync_handler+0x108/0x114
+<6>[  443.997416]  el0t_64_sync+0x1a0/0x1a4
+<4>[  443.997958] 
+                  Showing all locks held in the system:
+<4>[  443.998481] 1 lock held by khungtaskd/39:
+<4>[  443.998778]  #0: ffffdc7657838a00 (rcu_read_lock){....}-{1:2}, at: debug_show_all_locks+0x44/0x1cc
+<4>[  444.001498] 1 lock held by sbtest/415:
+<4>[  444.001788]  #0: ffffdc76524d8ed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_write+0xc0/0x518 [sbpipe]
+<4>[  444.004579] 1 lock held by sbtest/416:
+<4>[  444.004929]  #0: ffffdc76524d8ed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_write+0xc0/0x518 [sbpipe]
+<4>[  444.007558] 1 lock held by sbtest/417:
+<4>[  444.009009]  #0: ffffdc76524d8ed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+<4>[  444.013201] 1 lock held by sbtest/418:
+<4>[  444.013595]  #0: ffffdc76524d8ed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+<4>[  444.018105] 1 lock held by sbtest/419:
+<4>[  444.018485]  #0: ffffdc76524d8ed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+<4>[  444.021861] 1 lock held by sbtest/420:
+<4>[  444.022312]  #0: ffffdc76524d8ed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+<4>[  444.024479] 1 lock held by sbtest/421:
+<4>[  444.024943]  #0: ffffdc76524d8ed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+<4>[  444.030605] 1 lock held by sbtest/422:
+<4>[  444.031097]  #0: ffffdc76524d8ed0 (&devs[i].lock){+.+.}-{3:3}, at: sbpipe_open+0x78/0x144 [sbpipe]
+
+<4>[  444.037539] =============================================
+
+<4>[  562.806539] hrtimer: interrupt took 9160912 ns
+<6>[  677.091357] sbpipe: unloaded
+<5>[  680.849900] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  680.850706] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  693.239222] sbpipe: unloaded
+<5>[  696.112562] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  696.113118] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  755.643068] sbpipe: unloaded
+<5>[  759.236958] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  759.237364] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  772.091068] sbpipe: unloaded
+<5>[  775.386546] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  775.387086] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  788.733403] sbpipe: unloaded
+<5>[  790.696102] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  790.696510] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  798.777092] sbpipe: unloaded
+<5>[  800.760803] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  800.761197] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  870.171207] sbpipe: unloaded
+<5>[  872.702105] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  872.702511] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  879.199144] sbpipe: unloaded
+<5>[  883.273179] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  883.273913] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  885.250058] sbpipe: unloaded
+<5>[  888.721226] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  888.722028] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  891.010337] sbpipe: unloaded
+<5>[  894.163346] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  894.164069] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  896.689330] sbpipe: unloaded
+<5>[  900.524461] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  900.525254] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  902.989878] sbpipe: unloaded
+<5>[  907.104906] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  907.105293] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  909.625445] sbpipe: unloaded
+<5>[  913.705874] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  913.706499] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  915.961934] sbpipe: unloaded
+<5>[  919.657584] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  919.657979] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  921.753475] sbpipe: unloaded
+<5>[  924.920492] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  924.920729] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  926.009108] sbpipe: unloaded
+<5>[  927.788428] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  927.788843] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  930.782205] sbpipe: unloaded
+<5>[  935.277419] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  935.277838] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  938.063904] sbpipe: unloaded
+<3>[  953.647099] sbpipe: capacity must be in [64, 1048576], got 10
+<3>[  958.750200] sbpipe: capacity must be in [64, 1048576], got 63
+<3>[  963.948257] sbpipe: capacity must be in [64, 1048576], got 1048577
+<5>[  969.086278] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  969.087091] sbpipe: loaded, 2 devices at 511:0, capacity=64
+<6>[  975.315147] sbpipe: unloaded
+<5>[  978.382218] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  978.382633] sbpipe: loaded, 2 devices at 511:0, capacity=64
+<6>[  983.047137] sbpipe: unloaded
+<5>[  986.130074] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[  986.130864] sbpipe: loaded, 2 devices at 511:0, capacity=64
+<6>[ 1021.213510] sbpipe: unloaded
+<5>[ 1024.485108] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[ 1024.485508] sbpipe: loaded, 2 devices at 511:0, capacity=64
+<6>[ 1029.259146] sbpipe: unloaded
+<5>[ 1032.553817] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[ 1032.554550] sbpipe: loaded, 2 devices at 511:0, capacity=64
+<6>[ 1037.537920] sbpipe: unloaded
+<5>[ 1040.874767] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[ 1040.875575] sbpipe: loaded, 2 devices at 511:0, capacity=64
+<6>[ 1046.133398] sbpipe: unloaded
+<5>[ 1049.460261] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[ 1049.461006] sbpipe: loaded, 2 devices at 511:0, capacity=65
+<6>[ 1056.042889] sbpipe: unloaded
+<5>[ 1059.334468] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[ 1059.335254] sbpipe: loaded, 2 devices at 511:0, capacity=65
+<6>[ 1064.158801] sbpipe: unloaded
+<5>[ 1067.410704] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[ 1067.411241] sbpipe: loaded, 2 devices at 511:0, capacity=127
+<6>[ 1074.566660] sbpipe: unloaded
+<5>[ 1077.793321] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[ 1077.793928] sbpipe: loaded, 2 devices at 511:0, capacity=127
+<6>[ 1082.437864] sbpipe: unloaded
+<5>[ 1085.426575] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[ 1085.428361] sbpipe: loaded, 2 devices at 511:0, capacity=4095
+<6>[ 1091.750614] sbpipe: unloaded
+<5>[ 1095.089666] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[ 1095.090076] sbpipe: loaded, 2 devices at 511:0, capacity=4095
+<6>[ 1100.227409] sbpipe: unloaded
+<5>[ 1103.313452] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[ 1103.314255] sbpipe: loaded, 2 devices at 511:0, capacity=4097
+<6>[ 1109.529566] sbpipe: unloaded
+<5>[ 1112.792834] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[ 1112.793282] sbpipe: loaded, 2 devices at 511:0, capacity=4097
+<6>[ 1117.882063] sbpipe: unloaded
+<5>[ 1121.130043] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[ 1121.130782] sbpipe: loaded, 2 devices at 511:0, capacity=1048576
+<6>[ 1129.110404] sbpipe: unloaded
+<5>[ 1132.373503] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[ 1132.373899] sbpipe: loaded, 2 devices at 511:0, capacity=1048576
+<6>[ 1138.066907] sbpipe: unloaded
+<5>[ 1141.153085] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[ 1141.153573] sbpipe: loaded, 2 devices at 511:0, capacity=1048576
+<6>[ 1147.855407] sbpipe: unloaded
+<5>[ 1151.142277] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[ 1151.143039] sbpipe: loaded, 2 devices at 511:0, capacity=256
+<6>[ 1156.287265] sbpipe: unloaded
+<5>[ 1159.681323] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[ 1159.682049] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[ 1164.656164] sbpipe: unloaded
+<6>[ 1180.683993] sbpipe: fail_at=1: simulating init failure (-12)
+<6>[ 1180.684731] sbpipe: init failed (-12), everything released
+<6>[ 1181.003670] sbpipe: fail_at=1: simulating init failure (-12)
+<6>[ 1181.005349] sbpipe: init failed (-12), everything released
+<6>[ 1187.693259] sbpipe: fail_at=2: simulating init failure (-12)
+<6>[ 1187.693980] sbpipe: init failed (-12), everything released
+<6>[ 1188.014727] sbpipe: fail_at=2: simulating init failure (-12)
+<6>[ 1188.015830] sbpipe: init failed (-12), everything released
+<6>[ 1194.265034] sbpipe: fail_at=3: simulating init failure (-16)
+<6>[ 1194.265821] sbpipe: init failed (-16), everything released
+<6>[ 1200.612932] sbpipe: fail_at=4: simulating init failure (-12)
+<6>[ 1200.614787] sbpipe: init failed (-12), everything released
+<6>[ 1200.901471] sbpipe: fail_at=4: simulating init failure (-12)
+<6>[ 1200.902989] sbpipe: init failed (-12), everything released
+<6>[ 1206.946568] sbpipe: fail_at=5: simulating init failure (-16)
+<6>[ 1206.953336] sbpipe: init failed (-16), everything released
+<6>[ 1213.685010] sbpipe: fail_at=6: simulating init failure (-12)
+<6>[ 1213.690585] sbpipe: init failed (-12), everything released
+<6>[ 1214.073750] sbpipe: fail_at=6: simulating init failure (-12)
+<6>[ 1214.079810] sbpipe: init failed (-12), everything released
+<6>[ 1220.691980] sbpipe: fail_at=7: simulating init failure (-16)
+<6>[ 1220.733743] sbpipe: init failed (-16), everything released
+<6>[ 1226.958852] sbpipe: fail_at=8: simulating init failure (-12)
+<6>[ 1226.987411] sbpipe: init failed (-12), everything released
+<6>[ 1227.321593] sbpipe: fail_at=8: simulating init failure (-12)
+<6>[ 1227.363722] sbpipe: init failed (-12), everything released
+<5>[ 1233.378293] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[ 1233.379066] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[ 1237.150182] sbpipe: unloaded
+<5>[ 1251.362360] sbpipe: built with intentional fault mode 2 (for test validation only)
+<6>[ 1251.362839] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[ 1328.362396] sbpipe: unloaded

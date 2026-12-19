@@ -1,6 +1,6 @@
 hrtimer môi trường QEMU: ngoại lệ=1 (SBPIPE_STRICT=1 để tắt)
 =================== sbpipe test suite ===================
-date      : Sat Dec 19 12:22:04 UTC 2026
+date      : Sat Dec 19 16:34:22 UTC 2026
 kernel    : 5.15.163-dbg  (aarch64)
 cpus      : 4
 gcc       : 
@@ -11,28 +11,29 @@ stress    : 60s
 ---- build ----
 dùng module build sẵn: driver/sbpipe.ko
 manifest:
-  date        2026-12-19T19:18:41+07:00
+  date        2026-12-19T22:56:53+07:00
   kernel      5.15.163-dbg (/home/congtuan/sbpipe-arm64/linux)
   compiler    aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
-  build_log   logs/build_arm64_20261219_191828.log
+  build_log   logs/build_arm64_20261219_225639.log
+  git_commit  ca9640f28c9d8139a4495e6137c19b79d5b11294
   kernel_img  94abc3b22193a5f687579839d11374dcd6acf1c19199aafc42816fec2e383a82  arch/arm64/boot/Image
   kernel_cfg  9cdef8e551b131b250811de25d9bf96c747080714e096bd6ce98ff6cbe41098c  .config
   kernel_src  7c6d66f0266faf94d04b3bfe0d7a06eae3484c50 Linux 5.15.163 (/home/congtuan/linux-5.15.163)
   qemu        QEMU emulator version 11.1.0 (v11.1.0-12130-ge470268ff4)
   rootfs_img  e959b111aee08963463e7aecbb62bed017292fd31ec7d8f62a7011cac4385dc8  rootfs-arm64.img
   rootfs_pkgs logs/rootfs-packages.txt (57 gói)
-  source      3414dcef0c67b6610b15b72ce1f44136b041f8146479a53df39145d49a5da765  driver/sbpipe.c
+  source      49977f2b5283972c087560e622d5ef6f713b465d7d5e91f21ead31197b0167d1  driver/sbpipe.c
   source      ca31141c933f743cbfe8c82680d72f3d0fcb90295b13e4a625cdb05e98264ceb  driver/Makefile
-  source      df997b358f1ed8e2cca9291ad6642846d16d18248d94adad087aea58906a1f73  tests/sbtest.c
-  source      d4c39b5d2213333731de5e4d17e5d9fae80db0b8c7d6414a4e8e82a7b98607d5  tests/sbstress.c
+  source      011f39394e491accb4584568fc4a6f9d46eb6fb4dcfd47a30955b59cfc359dbb  tests/sbtest.c
+  source      f0b290527aea476c0703ef0c0c921342606f4f15619a0a28ceea9fc83858043b  tests/sbstress.c
   source      f04c0c2fb5755bab03e0771265aa6672e9b1e5c9f9984deb7cdfaf628e97c7e6  tests/Makefile
-  source      9cc7a2853a0d9778e8d73467f5d15a41094683fa87bc89c812ac05f3b78d476e  run_tests.sh
+  source      47c8362005e4ccff9782731293f8604284d9400dd24c2e14d0c675da61034c8b  run_tests.sh
   source      eda4ac4c3f4e76341c3055b981075060827c9973b54e91c5eb6699421d3a4620  Makefile
-  source      17a4745e1a42c6cfafb7ccc0f79c9dbf8c137178e2953ba3c6ae5318077a4d09  qemu-arm64/boot.ps1
+  source      cec1d394463524dd6b3b0ecd0fa6607bb223c818a32b47f083cb3184f7fb00bb  qemu-arm64/boot.ps1
   source      ae954f5e7665bff74b854d84dfae21297464fd3ff0bb1f5986e291b9a8be4466  qemu-arm64/build-kernel.sh
-  source      af7d77b061bb179ad65be088b9a0877102063ddb916cad33f4c0494b000ea151  qemu-arm64/common.sh
+  source      20ae35593c53453d9bbe4416cd408030f49b1523a6b46fc2d3dec2ec75631eb6  qemu-arm64/common.sh
   source      9460e037e4223ba135a9eeb596e7c3ece34b864bcc281baa766364846d6ba8ff  qemu-arm64/make-rootfs.sh
-  source      1ba76de29ec557bd73451ce77e5211e73e389dd9c607a1876c1cba4458a8813a  qemu-arm64/pack.sh
+  source      7a93155623399159e30baa124cfa36700af9c9d6c0cf96929f214f2fa9b7b344  qemu-arm64/pack.sh
   source      1bdc36bee3ca3b4ae9328da30d4c2675f9d2cc07acdfa57913d9d89642ac1758  qemu-arm64/pull-logs.sh
 kiểm tra checksum (module, test, log biên dịch; mã nguồn):
 driver/sbpipe.ko: OK
@@ -40,7 +41,7 @@ driver/sbpipe_bug1.ko: OK
 driver/sbpipe_bug2.ko: OK
 tests/sbtest: OK
 tests/sbstress: OK
-logs/build_arm64_20261219_191828.log: OK
+logs/build_arm64_20261219_225639.log: OK
 driver/sbpipe.c: OK
 driver/Makefile: OK
 tests/sbtest.c: OK
@@ -60,47 +61,47 @@ parm:           capacity:ring buffer size in bytes per device (64..1048576, defa
 parm:           trace:log each callback: 0 = off, 1 = on (int)
 parm:           fail_at:fault injection: fail module init at step 1..8 (0 = off) (int)
 sha256 các file được test:
-  bff28d8af69d498460eba11570c88e6bc51d8069f21c41375c8d199855c2fdff  driver/sbpipe.ko
-  5a5cd9a6096a57004d83925b8c1bb6430dff0a4e4b5ca7a219a4b17bb4347f8d  tests/sbtest
-  de58d3d2ffb1463aae0350f0c680ab7b2a891dd4b3591bdcccf5087e7a88a4d7  tests/sbstress
+  04c68376e9bf1faad57baa27291630789e8176c1f4e57517a8dfe7188db4a4d0  driver/sbpipe.ko
+  85ed152adf76de838a012f2058fd351c8399c005e116bda5a04a1a292875a931  tests/sbtest
+  7575a67fab3d5062a1aa1fe7029be6fc774887ffa55ca5ce08a362e271017d45  tests/sbstress
 
 [TC00] biên dịch không cảnh báo
-    log biên dịch: logs/build_arm64_20261219_191828.log
+    log biên dịch: logs/build_arm64_20261219_225639.log
       ### make -C driver KDIR=/home/congtuan/sbpipe-arm64/linux BUG=1 KCFLAGS=-g
-      make: Entering directory '/home/congtuan/sbpipe-arm64/build/sbpipe/driver'
-      make -C /home/congtuan/sbpipe-arm64/linux M=/home/congtuan/sbpipe-arm64/build/sbpipe/driver modules
+      make: Entering directory '/home/congtuan/sbpipe-arm64/run-ca9640f.zTou3z/build/sbpipe/driver'
+      make -C /home/congtuan/sbpipe-arm64/linux M=/home/congtuan/sbpipe-arm64/run-ca9640f.zTou3z/build/sbpipe/driver modules
       make[1]: Entering directory '/home/congtuan/sbpipe-arm64/linux'
-        CC [M]  /home/congtuan/sbpipe-arm64/build/sbpipe/driver/sbpipe.o
-        MODPOST /home/congtuan/sbpipe-arm64/build/sbpipe/driver/Module.symvers
-        CC [M]  /home/congtuan/sbpipe-arm64/build/sbpipe/driver/sbpipe.mod.o
-        LD [M]  /home/congtuan/sbpipe-arm64/build/sbpipe/driver/sbpipe.ko
+        CC [M]  /home/congtuan/sbpipe-arm64/run-ca9640f.zTou3z/build/sbpipe/driver/sbpipe.o
+        MODPOST /home/congtuan/sbpipe-arm64/run-ca9640f.zTou3z/build/sbpipe/driver/Module.symvers
+        CC [M]  /home/congtuan/sbpipe-arm64/run-ca9640f.zTou3z/build/sbpipe/driver/sbpipe.mod.o
+        LD [M]  /home/congtuan/sbpipe-arm64/run-ca9640f.zTou3z/build/sbpipe/driver/sbpipe.ko
       make[1]: Leaving directory '/home/congtuan/sbpipe-arm64/linux'
-      make: Leaving directory '/home/congtuan/sbpipe-arm64/build/sbpipe/driver'
+      make: Leaving directory '/home/congtuan/sbpipe-arm64/run-ca9640f.zTou3z/build/sbpipe/driver'
       ### make -C driver KDIR=/home/congtuan/sbpipe-arm64/linux BUG=2 KCFLAGS=-g
-      make: Entering directory '/home/congtuan/sbpipe-arm64/build/sbpipe/driver'
-      make -C /home/congtuan/sbpipe-arm64/linux M=/home/congtuan/sbpipe-arm64/build/sbpipe/driver modules
+      make: Entering directory '/home/congtuan/sbpipe-arm64/run-ca9640f.zTou3z/build/sbpipe/driver'
+      make -C /home/congtuan/sbpipe-arm64/linux M=/home/congtuan/sbpipe-arm64/run-ca9640f.zTou3z/build/sbpipe/driver modules
       make[1]: Entering directory '/home/congtuan/sbpipe-arm64/linux'
-        CC [M]  /home/congtuan/sbpipe-arm64/build/sbpipe/driver/sbpipe.o
-        MODPOST /home/congtuan/sbpipe-arm64/build/sbpipe/driver/Module.symvers
-        CC [M]  /home/congtuan/sbpipe-arm64/build/sbpipe/driver/sbpipe.mod.o
-        LD [M]  /home/congtuan/sbpipe-arm64/build/sbpipe/driver/sbpipe.ko
+        CC [M]  /home/congtuan/sbpipe-arm64/run-ca9640f.zTou3z/build/sbpipe/driver/sbpipe.o
+        MODPOST /home/congtuan/sbpipe-arm64/run-ca9640f.zTou3z/build/sbpipe/driver/Module.symvers
+        CC [M]  /home/congtuan/sbpipe-arm64/run-ca9640f.zTou3z/build/sbpipe/driver/sbpipe.mod.o
+        LD [M]  /home/congtuan/sbpipe-arm64/run-ca9640f.zTou3z/build/sbpipe/driver/sbpipe.ko
       make[1]: Leaving directory '/home/congtuan/sbpipe-arm64/linux'
-      make: Leaving directory '/home/congtuan/sbpipe-arm64/build/sbpipe/driver'
+      make: Leaving directory '/home/congtuan/sbpipe-arm64/run-ca9640f.zTou3z/build/sbpipe/driver'
       ### make -C driver KDIR=/home/congtuan/sbpipe-arm64/linux BUG=0 KCFLAGS=-g
-      make: Entering directory '/home/congtuan/sbpipe-arm64/build/sbpipe/driver'
-      make -C /home/congtuan/sbpipe-arm64/linux M=/home/congtuan/sbpipe-arm64/build/sbpipe/driver modules
+      make: Entering directory '/home/congtuan/sbpipe-arm64/run-ca9640f.zTou3z/build/sbpipe/driver'
+      make -C /home/congtuan/sbpipe-arm64/linux M=/home/congtuan/sbpipe-arm64/run-ca9640f.zTou3z/build/sbpipe/driver modules
       make[1]: Entering directory '/home/congtuan/sbpipe-arm64/linux'
-        CC [M]  /home/congtuan/sbpipe-arm64/build/sbpipe/driver/sbpipe.o
-        MODPOST /home/congtuan/sbpipe-arm64/build/sbpipe/driver/Module.symvers
-        CC [M]  /home/congtuan/sbpipe-arm64/build/sbpipe/driver/sbpipe.mod.o
-        LD [M]  /home/congtuan/sbpipe-arm64/build/sbpipe/driver/sbpipe.ko
+        CC [M]  /home/congtuan/sbpipe-arm64/run-ca9640f.zTou3z/build/sbpipe/driver/sbpipe.o
+        MODPOST /home/congtuan/sbpipe-arm64/run-ca9640f.zTou3z/build/sbpipe/driver/Module.symvers
+        CC [M]  /home/congtuan/sbpipe-arm64/run-ca9640f.zTou3z/build/sbpipe/driver/sbpipe.mod.o
+        LD [M]  /home/congtuan/sbpipe-arm64/run-ca9640f.zTou3z/build/sbpipe/driver/sbpipe.ko
       make[1]: Leaving directory '/home/congtuan/sbpipe-arm64/linux'
-      make: Leaving directory '/home/congtuan/sbpipe-arm64/build/sbpipe/driver'
+      make: Leaving directory '/home/congtuan/sbpipe-arm64/run-ca9640f.zTou3z/build/sbpipe/driver'
       ### make -C tests CC=aarch64-linux-gnu-gcc (-Wall -Wextra -Werror -static)
-      make: Entering directory '/home/congtuan/sbpipe-arm64/build/sbpipe/tests'
+      make: Entering directory '/home/congtuan/sbpipe-arm64/run-ca9640f.zTou3z/build/sbpipe/tests'
       aarch64-linux-gnu-gcc -O2 -g -Wall -Wextra -Werror -static -o sbtest sbtest.c -lpthread
       aarch64-linux-gnu-gcc -O2 -g -Wall -Wextra -Werror -static -o sbstress sbstress.c -lpthread
-      make: Leaving directory '/home/congtuan/sbpipe-arm64/build/sbpipe/tests'
+      make: Leaving directory '/home/congtuan/sbpipe-arm64/run-ca9640f.zTou3z/build/sbpipe/tests'
     ok: 0 cảnh báo
 ==> TC00 PASS
 
@@ -114,7 +115,7 @@ sbtest: capacity = 4096
 [TC02] lseek()/pread() -> ESPIPE
     ok: lseek(SET/CUR/END) = -1, errno = ESPIPE
     ok: pread = -1, errno = ESPIPE
-RESULT TC02 PASS (198 ms)
+RESULT TC02 PASS (209 ms)
 ==> TC02 PASS
 
 sbtest: capacity = 4096
@@ -124,14 +125,14 @@ sbtest: capacity = 4096
     ok: đọc lại -> EAGAIN: byte đã đọc đã bị xóa khỏi buffer
     ok: dữ liệu đúng thứ tự khi vòng qua cuối ring buffer
     ok: read(0) khi rỗng và write(0) khi đầy trả 0 ngay, buffer không đổi
-RESULT TC03 PASS (1354 ms)
+RESULT TC03 PASS (1688 ms)
 ==> TC03 PASS
 
 sbtest: capacity = 4096
 [TC04] read() rỗng, còn writer: ngủ tới khi có dữ liệu
     ok: reader đang ngủ (state S) khi buffer rỗng và writer còn mở
     ok: sau write('Z'), reader thức dậy và nhận đúng 1 byte 'Z'
-RESULT TC04 PASS (1191 ms)
+RESULT TC04 PASS (1308 ms)
 ==> TC04 PASS
 
 sbtest: capacity = 4096
@@ -140,21 +141,21 @@ sbtest: capacity = 4096
     ok: (b) reader đang ngủ nhận 0 (EOF) khi writer cuối cùng đóng
     ok: (c) đọc hết 'hello' còn lại, lần sau trả 0
     ok: (d) 2 writer + 1 fd dup: reader chỉ nhận 0 sau khi đóng fd ghi cuối cùng
-RESULT TC05 PASS (2841 ms)
+RESULT TC05 PASS (3114 ms)
 ==> TC05 PASS
 
 sbtest: capacity = 4096
 [TC06] write() còn chỗ: ghi tối đa, trả số byte
     ok: write(100) khi còn 10 byte trống -> trả 10
     ok: đọc lại đúng 4096 byte theo thứ tự
-RESULT TC06 PASS (250 ms)
+RESULT TC06 PASS (281 ms)
 ==> TC06 PASS
 
 sbtest: capacity = 4096
 [TC07] write() đầy: ngủ tới khi có chỗ
     ok: writer ngủ khi buffer đầy
     ok: reader đọc 1 byte -> writer thức dậy, ghi được 1 byte
-RESULT TC07 PASS (1209 ms)
+RESULT TC07 PASS (1331 ms)
 ==> TC07 PASS
 
 sbtest: capacity = 4096
@@ -163,14 +164,14 @@ sbtest: capacity = 4096
     ok: sau khi giải phóng 34 byte (đủ 64 trống) -> write(64) trả 64
     ok: khối 64 byte nằm liền nhau ở cuối buffer
     ok: write(65) khi còn 30 byte trống -> trả 30 (chỉ <= 64 mới nguyên tử)
-RESULT TC08 PASS (1475 ms)
+RESULT TC08 PASS (1812 ms)
 ==> TC08 PASS
 
 sbtest: capacity = 4096
 [TC09] write() <= 64 byte không trộn lẫn (8 tiến trình)
     info: đọc 5609120 byte, 160000 bản ghi, 0 bất thường, 0 byte dư
     ok: 8 tiến trình x 20000 bản ghi (6..64 byte): không trộn, không mất, không lặp, đúng thứ tự
-RESULT TC09 PASS (73176 ms)
+RESULT TC09 PASS (74414 ms)
 ==> TC09 PASS
 
 sbtest: capacity = 4096
@@ -179,7 +180,7 @@ sbtest: capacity = 4096
     ok: write khi đầy -> EAGAIN
     ok: write(64) khi chỉ còn 30 byte trống -> EAGAIN (không ghi một phần)
     ok: write(30) khi còn 30 byte trống -> 30
-RESULT TC10 PASS (249 ms)
+RESULT TC10 PASS (176 ms)
 ==> TC10 PASS
 
 sbtest: capacity = 4096
@@ -188,7 +189,7 @@ sbtest: capacity = 4096
     ok: read + SIGUSR1 (SA_RESTART) -> syscall chạy lại, nhận 'R': driver trả -ERESTARTSYS
     ok: write đang ngủ + SIGUSR1 -> -1/EINTR
     ok: write + SIGUSR1 (SA_RESTART) -> syscall chạy lại thành công
-RESULT TC11 PASS (4630 ms)
+RESULT TC11 PASS (4035 ms)
 ==> TC11 PASS
 
 sbtest: capacity = 4096
@@ -199,7 +200,7 @@ sbtest: capacity = 4096
     ok: buffer vẫn chỉ chứa đúng '12345' -> write lỗi không làm thay đổi buffer
     ok: read với con trỏ 1, NULL và vùng vắt qua trang không hợp lệ -> EFAULT
     ok: sau read lỗi, 'ABCDEF' vẫn còn nguyên trong buffer
-RESULT TC12 PASS (278 ms)
+RESULT TC12 PASS (233 ms)
 ==> TC12 PASS
 
 sbtest: capacity = 4096
@@ -207,28 +208,28 @@ sbtest: capacity = 4096
     ok: rỗng: không POLLIN, có POLLOUT (revents=0x4)
     ok: có dữ liệu, còn chỗ: POLLIN|POLLOUT (revents=0x5)
     ok: đầy: POLLIN, không POLLOUT (revents=0x1)
-    ok: poll(POLLOUT) đang chờ được đánh thức sau khi đọc 1 byte (373 ms)
-    ok: poll(POLLIN) đang chờ được đánh thức sau write (392 ms)
+    ok: poll(POLLOUT) đang chờ được đánh thức sau khi đọc 1 byte (367 ms)
+    ok: poll(POLLIN) đang chờ được đánh thức sau write (360 ms)
     ok: poll đang chờ thức khi writer cuối cùng đóng: POLLHUP, không POLLIN (revents=0x10)
     ok: rỗng và không còn writer: POLLHUP, không POLLIN (revents=0x10)
-RESULT TC13 PASS (3013 ms)
+RESULT TC13 PASS (2517 ms)
 ==> TC13 PASS
 
 sbtest: capacity = 4096
 [TC14] hai thiết bị độc lập
     ok: ghi vào sbpipe0 không làm sbpipe1 có dữ liệu
     ok: sbpipe1 đầy không ảnh hưởng sbpipe0; sbpipe0 vẫn đọc đúng 'dev0data'
-RESULT TC14 PASS (234 ms)
+RESULT TC14 PASS (192 ms)
 ==> TC14 PASS
 
 sbtest: capacity = 4096
 [TC15] không ngủ khi giữ lock (không deadlock)
     ok: 4 writer đang ngủ chờ chỗ trống
-    ok: reader lấy được lock và đọc 64 byte trong 5 ms
+    ok: reader lấy được lock và đọc 64 byte trong 3 ms
     ok: cả 4 writer được đánh thức, tổng 4352 byte đọc đủ
     ok: writer ghi được khi 4 reader đang ngủ; tất cả reader kết thúc, tổng 4 byte
     ok: writer 1 ghi trước khi chỉ trống 1 byte, writer 64 ghi đủ sau khi có chỗ
-RESULT TC15 PASS (7708 ms)
+RESULT TC15 PASS (6955 ms)
 ==> TC15 PASS
 
 [TC16] rmmod khi còn file đang mở; gỡ sạch; nạp/gỡ lặp lại
@@ -250,26 +251,26 @@ sbtest: capacity = 64
     ok: đọc lại -> EAGAIN: byte đã đọc đã bị xóa khỏi buffer
     ok: dữ liệu đúng thứ tự khi vòng qua cuối ring buffer
     ok: read(0) khi rỗng và write(0) khi đầy trả 0 ngay, buffer không đổi
-RESULT TC03 PASS (1500 ms)
+RESULT TC03 PASS (965 ms)
 sbtest: capacity = 64
 [TC06] write() còn chỗ: ghi tối đa, trả số byte
     ok: write(100) khi còn 10 byte trống -> trả 10
     ok: đọc lại đúng 64 byte theo thứ tự
-RESULT TC06 PASS (217 ms)
+RESULT TC06 PASS (182 ms)
 sbtest: capacity = 64
 [TC08] write() <= 64 byte nguyên tử (tất định)
     ok: writer 64 vẫn ngủ, writer nonblock ghi đủ 30 byte trống
     ok: sau khi giải phóng 34 byte (đủ 64 trống) -> write(64) trả 64
     ok: khối 64 byte nằm liền nhau ở cuối buffer
     ok: write(65) khi còn 30 byte trống -> trả 30 (chỉ <= 64 mới nguyên tử)
-RESULT TC08 PASS (1437 ms)
+RESULT TC08 PASS (1349 ms)
 sbtest: capacity = 64
 [TC10] O_NONBLOCK -> EAGAIN
     ok: read rỗng (writer còn mở) -> EAGAIN
     ok: write khi đầy -> EAGAIN
     ok: write(64) khi chỉ còn 30 byte trống -> EAGAIN (không ghi một phần)
     ok: write(30) khi còn 30 byte trống -> 30
-RESULT TC10 PASS (215 ms)
+RESULT TC10 PASS (260 ms)
 sbtest: capacity = 64
 [TC12] con trỏ user lỗi -> EFAULT, buffer không đổi
     ok: read lỗi ở đoạn chép thứ hai (vắt qua cuối ring) -> EFAULT, 20 byte còn nguyên
@@ -278,11 +279,11 @@ sbtest: capacity = 64
     ok: buffer vẫn chỉ chứa đúng '12345' -> write lỗi không làm thay đổi buffer
     ok: read với con trỏ 1, NULL và vùng vắt qua trang không hợp lệ -> EFAULT
     ok: sau read lỗi, 'ABCDEF' vẫn còn nguyên trong buffer
-RESULT TC12 PASS (281 ms)
+RESULT TC12 PASS (254 ms)
 sbtest: capacity = 64
 [TC17] dung lượng = tham số capacity
     ok: ghi được đúng 64 byte = capacity, sau đó EAGAIN
-RESULT TC17 PASS (234 ms)
+RESULT TC17 PASS (202 ms)
     capacity = 65: TC03 TC17
 sbtest: capacity = 65
 [TC03] read() có dữ liệu: FIFO, xóa byte đã đọc
@@ -291,11 +292,11 @@ sbtest: capacity = 65
     ok: đọc lại -> EAGAIN: byte đã đọc đã bị xóa khỏi buffer
     ok: dữ liệu đúng thứ tự khi vòng qua cuối ring buffer
     ok: read(0) khi rỗng và write(0) khi đầy trả 0 ngay, buffer không đổi
-RESULT TC03 PASS (1194 ms)
+RESULT TC03 PASS (1048 ms)
 sbtest: capacity = 65
 [TC17] dung lượng = tham số capacity
     ok: ghi được đúng 65 byte = capacity, sau đó EAGAIN
-RESULT TC17 PASS (228 ms)
+RESULT TC17 PASS (191 ms)
     capacity = 127: TC03 TC17
 sbtest: capacity = 127
 [TC03] read() có dữ liệu: FIFO, xóa byte đã đọc
@@ -304,11 +305,11 @@ sbtest: capacity = 127
     ok: đọc lại -> EAGAIN: byte đã đọc đã bị xóa khỏi buffer
     ok: dữ liệu đúng thứ tự khi vòng qua cuối ring buffer
     ok: read(0) khi rỗng và write(0) khi đầy trả 0 ngay, buffer không đổi
-RESULT TC03 PASS (1228 ms)
+RESULT TC03 PASS (1026 ms)
 sbtest: capacity = 127
 [TC17] dung lượng = tham số capacity
     ok: ghi được đúng 127 byte = capacity, sau đó EAGAIN
-RESULT TC17 PASS (210 ms)
+RESULT TC17 PASS (195 ms)
     capacity = 4095: TC03 TC17
 sbtest: capacity = 4095
 [TC03] read() có dữ liệu: FIFO, xóa byte đã đọc
@@ -317,11 +318,11 @@ sbtest: capacity = 4095
     ok: đọc lại -> EAGAIN: byte đã đọc đã bị xóa khỏi buffer
     ok: dữ liệu đúng thứ tự khi vòng qua cuối ring buffer
     ok: read(0) khi rỗng và write(0) khi đầy trả 0 ngay, buffer không đổi
-RESULT TC03 PASS (1218 ms)
+RESULT TC03 PASS (1013 ms)
 sbtest: capacity = 4095
 [TC17] dung lượng = tham số capacity
     ok: ghi được đúng 4095 byte = capacity, sau đó EAGAIN
-RESULT TC17 PASS (245 ms)
+RESULT TC17 PASS (198 ms)
     capacity = 4097: TC03 TC17
 sbtest: capacity = 4097
 [TC03] read() có dữ liệu: FIFO, xóa byte đã đọc
@@ -330,11 +331,11 @@ sbtest: capacity = 4097
     ok: đọc lại -> EAGAIN: byte đã đọc đã bị xóa khỏi buffer
     ok: dữ liệu đúng thứ tự khi vòng qua cuối ring buffer
     ok: read(0) khi rỗng và write(0) khi đầy trả 0 ngay, buffer không đổi
-RESULT TC03 PASS (1225 ms)
+RESULT TC03 PASS (1047 ms)
 sbtest: capacity = 4097
 [TC17] dung lượng = tham số capacity
     ok: ghi được đúng 4097 byte = capacity, sau đó EAGAIN
-RESULT TC17 PASS (209 ms)
+RESULT TC17 PASS (179 ms)
     capacity = 1048576: TC03 TC06 TC17
 sbtest: capacity = 1048576
 [TC03] read() có dữ liệu: FIFO, xóa byte đã đọc
@@ -343,26 +344,26 @@ sbtest: capacity = 1048576
     ok: đọc lại -> EAGAIN: byte đã đọc đã bị xóa khỏi buffer
     ok: dữ liệu đúng thứ tự khi vòng qua cuối ring buffer
     ok: read(0) khi rỗng và write(0) khi đầy trả 0 ngay, buffer không đổi
-RESULT TC03 PASS (2197 ms)
+RESULT TC03 PASS (1893 ms)
 sbtest: capacity = 1048576
 [TC06] write() còn chỗ: ghi tối đa, trả số byte
     ok: write(100) khi còn 10 byte trống -> trả 10
     ok: đọc lại đúng 1048576 byte theo thứ tự
-RESULT TC06 PASS (543 ms)
+RESULT TC06 PASS (443 ms)
 sbtest: capacity = 1048576
 [TC17] dung lượng = tham số capacity
     ok: ghi được đúng 1048576 byte = capacity, sau đó EAGAIN
-RESULT TC17 PASS (1150 ms)
+RESULT TC17 PASS (1028 ms)
     capacity = 256: TC17
 sbtest: capacity = 256
 [TC17] dung lượng = tham số capacity
     ok: ghi được đúng 256 byte = capacity, sau đó EAGAIN
-RESULT TC17 PASS (210 ms)
+RESULT TC17 PASS (204 ms)
     capacity = mặc định (4096): TC17
 sbtest: capacity = 4096
 [TC17] dung lượng = tham số capacity
     ok: ghi được đúng 4096 byte = capacity, sau đó EAGAIN
-RESULT TC17 PASS (240 ms)
+RESULT TC17 PASS (228 ms)
 ==> TC17 PASS
 
 [TC20] lỗi giữa chừng trong init (fail_at=1..8): insmod thất bại, không để lại gì
@@ -380,47 +381,47 @@ RESULT TC17 PASS (240 ms)
 [TC18] stress: 4 luồng ghi + 4 luồng đọc, 60s, trên CẢ HAI thiết bị cùng lúc
   --- /dev/sbpipe0 ---
     sbstress: dev=/dev/sbpipe0 writers=4 readers=4 duration=60s record=48B
-      t= 10s  records read=6970
-      t= 20s  records read=14429
-      t= 30s  records read=21631
-      t= 40s  records read=29543
-      t= 50s  records read=37806
-      t= 60s  records read=46196
-      writer 0: wrote 11345 records, lost 0, phantom 0
-      writer 1: wrote 11482 records, lost 0, phantom 0
-      writer 2: wrote 11872 records, lost 0, phantom 0
-      writer 3: wrote 11506 records, lost 0, phantom 0
-    RESULT-STRESS written=46205 read=46205 bytes_read=2217840
+      t= 10s  records read=8946
+      t= 20s  records read=17223
+      t= 30s  records read=25773
+      t= 40s  records read=34114
+      t= 50s  records read=41503
+      t= 60s  records read=50195
+      writer 0: wrote 12955 records, lost 0, phantom 0
+      writer 1: wrote 12033 records, lost 0, phantom 0
+      writer 2: wrote 12551 records, lost 0, phantom 0
+      writer 3: wrote 12659 records, lost 0, phantom 0
+    RESULT-STRESS written=50198 read=50198 bytes_read=2409504
       lost=0 phantom=0
       duplicated=0 corrupted=0 out_of_order=0 short_write=0 write_err=0 bad_read_len=0 read_err=0
-      bản ghi mỗi reader: 11631 11513 11645 11416
+      bản ghi mỗi reader: 12225 12576 12426 12971
     sbstress: PASS - mỗi bản ghi được đọc đúng một lần, không hỏng; mỗi reader thấy seq của từng writer tăng dần; mọi reader đều đọc được dữ liệu
   --- /dev/sbpipe1 ---
     sbstress: dev=/dev/sbpipe1 writers=4 readers=4 duration=60s record=40B
-      t= 10s  records read=6571
-      t= 20s  records read=13676
-      t= 30s  records read=20705
-      t= 40s  records read=28133
-      t= 50s  records read=35728
-      t= 60s  records read=44216
-      writer 0: wrote 11055 records, lost 0, phantom 0
-      writer 1: wrote 11108 records, lost 0, phantom 0
-      writer 2: wrote 10950 records, lost 0, phantom 0
-      writer 3: wrote 11112 records, lost 0, phantom 0
-    RESULT-STRESS written=44225 read=44225 bytes_read=1769000
+      t= 10s  records read=8240
+      t= 20s  records read=16269
+      t= 30s  records read=25603
+      t= 40s  records read=34602
+      t= 50s  records read=42696
+      t= 60s  records read=50959
+      writer 0: wrote 12850 records, lost 0, phantom 0
+      writer 1: wrote 12724 records, lost 0, phantom 0
+      writer 2: wrote 12485 records, lost 0, phantom 0
+      writer 3: wrote 12906 records, lost 0, phantom 0
+    RESULT-STRESS written=50965 read=50965 bytes_read=2038600
       lost=0 phantom=0
       duplicated=0 corrupted=0 out_of_order=0 short_write=0 write_err=0 bad_read_len=0 read_err=0
-      bản ghi mỗi reader: 11168 11348 11152 10557
+      bản ghi mỗi reader: 13132 12975 12323 12535
     sbstress: PASS - mỗi bản ghi được đọc đúng một lần, không hỏng; mỗi reader thấy seq của từng writer tăng dần; mọi reader đều đọc được dữ liệu
 ==> TC18 PASS
 
 [TC19] dmesg toàn bộ phiên test không có oops/BUG/WARNING; gỡ module sạch cuối phiên
     hrtimer: 0 dòng mức 4, ngoại lệ QEMU=1
     các dòng mức warn trở lên (để xem lại bằng tay):
-      <4>[  175.698871] sbpipe: loading out-of-tree module taints kernel.
-      <3>[  538.860227] sbpipe: capacity must be in [64, 1048576], got 10
-      <3>[  542.489388] sbpipe: capacity must be in [64, 1048576], got 63
-      <3>[  546.199554] sbpipe: capacity must be in [64, 1048576], got 1048577
+      <4>[  177.791842] sbpipe: loading out-of-tree module taints kernel.
+      <3>[  533.536591] sbpipe: capacity must be in [64, 1048576], got 10
+      <3>[  536.810824] sbpipe: capacity must be in [64, 1048576], got 63
+      <3>[  540.134964] sbpipe: capacity must be in [64, 1048576], got 1048577
     ok: không có dòng nào khớp mẫu lỗi (125 dòng kernel log)
     ok: module đã gỡ, không còn /dev/sbpipe*, /sys/class/sbpipe, /sys/module/sbpipe
 ==> TC19 PASS
@@ -450,133 +451,133 @@ RESULT TC17 PASS (240 ms)
 -----------------------------------------------
   PASS: 21   FAIL: 0   SKIP: 0   (bug mode 0, stress 60s)
 
----- dmesg (từ dấu sbpipe-test-20261219_122200-142) ----
-<7>[  164.561649] sbpipe-test-20261219_122200-142
-<4>[  175.698871] sbpipe: loading out-of-tree module taints kernel.
-<6>[  175.973380] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  193.609291] sbpipe: unloaded
-<6>[  196.123837] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  205.757015] sbpipe: unloaded
-<6>[  208.283648] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  219.705850] sbpipe: unloaded
-<6>[  222.350851] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  233.227373] sbpipe: unloaded
-<6>[  235.809950] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  247.717133] sbpipe: unloaded
-<6>[  250.279806] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  259.663145] sbpipe: unloaded
-<6>[  262.171761] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  273.954486] sbpipe: unloaded
-<6>[  276.377163] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  287.277119] sbpipe: unloaded
-<6>[  289.953258] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  371.857472] sbpipe: unloaded
-<6>[  374.335247] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  383.705215] sbpipe: unloaded
-<6>[  386.125597] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  399.461503] sbpipe: unloaded
-<6>[  401.843713] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  412.498632] sbpipe: unloaded
-<6>[  415.041898] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  427.294771] sbpipe: unloaded
-<6>[  429.867935] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  439.413263] sbpipe: unloaded
-<6>[  441.873178] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  458.175803] sbpipe: unloaded
-<6>[  460.639183] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  467.628260] sbpipe: unloaded
-<6>[  472.268420] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  474.494246] sbpipe: unloaded
-<6>[  478.147471] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  480.426512] sbpipe: unloaded
-<6>[  483.948163] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  486.130116] sbpipe: unloaded
-<6>[  489.919172] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  492.149907] sbpipe: unloaded
-<6>[  495.940266] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  498.128973] sbpipe: unloaded
-<6>[  501.763389] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  504.218158] sbpipe: unloaded
-<6>[  507.817564] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  510.047049] sbpipe: unloaded
-<6>[  513.920851] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  516.231611] sbpipe: unloaded
-<6>[  519.768120] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  521.924487] sbpipe: unloaded
-<6>[  525.368024] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  527.427714] sbpipe: unloaded
-<3>[  538.860227] sbpipe: capacity must be in [64, 1048576], got 10
-<3>[  542.489388] sbpipe: capacity must be in [64, 1048576], got 63
-<3>[  546.199554] sbpipe: capacity must be in [64, 1048576], got 1048577
-<6>[  550.129595] sbpipe: loaded, 2 devices at 511:0, capacity=64
-<6>[  555.235023] sbpipe: unloaded
-<6>[  557.824257] sbpipe: loaded, 2 devices at 511:0, capacity=64
-<6>[  561.746139] sbpipe: unloaded
-<6>[  564.161947] sbpipe: loaded, 2 devices at 511:0, capacity=64
-<6>[  568.959138] sbpipe: unloaded
-<6>[  571.464911] sbpipe: loaded, 2 devices at 511:0, capacity=64
-<6>[  575.062514] sbpipe: unloaded
-<6>[  577.526851] sbpipe: loaded, 2 devices at 511:0, capacity=64
-<6>[  581.171410] sbpipe: unloaded
-<6>[  583.645582] sbpipe: loaded, 2 devices at 511:0, capacity=64
-<6>[  587.162457] sbpipe: unloaded
-<6>[  589.653266] sbpipe: loaded, 2 devices at 511:0, capacity=65
-<6>[  594.230266] sbpipe: unloaded
-<6>[  596.548540] sbpipe: loaded, 2 devices at 511:0, capacity=65
-<6>[  600.079967] sbpipe: unloaded
-<6>[  602.465280] sbpipe: loaded, 2 devices at 511:0, capacity=127
-<6>[  607.001070] sbpipe: unloaded
-<6>[  609.494860] sbpipe: loaded, 2 devices at 511:0, capacity=127
-<6>[  612.968838] sbpipe: unloaded
-<6>[  615.489006] sbpipe: loaded, 2 devices at 511:0, capacity=4095
-<6>[  620.113679] sbpipe: unloaded
-<6>[  622.540512] sbpipe: loaded, 2 devices at 511:0, capacity=4095
-<6>[  626.378519] sbpipe: unloaded
-<6>[  628.903367] sbpipe: loaded, 2 devices at 511:0, capacity=4097
-<6>[  633.629249] sbpipe: unloaded
-<6>[  636.060072] sbpipe: loaded, 2 devices at 511:0, capacity=4097
-<6>[  639.749654] sbpipe: unloaded
-<6>[  642.211512] sbpipe: loaded, 2 devices at 511:0, capacity=1048576
-<6>[  647.860170] sbpipe: unloaded
-<6>[  650.316835] sbpipe: loaded, 2 devices at 511:0, capacity=1048576
-<6>[  654.434479] sbpipe: unloaded
-<6>[  657.052142] sbpipe: loaded, 2 devices at 511:0, capacity=1048576
-<6>[  661.707333] sbpipe: unloaded
-<6>[  664.168804] sbpipe: loaded, 2 devices at 511:0, capacity=256
-<6>[  668.197568] sbpipe: unloaded
-<6>[  670.771927] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  675.348104] sbpipe: unloaded
-<6>[  692.493445] sbpipe: fail_at=1: simulating init failure (-12)
-<6>[  692.494328] sbpipe: init failed (-12), everything released
-<6>[  692.807742] sbpipe: fail_at=1: simulating init failure (-12)
-<6>[  692.808683] sbpipe: init failed (-12), everything released
-<6>[  697.704515] sbpipe: fail_at=2: simulating init failure (-12)
-<6>[  697.705475] sbpipe: init failed (-12), everything released
-<6>[  698.002227] sbpipe: fail_at=2: simulating init failure (-12)
-<6>[  698.003442] sbpipe: init failed (-12), everything released
-<6>[  702.596886] sbpipe: fail_at=3: simulating init failure (-16)
-<6>[  702.600233] sbpipe: init failed (-16), everything released
-<6>[  707.073650] sbpipe: fail_at=4: simulating init failure (-12)
-<6>[  707.074595] sbpipe: init failed (-12), everything released
-<6>[  707.334922] sbpipe: fail_at=4: simulating init failure (-12)
-<6>[  707.336821] sbpipe: init failed (-12), everything released
-<6>[  711.910164] sbpipe: fail_at=5: simulating init failure (-16)
-<6>[  711.913294] sbpipe: init failed (-16), everything released
-<6>[  716.135116] sbpipe: fail_at=6: simulating init failure (-12)
-<6>[  716.141717] sbpipe: init failed (-12), everything released
-<6>[  716.437325] sbpipe: fail_at=6: simulating init failure (-12)
-<6>[  716.440885] sbpipe: init failed (-12), everything released
-<6>[  720.871607] sbpipe: fail_at=7: simulating init failure (-16)
-<6>[  720.895753] sbpipe: init failed (-16), everything released
-<6>[  726.694136] sbpipe: fail_at=8: simulating init failure (-12)
-<6>[  726.719447] sbpipe: init failed (-12), everything released
-<6>[  727.067031] sbpipe: fail_at=8: simulating init failure (-12)
-<6>[  727.088347] sbpipe: init failed (-12), everything released
-<6>[  731.853645] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  735.099992] sbpipe: unloaded
-<6>[  746.352419] sbpipe: loaded, 2 devices at 511:0, capacity=4096
-<6>[  818.725430] sbpipe: unloaded
+---- dmesg (từ dấu sbpipe-test-20261219_163417-142) ----
+<7>[  163.644042] sbpipe-test-20261219_163417-142
+<4>[  177.791842] sbpipe: loading out-of-tree module taints kernel.
+<6>[  178.115037] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  200.852915] sbpipe: unloaded
+<6>[  203.608153] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  213.978044] sbpipe: unloaded
+<6>[  216.823012] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  229.046088] sbpipe: unloaded
+<6>[  231.787198] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  243.674966] sbpipe: unloaded
+<6>[  246.535041] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  261.763153] sbpipe: unloaded
+<6>[  264.962725] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  276.593658] sbpipe: unloaded
+<6>[  279.551635] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  291.329797] sbpipe: unloaded
+<6>[  294.158217] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  307.063596] sbpipe: unloaded
+<6>[  310.727726] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  392.711584] sbpipe: unloaded
+<6>[  394.558202] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  401.642999] sbpipe: unloaded
+<6>[  403.684114] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  415.157123] sbpipe: unloaded
+<6>[  417.002306] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  424.543311] sbpipe: unloaded
+<6>[  426.449206] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  436.184538] sbpipe: unloaded
+<6>[  438.062510] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  445.232205] sbpipe: unloaded
+<6>[  447.146284] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  462.086656] sbpipe: unloaded
+<6>[  464.777798] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  471.641114] sbpipe: unloaded
+<6>[  475.720170] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  477.690998] sbpipe: unloaded
+<6>[  481.012907] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  482.936614] sbpipe: unloaded
+<6>[  486.567115] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  488.319275] sbpipe: unloaded
+<6>[  491.837911] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  493.615961] sbpipe: unloaded
+<6>[  496.745804] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  498.536539] sbpipe: unloaded
+<6>[  501.822192] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  503.655572] sbpipe: unloaded
+<6>[  506.790493] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  508.743342] sbpipe: unloaded
+<6>[  511.737894] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  513.495734] sbpipe: unloaded
+<6>[  516.677933] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  518.615166] sbpipe: unloaded
+<6>[  521.545844] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  523.427886] sbpipe: unloaded
+<3>[  533.536591] sbpipe: capacity must be in [64, 1048576], got 10
+<3>[  536.810824] sbpipe: capacity must be in [64, 1048576], got 63
+<3>[  540.134964] sbpipe: capacity must be in [64, 1048576], got 1048577
+<6>[  543.503671] sbpipe: loaded, 2 devices at 511:0, capacity=64
+<6>[  547.294721] sbpipe: unloaded
+<6>[  549.434503] sbpipe: loaded, 2 devices at 511:0, capacity=64
+<6>[  552.440356] sbpipe: unloaded
+<6>[  554.618277] sbpipe: loaded, 2 devices at 511:0, capacity=64
+<6>[  559.251324] sbpipe: unloaded
+<6>[  561.644560] sbpipe: loaded, 2 devices at 511:0, capacity=64
+<6>[  565.294616] sbpipe: unloaded
+<6>[  567.734390] sbpipe: loaded, 2 devices at 511:0, capacity=64
+<6>[  571.401271] sbpipe: unloaded
+<6>[  573.464841] sbpipe: loaded, 2 devices at 511:0, capacity=64
+<6>[  576.418806] sbpipe: unloaded
+<6>[  578.452042] sbpipe: loaded, 2 devices at 511:0, capacity=65
+<6>[  582.500987] sbpipe: unloaded
+<6>[  584.599314] sbpipe: loaded, 2 devices at 511:0, capacity=65
+<6>[  587.762562] sbpipe: unloaded
+<6>[  589.854886] sbpipe: loaded, 2 devices at 511:0, capacity=127
+<6>[  593.753644] sbpipe: unloaded
+<6>[  595.830420] sbpipe: loaded, 2 devices at 511:0, capacity=127
+<6>[  599.011694] sbpipe: unloaded
+<6>[  601.161822] sbpipe: loaded, 2 devices at 511:0, capacity=4095
+<6>[  605.135994] sbpipe: unloaded
+<6>[  607.190801] sbpipe: loaded, 2 devices at 511:0, capacity=4095
+<6>[  610.293907] sbpipe: unloaded
+<6>[  612.452428] sbpipe: loaded, 2 devices at 511:0, capacity=4097
+<6>[  616.489230] sbpipe: unloaded
+<6>[  618.639658] sbpipe: loaded, 2 devices at 511:0, capacity=4097
+<6>[  621.744427] sbpipe: unloaded
+<6>[  623.919021] sbpipe: loaded, 2 devices at 511:0, capacity=1048576
+<6>[  628.760280] sbpipe: unloaded
+<6>[  630.832538] sbpipe: loaded, 2 devices at 511:0, capacity=1048576
+<6>[  634.153570] sbpipe: unloaded
+<6>[  636.205017] sbpipe: loaded, 2 devices at 511:0, capacity=1048576
+<6>[  640.293334] sbpipe: unloaded
+<6>[  642.278574] sbpipe: loaded, 2 devices at 511:0, capacity=256
+<6>[  645.356638] sbpipe: unloaded
+<6>[  647.513974] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  650.515842] sbpipe: unloaded
+<6>[  659.280792] sbpipe: fail_at=1: simulating init failure (-12)
+<6>[  659.282020] sbpipe: init failed (-12), everything released
+<6>[  659.538439] sbpipe: fail_at=1: simulating init failure (-12)
+<6>[  659.538998] sbpipe: init failed (-12), everything released
+<6>[  663.312999] sbpipe: fail_at=2: simulating init failure (-12)
+<6>[  663.313949] sbpipe: init failed (-12), everything released
+<6>[  663.571627] sbpipe: fail_at=2: simulating init failure (-12)
+<6>[  663.572520] sbpipe: init failed (-12), everything released
+<6>[  667.425818] sbpipe: fail_at=3: simulating init failure (-16)
+<6>[  667.426713] sbpipe: init failed (-16), everything released
+<6>[  671.115732] sbpipe: fail_at=4: simulating init failure (-12)
+<6>[  671.116747] sbpipe: init failed (-12), everything released
+<6>[  671.374109] sbpipe: fail_at=4: simulating init failure (-12)
+<6>[  671.375204] sbpipe: init failed (-12), everything released
+<6>[  675.159124] sbpipe: fail_at=5: simulating init failure (-16)
+<6>[  675.162533] sbpipe: init failed (-16), everything released
+<6>[  678.946920] sbpipe: fail_at=6: simulating init failure (-12)
+<6>[  678.955449] sbpipe: init failed (-12), everything released
+<6>[  679.205846] sbpipe: fail_at=6: simulating init failure (-12)
+<6>[  679.209001] sbpipe: init failed (-12), everything released
+<6>[  682.962188] sbpipe: fail_at=7: simulating init failure (-16)
+<6>[  682.985916] sbpipe: init failed (-16), everything released
+<6>[  686.838581] sbpipe: fail_at=8: simulating init failure (-12)
+<6>[  686.865417] sbpipe: init failed (-12), everything released
+<6>[  687.141672] sbpipe: fail_at=8: simulating init failure (-12)
+<6>[  687.160731] sbpipe: init failed (-12), everything released
+<6>[  690.947415] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  693.457992] sbpipe: unloaded
+<6>[  702.597095] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  773.968015] sbpipe: unloaded
 
-log: logs/test_20261219_122200_bug0.log
-dmesg: logs/dmesg_20261219_122200_bug0.log
+log: logs/test_20261219_163417_bug0.log
+dmesg: logs/dmesg_20261219_163417_bug0.log
 EXIT 0: mọi test đạt, lần chạy chính thức

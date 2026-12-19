@@ -1,0 +1,172 @@
+<7>[  154.287977] sbpipe-test-20261219_155905-142
+<4>[  170.027088] sbpipe: loading out-of-tree module taints kernel.
+<5>[  170.359116] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  170.359924] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  195.598217] sbpipe: unloaded
+<5>[  198.323043] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  198.323451] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  207.970188] sbpipe: unloaded
+<5>[  210.650749] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  210.651513] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  221.119510] sbpipe: unloaded
+<5>[  223.140308] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  223.140724] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  231.173955] sbpipe: unloaded
+<5>[  233.118217] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  233.118626] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  243.460677] sbpipe: unloaded
+<5>[  245.415359] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  245.415777] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  252.350536] sbpipe: unloaded
+<5>[  254.170703] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  254.171172] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  261.867197] sbpipe: unloaded
+<5>[  264.458097] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  264.458785] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  275.903359] sbpipe: unloaded
+<5>[  278.354294] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  278.354690] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  286.686442] sbpipe: unloaded
+<5>[  288.537651] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  288.538304] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  296.566132] sbpipe: unloaded
+<5>[  297.756606] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  297.757005] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  308.378889] sbpipe: unloaded
+<5>[  311.572132] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  311.572746] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  323.013479] sbpipe: unloaded
+<5>[  325.246064] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  325.246406] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  331.576200] sbpipe: unloaded
+<5>[  333.702002] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  333.702604] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  341.864481] sbpipe: unloaded
+<5>[  343.866324] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  343.866733] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  359.509498] sbpipe: unloaded
+<5>[  361.625843] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  361.626241] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  367.344144] sbpipe: unloaded
+<5>[  371.168538] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  371.169240] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  373.070506] sbpipe: unloaded
+<5>[  376.221036] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  376.221465] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  378.147744] sbpipe: unloaded
+<5>[  381.352091] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  381.352806] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  383.171164] sbpipe: unloaded
+<5>[  386.472069] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  386.472457] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  388.493298] sbpipe: unloaded
+<5>[  391.637301] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  391.637756] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  393.436676] sbpipe: unloaded
+<5>[  396.564672] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  396.566592] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  398.323855] sbpipe: unloaded
+<5>[  401.700523] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  401.705211] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  403.982004] sbpipe: unloaded
+<5>[  407.541078] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  407.541511] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  409.753276] sbpipe: unloaded
+<5>[  413.545130] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  413.545880] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  415.980084] sbpipe: unloaded
+<5>[  419.690844] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  419.691238] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  422.099228] sbpipe: unloaded
+<3>[  433.800172] sbpipe: capacity must be in [64, 1048576], got 10
+<3>[  437.482375] sbpipe: capacity must be in [64, 1048576], got 63
+<3>[  441.135876] sbpipe: capacity must be in [64, 1048576], got 1048577
+<5>[  445.076149] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  445.076898] sbpipe: loaded, 2 devices at 511:0, capacity=64
+<6>[  449.691854] sbpipe: unloaded
+<5>[  452.119385] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  452.119774] sbpipe: loaded, 2 devices at 511:0, capacity=64
+<6>[  455.925574] sbpipe: unloaded
+<5>[  458.618153] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  458.618916] sbpipe: loaded, 2 devices at 511:0, capacity=64
+<6>[  463.465310] sbpipe: unloaded
+<5>[  465.956962] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  465.959357] sbpipe: loaded, 2 devices at 511:0, capacity=64
+<6>[  469.738089] sbpipe: unloaded
+<5>[  472.160252] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  472.160675] sbpipe: loaded, 2 devices at 511:0, capacity=64
+<6>[  475.746024] sbpipe: unloaded
+<5>[  478.199526] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  478.200012] sbpipe: loaded, 2 devices at 511:0, capacity=64
+<6>[  482.082945] sbpipe: unloaded
+<5>[  484.367235] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  484.367634] sbpipe: loaded, 2 devices at 511:0, capacity=65
+<6>[  488.766905] sbpipe: unloaded
+<5>[  491.008907] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  491.009511] sbpipe: loaded, 2 devices at 511:0, capacity=65
+<6>[  494.582426] sbpipe: unloaded
+<5>[  496.949895] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  496.950312] sbpipe: loaded, 2 devices at 511:0, capacity=127
+<6>[  501.380331] sbpipe: unloaded
+<5>[  503.626898] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  503.627671] sbpipe: loaded, 2 devices at 511:0, capacity=127
+<6>[  507.202550] sbpipe: unloaded
+<5>[  509.629668] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  509.630349] sbpipe: loaded, 2 devices at 511:0, capacity=4095
+<6>[  514.340792] sbpipe: unloaded
+<5>[  516.704845] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  516.705409] sbpipe: loaded, 2 devices at 511:0, capacity=4095
+<6>[  520.055838] sbpipe: unloaded
+<5>[  522.371963] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  522.372401] sbpipe: loaded, 2 devices at 511:0, capacity=4097
+<6>[  526.791364] sbpipe: unloaded
+<5>[  529.038982] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  529.039374] sbpipe: loaded, 2 devices at 511:0, capacity=4097
+<6>[  532.625279] sbpipe: unloaded
+<5>[  534.958238] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  534.958912] sbpipe: loaded, 2 devices at 511:0, capacity=1048576
+<6>[  540.146646] sbpipe: unloaded
+<5>[  542.338017] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  542.338730] sbpipe: loaded, 2 devices at 511:0, capacity=1048576
+<6>[  546.255248] sbpipe: unloaded
+<5>[  548.631836] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  548.632559] sbpipe: loaded, 2 devices at 511:0, capacity=1048576
+<6>[  552.949975] sbpipe: unloaded
+<5>[  555.208079] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  555.208490] sbpipe: loaded, 2 devices at 511:0, capacity=256
+<6>[  559.428459] sbpipe: unloaded
+<5>[  561.744399] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  561.745052] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  565.214974] sbpipe: unloaded
+<6>[  575.222434] sbpipe: fail_at=1: simulating init failure (-12)
+<6>[  575.223589] sbpipe: init failed (-12), everything released
+<6>[  575.487097] sbpipe: fail_at=1: simulating init failure (-12)
+<6>[  575.487693] sbpipe: init failed (-12), everything released
+<6>[  579.865883] sbpipe: fail_at=2: simulating init failure (-12)
+<6>[  579.868369] sbpipe: init failed (-12), everything released
+<6>[  580.152694] sbpipe: fail_at=2: simulating init failure (-12)
+<6>[  580.153362] sbpipe: init failed (-12), everything released
+<6>[  584.391197] sbpipe: fail_at=3: simulating init failure (-16)
+<6>[  584.392768] sbpipe: init failed (-16), everything released
+<6>[  588.414547] sbpipe: fail_at=4: simulating init failure (-12)
+<6>[  588.415649] sbpipe: init failed (-12), everything released
+<6>[  588.674482] sbpipe: fail_at=4: simulating init failure (-12)
+<6>[  588.675883] sbpipe: init failed (-12), everything released
+<6>[  592.989618] sbpipe: fail_at=5: simulating init failure (-16)
+<6>[  592.996169] sbpipe: init failed (-16), everything released
+<6>[  597.403715] sbpipe: fail_at=6: simulating init failure (-12)
+<6>[  597.406978] sbpipe: init failed (-12), everything released
+<6>[  597.681699] sbpipe: fail_at=6: simulating init failure (-12)
+<6>[  597.686658] sbpipe: init failed (-12), everything released
+<6>[  601.931820] sbpipe: fail_at=7: simulating init failure (-16)
+<6>[  601.954818] sbpipe: init failed (-16), everything released
+<6>[  606.259390] sbpipe: fail_at=8: simulating init failure (-12)
+<6>[  606.285669] sbpipe: init failed (-12), everything released
+<6>[  606.659511] sbpipe: fail_at=8: simulating init failure (-12)
+<6>[  606.687806] sbpipe: init failed (-12), everything released
+<5>[  610.971272] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  610.972096] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  613.833614] sbpipe: unloaded
+<5>[  624.349931] sbpipe: built with intentional fault mode 1 (for test validation only)
+<6>[  624.350685] sbpipe: loaded, 2 devices at 511:0, capacity=4096
+<6>[  637.553956] sbpipe: unloaded

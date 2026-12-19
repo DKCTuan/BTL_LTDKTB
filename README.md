@@ -4,14 +4,14 @@ Driver thiết bị ký tự cho bài tập lớn môn Lập trình điều khi�
 
 Hai thiết bị `/dev/sbpipe0` và `/dev/sbpipe1` hoạt động độc lập. Mỗi thiết bị có bộ đệm vòng, mutex và hai hàng đợi. Dữ liệu được đọc theo thứ tự ghi. Với yêu cầu ghi tối đa 64 byte, driver chờ đủ chỗ cho cả khối.
 
-Bản chuẩn đạt **21/21** ca trên QEMU ARM64 với 4 CPU và Linux 5.15.163-dbg. Hai bản cố ý gây lỗi lần lượt trượt 2 và 8 ca. Xem [log từng phiên](logs/README.md).
+Bản chuẩn đạt **21/21** ca trên QEMU ARM64 với 4 CPU và Linux 5.15.163-dbg. Hai bản cố ý gây lỗi có lần lượt 2 và 7 ca không đạt. Xem [kết quả và log từng phiên](logs/README.md).
 
 ## Đối chiếu mã nguồn với log
 
-Thẻ [qemu-arm64-20261219](https://github.com/DKCTuan/BTL_LTDKTB/tree/qemu-arm64-20261219) giữ đúng mã nguồn của ba lần chạy. Sau đó chỉ có chú thích và README được chỉnh lại. Khi đối chiếu SHA-256, dùng tệp tại thẻ này vì cả phần chú thích cũng được tính vào mã băm.
+Ba bản được biên dịch từ commit [`ca9640f`](https://github.com/DKCTuan/BTL_LTDKTB/commit/ca9640f28c9d8139a4495e6137c19b79d5b11294). Kiểm tra 13 tệp nguồn và script trong thư mục gốc của repo bằng lệnh sau trên Linux hoặc WSL.
 
 ```bash
-git diff qemu-arm64-20261219 HEAD -- driver tests run_tests.sh qemu-arm64
+awk '$1 == "source" { print $2 "  " $3 }' logs/manifest_20261219_225639.log | sha256sum -c -
 ```
 
 ## Cấu trúc thư mục
@@ -159,10 +159,9 @@ Chạy riêng một test (module phải đang được nạp):
 
 ## Kiểm thử hai bản lỗi
 
-| Bản driver | Test không đạt |
-|---|---|
-| `BUG=1`: bỏ lock trong read/write | TC09, TC18 (bản ghi mất khung, sai số thứ tự, bị đọc hai lần, hỏng) |
-| `BUG=2`: write() ngủ khi giữ mutex | TC07, TC08, TC09, TC11, TC15, TC17 (TC08 ở capacity 64): deadlock, test quá thời hạn. TC19 (cảnh báo hung task) và TC18 (khi không đủ chỗ cho cả bản ghi) phụ thuộc lịch chạy |
+Bản `BUG=1` bỏ mutex trong đường đọc và ghi. TC09 kiểm tra thứ tự và nội dung từng bản ghi, còn TC18 phát hiện dữ liệu mất, trùng hoặc hỏng khi nhiều luồng truy cập cùng lúc.
+
+Bản `BUG=2` giữ mutex khi chờ ghi. TC07 chủ động làm đầy bộ đệm để tái hiện vòng chờ. Các ca khác có thể phát hiện cùng lỗi tùy thứ tự thực thi. Xem [danh sách ca không đạt](logs/README.md).
 
 ### Tái hiện lỗi giữ mutex trong BUG=2
 
@@ -222,14 +221,12 @@ cd ~/sbpipe-arm64 && CROSS_COMPILE=aarch64-linux-gnu- \
 
 ## Kết quả trên QEMU ARM64
 
-BUG=0 đạt **21/21**, mã thoát 0. Trong phiên này không có dòng `hrtimer: interrupt took`, nên kết quả giữ nguyên khi đối chiếu với tiêu chí nghiêm ngặt. Hai bản lỗi cố ý phải trả mã 1.
+Xem [manifest](logs/manifest_20261219_225639.log) và [log biên dịch](logs/build_arm64_20261219_225639.log). Bảng dưới đây ghi kết quả của ba phiên trên cùng bản mã nguồn.
 
-Ba bản dùng cùng [manifest](logs/manifest_20261219_191828.log) và [log biên dịch](logs/build_arm64_20261219_191828.log). Mỗi guest ARM64 có 4 CPU và bản sao đĩa riêng. Giờ trong tên log guest là UTC. Tên log build và serial dùng giờ máy Windows (UTC+7).
+| Bản | Số ca đạt | Mã thoát | Log |
+|---|---|---|---|
+| BUG=0 | 21/21 | 0 | [test](logs/test_20261219_163417_bug0.log) · [dmesg](logs/dmesg_20261219_163417_bug0.log) |
+| BUG=1 | 19/21 | 1 | [test](logs/test_20261219_155905_bug1.log) · [dmesg](logs/dmesg_20261219_155905_bug1.log) |
+| BUG=2 | 14/21 | 1 | [test](logs/test_20261219_161046_bug2.log) · [dmesg](logs/dmesg_20261219_161046_bug2.log) |
 
-| Bản | Kết quả và mã thoát | Log và kernel |
-|---|---|---|
-| BUG=0 | 21/21 đạt, exit=0 | [test](logs/test_20261219_122200_bug0.log) · [dmesg](logs/dmesg_20261219_122200_bug0.log) |
-| BUG=1 | 19/21 đạt, exit=1 | [test](logs/test_20261219_122203_bug1.log) · [dmesg](logs/dmesg_20261219_122203_bug1.log) |
-| BUG=2 | 13/21 đạt, exit=1 | [test](logs/test_20261219_122200_bug2.log) · [dmesg](logs/dmesg_20261219_122200_bug2.log) |
-
-Xem [chỉ mục theo phiên](logs/README.md), [stack TC07](logs/stack_bug2_20261219_122200.log) và [địa chỉ đã giải mã](logs/lines_stack_bug2_20261219_122200.log).
+[Chỉ mục log](logs/README.md) · [Stack TC07](logs/stack_bug2_20261219_161046.log) · [Địa chỉ đã giải mã](logs/lines_stack_bug2_20261219_161046.log)
